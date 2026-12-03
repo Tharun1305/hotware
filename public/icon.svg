@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="18" fill="#08080a" />
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="none" stroke="#22222c" stroke-width="1.5" />
+  
+  <!-- Silicon die outline -->
+  <rect x="14" y="14" width="36" height="36" rx="8" fill="#0f0f15" stroke="#333342" stroke-width="1.5" />
+  
+  <!-- Corner pins -->
+  <line x1="8" y1="24" x2="14" y2="24" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+  <line x1="8" y1="32" x2="14" y2="32" stroke="#ff5500" stroke-width="2" stroke-linecap="round" />
+  <line x1="8" y1="40" x2="14" y2="40" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+  
+  <line x1="50" y1="24" x2="56" y2="24" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+  <line x1="50" y1="32" x2="56" y2="32" stroke="#00ff88" stroke-width="2" stroke-linecap="round" />
+  <line x1="50" y1="40" x2="56" y2="40" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+  
+  <line x1="24" y1="8" x2="24" y2="14" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+  <line x1="32" y1="8" x2="32" y2="14" stroke="#00ff88" stroke-width="2" stroke-linecap="round" />
+  <line x1="40" y1="8" x2="40" y2="14" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+
+  <line x1="24" y1="50" x2="24" y2="56" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+  <line x1="32" y1="50" x2="32" y2="56" stroke="#ff5500" stroke-width="2" stroke-linecap="round" />
+  <line x1="40" y1="50" x2="40" y2="56" stroke="#555566" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Hotware H Flame / Signal Matrix -->
+  <path d="M 24 22 L 24 42 M 24 32 L 40 32 M 40 22 L 40 42" fill="none" stroke="#ededed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="32" cy="32" r="3" fill="#ff5500" />
+  <circle cx="32" cy="32" r="1.5" fill="#00ff88" />
+</svg>
+

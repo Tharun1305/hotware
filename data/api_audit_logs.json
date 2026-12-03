@@ -1,0 +1,626 @@
+[
+  {
+    "id": "log_1796277942456_x20q2",
+    "timestamp": 1796277942456,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 11
+  },
+  {
+    "id": "log_1796276521563_r5nxo",
+    "timestamp": 1796276521563,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 5
+  },
+  {
+    "id": "log_1796275087057_kc8bh",
+    "timestamp": 1796275087057,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 7
+  },
+  {
+    "id": "log_1796245689618_5bd6j",
+    "timestamp": 1796245689618,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 12
+  },
+  {
+    "id": "log_1796241863384_cc038",
+    "timestamp": 1796241863384,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 7
+  },
+  {
+    "id": "log_1796241850312_itc5m",
+    "timestamp": 1796241850312,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 4
+  },
+  {
+    "id": "log_1796241529368_m5u7e",
+    "timestamp": 1796241529368,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 8
+  },
+  {
+    "id": "log_1796239289674_8ob2l",
+    "timestamp": 1796239289674,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1796239273727_9t63t",
+    "timestamp": 1796239273727,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 3
+  },
+  {
+    "id": "log_1796238107201_5ijdf",
+    "timestamp": 1796238107201,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 4
+  },
+  {
+    "id": "log_1796139824764_w53re",
+    "timestamp": 1796139824764,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1796139067531_purlx",
+    "timestamp": 1796139067531,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1796137935969_e77n7",
+    "timestamp": 1796137935969,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1796137334925_c1fao",
+    "timestamp": 1796137334926,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795704939542_yk2kw",
+    "timestamp": 1795704939542,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795704626157_sn7wr",
+    "timestamp": 1795704626157,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795703524991_bd8g0",
+    "timestamp": 1795703524991,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703520641_xtmxs",
+    "timestamp": 1795703520641,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703514842_od40z",
+    "timestamp": 1795703514842,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703514658_wrbaw",
+    "timestamp": 1795703514658,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703514648_8kuiv",
+    "timestamp": 1795703514648,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795703281453_nidvk",
+    "timestamp": 1795703281453,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703276814_8ggyf",
+    "timestamp": 1795703276814,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703270337_gwmcz",
+    "timestamp": 1795703270337,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703270167_prz5p",
+    "timestamp": 1795703270167,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795703270159_ghzzi",
+    "timestamp": 1795703270159,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795702898963_jyj45",
+    "timestamp": 1795702898963,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795702855260_gbyrx",
+    "timestamp": 1795702855260,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795701732569_rv2b9",
+    "timestamp": 1795701732569,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795698857958_w10qn",
+    "timestamp": 1795698857958,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795698444788_5kajw",
+    "timestamp": 1795698444788,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795698302164_wwef6",
+    "timestamp": 1795698302164,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795416821192_06t3u",
+    "timestamp": 1795416821192,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 5
+  },
+  {
+    "id": "log_1795413552118_6k422",
+    "timestamp": 1795413552118,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 5
+  },
+  {
+    "id": "log_1795413082250_m16mr",
+    "timestamp": 1795413082250,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795413042343_n4b35",
+    "timestamp": 1795413042343,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795410921722_j94rp",
+    "timestamp": 1795410921722,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795409948281_plt71",
+    "timestamp": 1795409948281,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795376364946_dbtbm",
+    "timestamp": 1795376364946,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795373324286_h584e",
+    "timestamp": 1795373324286,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795373158649_l7z9c",
+    "timestamp": 1795373158649,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795373022288_m1g6u",
+    "timestamp": 1795373022288,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795372773608_kw78h",
+    "timestamp": 1795372773608,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795372392800_0gkxg",
+    "timestamp": 1795372392800,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795372008869_dhmml",
+    "timestamp": 1795372008869,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795367931184_75hxn",
+    "timestamp": 1795367931184,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795364354622_z4itq",
+    "timestamp": 1795364354622,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795358559681_7jjmy",
+    "timestamp": 1795358559681,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795358108558_0cxnk",
+    "timestamp": 1795358108559,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 2
+  },
+  {
+    "id": "log_1795356593738_5b9z1",
+    "timestamp": 1795356593738,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795356091989_5m9ta",
+    "timestamp": 1795356091989,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795355786096_9gwbi",
+    "timestamp": 1795355786096,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795355480200_hp83g",
+    "timestamp": 1795355480200,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 3
+  },
+  {
+    "id": "log_1795354688901_d9pwu",
+    "timestamp": 1795354688901,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795354217273_8o0sp",
+    "timestamp": 1795354217273,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795353488947_xr97t",
+    "timestamp": 1795353488947,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795353171841_ggr5h",
+    "timestamp": 1795353171841,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795353038505_o0kcn",
+    "timestamp": 1795353038505,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795352721540_t0xgg",
+    "timestamp": 1795352721540,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 1
+  },
+  {
+    "id": "log_1795352393956_9akhv",
+    "timestamp": 1795352393956,
+    "providerId": "brand-announcements-engine",
+    "domain": "brand_announcements",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795352382885_6j64a",
+    "timestamp": 1795352382885,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795352375160_hjf4n",
+    "timestamp": 1795352375160,
+    "providerId": "benchmark-telemetry-engine",
+    "domain": "hardware_benchmarks",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795352375160_8myyk",
+    "timestamp": 1795352375160,
+    "providerId": "benchmark-telemetry-engine",
+    "domain": "hardware_benchmarks",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795352375159_62b08",
+    "timestamp": 1795352375159,
+    "providerId": "cpu-spec-telemetry-engine",
+    "domain": "cpu_specifications",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795352368545_4sq1e",
+    "timestamp": 1795352368545,
+    "providerId": "cpu-spec-telemetry-engine",
+    "domain": "cpu_specifications",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_1795352350621_j5z29",
+    "timestamp": 1795352350621,
+    "providerId": "gnews-and-hotware-dispatches",
+    "domain": "technology_news",
+    "action": "query_data",
+    "status": "SUCCESS",
+    "latencyMs": 0
+  },
+  {
+    "id": "log_init_1795351916001",
+    "timestamp": 1795351916001,
+    "providerId": "indian-retailer-price-engine",
+    "domain": "retailer_prices",
+    "action": "batch_price_snapshot",
+    "status": "SUCCESS",
+    "latencyMs": 44,
+    "endpoint": "/api/prices"
+  },
+  {
+    "id": "log_init_1795351316001",
+    "timestamp": 1795351316001,
+    "providerId": "tech-news-ingestion-engine",
+    "domain": "technology_news",
+    "action": "rss_ingestion_cycle",
+    "status": "SUCCESS",
+    "latencyMs": 145,
+    "endpoint": "/api/cron/sync-news"
+  },
+  {
+    "id": "log_init_1795350416001",
+    "timestamp": 1795350416001,
+    "providerId": "gemini-ai-advisor",
+    "domain": "gemini_ai",
+    "action": "advisor_inference_call",
+    "status": "SUCCESS",
+    "latencyMs": 380,
+    "endpoint": "/api/advisor/chat"
+  }
+]

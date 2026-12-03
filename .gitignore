@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local agent metadata & temporary screenshots / generated runtime cache
+.agent/
+.agents/
+.gemini/
+.gsd/
+scripts/*.png
+/data/price_intelligence.json
+/exports/
