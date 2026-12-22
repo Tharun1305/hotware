@@ -174,14 +174,14 @@ export function BuilderClient({
   };
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         kicker="RIG COMPATIBILITY & POWER ENVELOPE"
         badge="REAL-TIME TELEMETRY"
         badgeVariant="green"
         title="Custom PC Builder & Power Auditor"
-        description="Verify component compatibility, electrical headroom against GPU transient spikes, and total build cost."
-        searchBar={<UniversalSearchBar placeholder="Search parts for your custom configuration..." />}
+        description="Verify Component Compatibility, Electrical Headroom Against GPU Transient Spikes, And Total Build Cost."
+        searchBar={<UniversalSearchBar placeholder="Search Parts For Your Custom Configuration..." />}
       />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
@@ -203,7 +203,7 @@ export function BuilderClient({
                   onChange={(id) => setSelectedCpuId(id)}
                   options={cpuPool.map(toCpuOption)}
                   onRemoteSearch={searchRemoteCpus}
-                  placeholder="Search or pick CPU..."
+                  placeholder="Search Or Pick CPU..."
                   accentColor="cyan"
                   maxInitialOptions={6}
                 />
@@ -236,7 +236,7 @@ export function BuilderClient({
                   onChange={(id) => setSelectedGpuId(id)}
                   options={gpuPool.map(toGpuOption)}
                   onRemoteSearch={searchRemoteGpus}
-                  placeholder="Search or pick GPU..."
+                  placeholder="Search Or Pick GPU..."
                   accentColor="green"
                   maxInitialOptions={6}
                 />
@@ -274,7 +274,7 @@ export function BuilderClient({
                     estimatedPriceMaxINR: r.estimatedPriceMaxINR,
                     specsHighlight: r.shortSummary,
                   }))}
-                  placeholder="Search or pick RAM..."
+                  placeholder="Search Or Pick RAM..."
                   accentColor="amber"
                   maxInitialOptions={6}
                 />
@@ -286,7 +286,7 @@ export function BuilderClient({
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="flex items-center gap-2 text-ink-primary font-bold">
                     <HardDrive className="w-4 h-4 text-[#38bdf8]" />
-                    SOLID STATE STORAGE (NVME SSD)
+                    SOLID STATE STORAGE (NVMe SSD)
                   </span>
                   <span className="text-[#00ff88] font-bold tabular-nums" title="Estimated Market Price">
                     {selectedSsd ? formatProductPriceRangeINR(selectedSsd) : '₹0'}
@@ -305,7 +305,7 @@ export function BuilderClient({
                     estimatedPriceMaxINR: s.estimatedPriceMaxINR,
                     specsHighlight: s.shortSummary,
                   }))}
-                  placeholder="Search or pick SSD..."
+                  placeholder="Search Or Pick SSD..."
                   accentColor="cyan"
                   maxInitialOptions={6}
                 />
@@ -365,7 +365,7 @@ export function BuilderClient({
                   {formatPriceRangeINR(analysis.totalMinPrice, analysis.totalMaxPrice)}
                 </div>
                 <div className="text-[11px] font-mono text-ink-muted mt-1">
-                  Aggregated estimated Indian market ranges (incl. GST)
+                  Aggregated Estimated Indian Market Ranges (Incl. GST)
                 </div>
               </div>
 
@@ -440,7 +440,7 @@ export function BuilderClient({
                   className="w-full py-2.5 px-4 rounded-full liquid-glass-pill hover:border-[#00ff88]/50 text-xs font-mono text-ink-primary flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 text-[#00ff88]" />
-                  <span>Dock CPU &amp; GPU to Comparison Tray</span>
+                  <span>Dock CPU &amp; GPU To Comparison Tray</span>
                 </button>
 
                 <Link

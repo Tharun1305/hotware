@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CornerDownLeft, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import { UniversalSearchBar } from '@/components/search/UniversalSearchBar';
 
 interface SearchModalProps {
@@ -74,7 +74,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             transition={{ type: 'spring', stiffness: 450, damping: 28 }}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="relative w-full max-w-3xl max-h-[86vh] flex flex-col rounded-3xl liquid-glass-elevated border border-border-glass-bright shadow-glass-lg overflow-hidden z-10"
+            className="relative w-full max-w-3xl max-h-[86dvh] flex flex-col rounded-3xl liquid-glass-elevated border border-border-glass-bright shadow-glass-lg overflow-hidden z-10"
             style={{
               ['--search-glare-x' as string]: '50%',
               ['--search-glare-y' as string]: '50%',
@@ -82,14 +82,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Desktop Specular Glare */}
-            <div
-              className="absolute inset-0 pointer-events-none transition-opacity duration-250 z-0 opacity-[var(--search-glare-opacity,0)] rounded-3xl overflow-hidden hidden md:block"
-              style={{
-                background: 'radial-gradient(circle 340px at var(--search-glare-x,50%) var(--search-glare-y,50%), rgba(255, 255, 255, 0.12) 0%, rgba(0, 255, 136, 0.06) 45%, transparent 75%)',
-              }}
-            />
-
             {/* Specular Edge Top Highlight */}
             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none z-20" />
 
@@ -119,23 +111,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 autoFocus
                 onSelectProduct={() => onClose()}
               />
-            </div>
-
-            {/* Footer shortcuts */}
-            <div className="px-5 py-2.5 bg-subtle/60 border-t border-border-subtle flex items-center justify-between text-[11px] font-mono text-ink-muted shrink-0 relative z-10">
-              <div className="flex items-center gap-4">
-                <span className="text-[#00ff88] flex items-center gap-1 font-bold">
-                  <Sparkles className="w-3 h-3" />
-                  HOTWARE Live Search • HW-AI
-                </span>
-                <span>•</span>
-                <span>Currency: INR (₹)</span>
-              </div>
-              <div className="flex items-center gap-2 text-ink-muted">
-                <span>Navigate [↑/↓]</span>
-                <span>Select [↵]</span>
-                <CornerDownLeft className="w-3 h-3 text-[#00ff88]" />
-              </div>
             </div>
           </motion.div>
         </motion.div>

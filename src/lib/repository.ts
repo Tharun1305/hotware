@@ -21,7 +21,10 @@ export type CatalogSortOption =
   | 'newest'
   | 'benchmark-cpu'
   | 'benchmark-thread'
-  | 'lowest-power';
+  | 'lowest-power'
+  | 'battery-desc'
+  | 'refresh-desc'
+  | 'display-desc';
 
 export interface ProductPickerItem {
   id: string;
@@ -58,6 +61,7 @@ export function stripListTelemetry(p: ProductComplete): ProductComplete {
 const CACHED_CPUS = PRODUCTS.filter(p => (p.category === 'cpus' || p.category === 'desktop-cpus' || p.category === 'laptop-cpus') && p.cpuSpecs !== undefined);
 const CACHED_GPUS = PRODUCTS.filter(p => (p.category === 'gpus' || p.category === 'desktop-gpus' || p.category === 'laptop-gpus') && p.gpuSpecs !== undefined);
 const CACHED_LAPTOPS = PRODUCTS.filter(p => p.category === 'laptops' && p.laptopSpecs !== undefined);
+const CACHED_SMARTPHONES = PRODUCTS.filter(p => p.category === 'smartphones' && p.smartphoneSpecs !== undefined);
 const CACHED_CATEGORIES: ProductCategory[] = CATEGORIES.map(cat => ({
   ...cat,
   itemCount: PRODUCTS.filter(p => {
@@ -71,6 +75,7 @@ export function toProductPickerItem(p: ProductComplete): ProductPickerItem {
   const cpuS = p.cpuSpecs;
   const gpuS = p.gpuSpecs;
   const lapS = p.laptopSpecs;
+  const smS = p.smartphoneSpecs;
 
   let specsHighlight = '';
   if (cpuS) {
@@ -79,6 +84,8 @@ export function toProductPickerItem(p: ProductComplete): ProductPickerItem {
     specsHighlight = `${gpuS.vramGB}GB ${gpuS.vramType} • ${gpuS.tgpWatts?.typical || 0}W TGP`;
   } else if (lapS) {
     specsHighlight = `${lapS.gpuModel} (${lapS.gpuConfiguredTGPWatts}W TGP) • ${lapS.ramGB}GB`;
+  } else if (smS) {
+    specsHighlight = `${smS.chipset} • ${smS.displaySizeInches ? `${smS.displaySizeInches}"` : smS.displayType} • ${smS.releaseYear}`;
   } else {
     specsHighlight = p.shortSummary?.slice(0, 60) || '';
   }
@@ -117,6 +124,9 @@ export class HardwareRepository {
     if (category === 'gpus') {
       return CACHED_GPUS;
     }
+    if (category === 'smartphones') {
+      return CACHED_SMARTPHONES;
+    }
     return PRODUCTS.filter(p => p.category === category);
   }
 
@@ -133,6 +143,11 @@ export class HardwareRepository {
     brand?: string;
     query?: string;
     maxPrice?: number;
+    year?: number;
+    chipset?: string;
+    minRamGB?: number;
+    minStorageGB?: number;
+    displayBucket?: 'compact' | 'standard' | 'large';
     sortBy?: CatalogSortOption;
     offset?: number;
     limit?: number;
@@ -142,6 +157,11 @@ export class HardwareRepository {
       brand = 'all',
       query = '',
       maxPrice,
+      year,
+      chipset,
+      minRamGB,
+      minStorageGB,
+      displayBucket,
       sortBy = 'newest',
       offset = 0,
       limit = 24,
@@ -150,6 +170,7 @@ export class HardwareRepository {
     const q = query.toLowerCase().trim();
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
     const brandLower = brand.toLowerCase();
+    const chipsetLower = chipset?.toLowerCase().trim();
 
     const filtered = PRODUCTS.filter(p => {
       let matchCat = category === 'all' || p.category === category;
@@ -161,13 +182,25 @@ export class HardwareRepository {
       if (!matchCat) return false;
 
       if (brand !== 'all' && p.brandId.toLowerCase() !== brandLower) return false;
-      if (maxPrice !== undefined) {
+      if (maxPrice !== undefined && maxPrice < 800000) {
         const minBound = p.estimatedPriceMinINR ?? p.currentLowestPriceINR;
         if (minBound > maxPrice) return false;
       }
 
+      if (year && p.smartphoneSpecs?.releaseYear !== year) return false;
+      if (chipsetLower && !(p.smartphoneSpecs?.chipset || '').toLowerCase().includes(chipsetLower)) return false;
+      if (minRamGB && (p.smartphoneSpecs?.ramMaxGB ?? 0) < minRamGB) return false;
+      if (minStorageGB && (p.smartphoneSpecs?.storageMaxGB ?? 0) < minStorageGB) return false;
+      if (displayBucket && p.smartphoneSpecs) {
+        const size = p.smartphoneSpecs.displaySizeInches;
+        if (size === undefined) return false;
+        if (displayBucket === 'compact' && size > 6.1) return false;
+        if (displayBucket === 'standard' && (size <= 6.1 || size > 6.6)) return false;
+        if (displayBucket === 'large' && size <= 6.6) return false;
+      }
+
       if (tokens.length > 0) {
-        const hay = `${p.name} ${p.modelNumber} ${p.brandId} ${p.tags.join(' ')} ${p.cpuSpecs?.productFamily || ''} ${p.cpuSpecs?.architecture || ''} ${p.gpuSpecs?.architecture || ''}`.toLowerCase();
+        const hay = `${p.name} ${p.modelNumber} ${p.brandId} ${p.tags.join(' ')} ${p.cpuSpecs?.productFamily || ''} ${p.cpuSpecs?.architecture || ''} ${p.gpuSpecs?.architecture || ''} ${p.smartphoneSpecs?.chipset || ''} ${p.smartphoneSpecs?.series || ''}`.toLowerCase();
         if (!tokens.every(tok => hay.includes(tok))) return false;
       }
 
@@ -190,9 +223,21 @@ export class HardwareRepository {
         const powerB = b.cpuSpecs?.basePowerTDPWatts || b.gpuSpecs?.tgpWatts?.typical || 100;
         return powerA - powerB;
       }
+      if (sortBy === 'battery-desc') {
+        return (b.smartphoneSpecs?.batteryMah || 0) - (a.smartphoneSpecs?.batteryMah || 0);
+      }
+      if (sortBy === 'refresh-desc') {
+        return (b.smartphoneSpecs?.refreshRateHz || 0) - (a.smartphoneSpecs?.refreshRateHz || 0);
+      }
+      if (sortBy === 'display-desc') {
+        return (b.smartphoneSpecs?.displaySizeInches || 0) - (a.smartphoneSpecs?.displaySizeInches || 0);
+      }
       if (sortBy === 'price-asc') {
         const aMin = a.estimatedPriceMinINR ?? a.currentLowestPriceINR;
         const bMin = b.estimatedPriceMinINR ?? b.currentLowestPriceINR;
+        if (aMin <= 0 && bMin <= 0) return 0;
+        if (aMin <= 0) return 1;
+        if (bMin <= 0) return -1;
         return aMin - bMin;
       }
       if (sortBy === 'price-desc') {
@@ -227,7 +272,7 @@ export class HardwareRepository {
       const modelNorm = p.modelNumber.toLowerCase().replace(/[-_/]/g, ' ');
       const slugNorm = p.slug.replace(/-/g, ' ');
       const compactKey = `${p.name}${p.modelNumber}${p.slug}`.toLowerCase().replace(/[-\s_/]/g, '');
-      const searchTarget = `${p.name} ${nameNorm} ${p.modelNumber} ${modelNorm} ${slugNorm} ${p.shortSummary} ${p.tags.join(' ')} ${p.cpuSpecs?.productFamily || ''} ${p.cpuSpecs?.architecture || ''} ${p.gpuSpecs?.architecture || ''} ${p.laptopSpecs?.cpuModel || ''} ${p.laptopSpecs?.gpuModel || ''}`.toLowerCase();
+      const searchTarget = `${p.name} ${nameNorm} ${p.modelNumber} ${modelNorm} ${slugNorm} ${p.shortSummary} ${p.tags.join(' ')} ${p.cpuSpecs?.productFamily || ''} ${p.cpuSpecs?.architecture || ''} ${p.gpuSpecs?.architecture || ''} ${p.laptopSpecs?.cpuModel || ''} ${p.laptopSpecs?.gpuModel || ''} ${p.smartphoneSpecs?.chipset || ''} ${p.smartphoneSpecs?.series || ''}`.toLowerCase();
 
       const matchesQuery =
         effectiveTokens.length === 0 ||
@@ -260,6 +305,10 @@ export class HardwareRepository {
 
   static getLaptops(): ProductComplete[] {
     return CACHED_LAPTOPS;
+  }
+
+  static getSmartphones(): ProductComplete[] {
+    return CACHED_SMARTPHONES;
   }
 
   static getMotherboards(): ProductComplete[] {

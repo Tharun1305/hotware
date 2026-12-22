@@ -77,12 +77,12 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
     const updated = watchlistIds.filter(item => item !== id);
     setWatchlistIds(updated);
     localStorage.setItem('hotware_watchlist', JSON.stringify(updated));
-    toast.success('Removed from watchlist', p ? p.name : undefined);
+    toast.success('Removed From Watchlist', p ? p.name : undefined);
   };
 
   const handleSetTarget = (id: string, price: number) => {
     setTargetPrices(prev => ({ ...prev, [id]: price }));
-    toast.success('Target price saved', `Alert set for ₹${price.toLocaleString('en-IN')}`);
+    toast.success('Target Price Saved', `Alert Set For ₹${price.toLocaleString('en-IN')}`);
     setAlertSuccess(true);
     setTimeout(() => setAlertSuccess(false), 2500);
   };
@@ -93,15 +93,15 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
   );
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         kicker="SAVED HARDWARE & PRICE ALERTS"
         badge="PORTFOLIO TRACKER"
         badgeVariant="green"
         title="Tracked Hardware & Target Price Alerts"
-        description="Monitor shortlisted components and track price movements across authorized Indian retailers."
+        description="Monitor Shortlisted Components And Track Price Movements Across Authorized Indian Retailers."
         searchBar={
-          <UniversalSearchBar placeholder="Search hardware to track or compare..." />
+          <UniversalSearchBar placeholder="Search Hardware To Track Or Compare..." />
         }
       />
 
@@ -109,7 +109,7 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
         <ScrollReveal distance={10}>
           <div className="mb-6 p-3.5 bg-[#00ff88]/15 border border-[#00ff88]/40 rounded-full text-xs font-mono text-[#00ff88] flex items-center gap-2 px-5 animate-in fade-in shadow-sm">
             <CheckCircle2 className="w-4 h-4" />
-            <span>Target strike price saved successfully. Price alert watcher active.</span>
+            <span>Target Strike Price Saved Successfully. Price Alert Watcher Active.</span>
           </div>
         </ScrollReveal>
       )}
@@ -142,7 +142,7 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
                     type="button"
                     onClick={() => handleRemove(p.id)}
                     className="w-8 h-8 rounded-full flex items-center justify-center text-ink-muted hover:text-red-400 shrink-0"
-                    title="Remove from Watchlist"
+                    title="Remove From Watchlist"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -273,7 +273,7 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
                         ) : (
                           <span className="px-2.5 py-1 rounded-full liquid-glass-pill text-ink-muted text-[10px] flex items-center gap-1 w-max">
                             <Bell className="w-3 h-3 text-[#38bdf8]" />
-                            Watching for Drop
+                            Watching For Drop
                           </span>
                         )}
                       </td>
@@ -299,7 +299,7 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
                             type="button"
                             onClick={() => handleRemove(p.id)}
                             className="w-8 h-8 min-w-[32px] rounded-full liquid-glass-pill hover:border-red-500/40 flex items-center justify-center text-ink-muted hover:text-red-400 transition-colors cursor-pointer"
-                            title="Remove from Watchlist"
+                            title="Remove From Watchlist"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -316,8 +316,8 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
         <div className="rounded-2xl liquid-glass-elevated border border-border-glass shadow-glass-sm overflow-hidden mb-8">
           <EmptyState
             icon={<Bookmark className="w-6 h-6 text-ink-muted" />}
-            title="Your Watchlist is Empty"
-            description='Search any component in the catalog and click "Watchlist" to track Indian price movements and set strike alerts.'
+            title="Your Watchlist Is Empty"
+            description='Search Any Component In The Catalog And Click "Watchlist" To Track Indian Price Movements And Set Strike Alerts.'
             action={
               <Link
                 href="/explorer"

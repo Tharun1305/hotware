@@ -37,17 +37,17 @@ export function AddToCompareButton({ product, className = '' }: AddToCompareButt
           ? 'bg-[#00ff88]/20 border border-[#00ff88] text-[#00ff88] shadow-glass-glow-green font-semibold'
           : 'liquid-glass-pill hover:border-[#38bdf8]/50 text-[#38bdf8]'
       } ${className}`}
-      title={inDock ? 'Remove from comparison dock' : 'Add to persistent comparison dock'}
+      title={inDock ? 'Remove From Comparison Dock' : 'Add To Persistent Comparison Dock'}
     >
       {inDock ? (
         <>
           <Check className="w-3.5 h-3.5 text-[#00ff88]" />
-          <span>Product Docked in Compare Tray</span>
+          <span>Product Docked In Compare Tray</span>
         </>
       ) : (
         <>
           <Plus className="w-3.5 h-3.5" />
-          <span>Add to Comparison Dock (2–4 Items)</span>
+          <span>Add To Comparison Dock (2–4 Items)</span>
         </>
       )}
     </button>

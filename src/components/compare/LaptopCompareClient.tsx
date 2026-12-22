@@ -113,14 +113,14 @@ function LaptopCompareContent({
   }, [selectedLaptops]);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
         kicker="LAPTOP COMPARATOR"
         badge={`${totalIndexedCount.toLocaleString()} LAPTOPS INDEXED`}
         badgeVariant="amber"
-        title="Laptop SKU Comparator"
-        description="Side-by-side processors, configured GPU TGP, RAM expandability, and display specs."
+        title="Laptop Comparator"
+        description="Side-By-Side Processors, Configured GPU TGP, RAM Expandability, And Display Specs."
       />
 
       <CompareToolbar
@@ -140,7 +140,7 @@ function LaptopCompareContent({
       {selectedLaptops.length === 0 ? (
         <div className="max-w-xl mx-auto p-8 rounded-2xl liquid-glass text-center space-y-2">
           <p className="text-sm font-sans text-ink-secondary">
-            Search and select up to 4 laptops above to compare them side by side.
+            Search And Select Up To 4 Laptops Above To Compare Them Side By Side.
           </p>
         </div>
       ) : (
@@ -166,7 +166,7 @@ function LaptopCompareContent({
                       type="button"
                       onClick={() => handleRemoveLaptop(laptop.slug)}
                       className="w-7 h-7 rounded-full border border-transparent hover:border-red-400/45 flex items-center justify-center text-ink-muted hover:text-red-400 shrink-0"
-                      title="Remove laptop"
+                      title="Remove Laptop"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -248,7 +248,7 @@ function LaptopCompareContent({
                         type="button"
                         onClick={() => handleRemoveLaptop(laptop.slug)}
                         className="w-7 h-7 rounded-full border border-transparent hover:border-red-400/45 hover:bg-red-400/10 flex items-center justify-center text-ink-muted hover:text-red-400 transition-all cursor-pointer shrink-0"
-                        title="Remove laptop from comparator"
+                        title="Remove Laptop From Comparator"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -280,7 +280,7 @@ function LaptopCompareContent({
                       {laptop.laptopSpecs?.isRamSoldered ? (
                         <span className="text-red-400 truncate">Soldered RAM</span>
                       ) : (
-                        <span className="text-[#00ff88] truncate">Up to {laptop.laptopSpecs?.ramMaxUpgradableGB ?? 64}GB (2x Slots)</span>
+                        <span className="text-[#00ff88] truncate">Up To {laptop.laptopSpecs?.ramMaxUpgradableGB ?? 64}GB (2x Slots)</span>
                       )}
                     </div>
                     <div className="h-10 flex items-center border-b border-border-subtle text-[#38bdf8] font-bold min-w-0">
@@ -347,7 +347,7 @@ function LaptopCompareContent({
                   Best Overall: <span className="text-[#00ff88]">{laptopVerdict.bestOverall.name}</span>
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-ink-secondary">
-                  Delivers the highest configured GPU power ({laptopVerdict.bestOverall.laptopSpecs?.gpuConfiguredTGPWatts}W TGP), {laptopVerdict.bestOverall.laptopSpecs?.displayRefreshHz}Hz display, and upgrade headroom ({formatProductPriceRangeINR(laptopVerdict.bestOverall)}).
+                  Delivers The Highest Configured GPU Power ({laptopVerdict.bestOverall.laptopSpecs?.gpuConfiguredTGPWatts}W TGP), {laptopVerdict.bestOverall.laptopSpecs?.displayRefreshHz}Hz Display, And Upgrade Headroom ({formatProductPriceRangeINR(laptopVerdict.bestOverall)}).
                   {laptopVerdict.bestValue.slug !== laptopVerdict.bestOverall.slug && ` Best budget TGP value: ${laptopVerdict.bestValue.name} (${formatProductPriceRangeINR(laptopVerdict.bestValue)}).`}
                 </p>
               </div>

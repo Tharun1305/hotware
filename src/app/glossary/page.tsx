@@ -19,21 +19,21 @@ export default function GlossaryPage() {
   );
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       {/* Editorial Header */}
       <PageHeader
-        kicker="HARDWARE ARCHITECTURE LEXICON"
+        kicker="SIMPLE HARDWARE GUIDE"
         badge={`${allTerms.length} TERMS`}
         badgeVariant="green"
-        title="Hardware Specification Glossary"
-        description="Hardware engineering lexicon explaining architectural metrics, TGP limits, and memory standards."
+        title="Hardware Spec Guide"
+        description="Plain-English Explanations Of CPU, GPU, Memory, And Laptop Specs — What Each Term Means And Why It Matters."
         searchBar={
-          <div className="max-w-md">
+          <div className="max-w-md mx-auto">
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onClear={() => setSearch('')}
-              placeholder="Search glossary terms..."
+              placeholder="Search Hardware Specs & Terms..."
             />
           </div>
         }
@@ -68,7 +68,7 @@ export default function GlossaryPage() {
 
             <div className="p-4 rounded-2xl liquid-glass border border-border-glass space-y-1">
               <span className="text-[10px] font-mono text-[#38bdf8] uppercase font-bold block">
-                Why It Matters to Buyers &amp; Engineers
+                Why It Matters To Buyers &amp; Engineers
               </span>
               <p className="text-xs font-sans text-ink-secondary leading-relaxed">
                 {term.whyItMatters}

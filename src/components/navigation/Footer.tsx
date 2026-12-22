@@ -21,7 +21,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-xs font-sans text-ink-muted leading-relaxed">
-              Independent hardware intelligence and silicon engineering laboratory.
+              Independent Hardware Intelligence And Silicon Engineering Laboratory.
             </p>
             <div className="text-[10px] text-ink-muted">
               <span className="text-[#00ff88]">SYS-TELEMETRY: VERIFIED</span>
@@ -37,6 +37,7 @@ export function Footer() {
               <li><Link href="/compare/cpu" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">CPU Architecture</Link></li>
               <li><Link href="/compare/gpu" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">GPU &amp; TGP Matrix</Link></li>
               <li><Link href="/compare/laptop" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">Laptop SKUs</Link></li>
+              <li><Link href="/compare/smartphone" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">Smartphones</Link></li>
               <li><Link href="/builder" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">PC Builder</Link></li>
             </ul>
           </StaggerItem>
@@ -61,14 +62,14 @@ export function Footer() {
             </div>
             <ul className="space-y-1 text-[11px] text-ink-secondary">
               <li><Link href="/watchlist" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">Watchlist</Link></li>
-              <li><Link href="/glossary" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">Glossary</Link></li>
+              <li><Link href="/glossary" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">Spec Guide</Link></li>
               <li><Link href="/advisor" className="inline-block py-0.5 hover:text-[#00ff88] transition-colors">HW-AI Advisor</Link></li>
               <li className="text-[10px] text-ink-muted pt-1">Zero Hallucinated Specs</li>
             </ul>
           </StaggerItem>
         </StaggerContainer>
         <ScrollReveal delay={0.1} distance={6} className="mt-6 pt-4 border-t border-border-subtle/50 flex flex-wrap items-center justify-between gap-2 text-[10px] text-ink-muted">
-          <span>© {new Date().getFullYear()} HOTWARE. All telemetry grounded in verified lab sources.</span>
+          <span>© {new Date().getFullYear()} HOTWARE. All Telemetry Grounded In Verified Lab Sources.</span>
           <span className="text-[#00ff88]/80">APPLE LIQUID GLASS DESIGN SYSTEM</span>
         </ScrollReveal>
       </div>

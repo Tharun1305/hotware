@@ -4,7 +4,7 @@ import { BuilderClient } from '@/components/builder/BuilderClient';
 
 export const metadata = {
   title: 'Custom PC Builder & Power Auditor | HOTWARE',
-  description: 'Verify CPU/GPU compatibility, transient PSU headroom, and Indian component pricing.',
+  description: 'Verify CPU/GPU Compatibility, Transient PSU Headroom, And Indian Component Pricing.',
 };
 
 export default function BuilderPage() {

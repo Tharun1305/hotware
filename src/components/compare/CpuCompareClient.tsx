@@ -150,14 +150,14 @@ function CpuCompareContent({
   }, [selectedCpus]);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
         kicker="CPU COMPARATOR"
         badge={`${totalIndexedCount.toLocaleString()} CPUS INDEXED`}
         badgeVariant="cyan"
-        title="CPU Architecture Comparator"
-        description="Side-by-side cores, clocks, cache hierarchies, TDP limits, and benchmarks."
+        title="CPU Comparator"
+        description="Side-By-Side Cores, Clocks, Cache Hierarchies, TDP Limits, And Benchmarks."
       />
 
       <CompareToolbar
@@ -177,7 +177,7 @@ function CpuCompareContent({
       {selectedCpus.length === 0 ? (
         <div className="max-w-xl mx-auto p-8 rounded-2xl liquid-glass text-center space-y-2">
           <p className="text-sm font-sans text-ink-secondary">
-            Search and select up to 4 CPUs above to compare them side by side.
+            Search And Select Up To 4 CPUs Above To Compare Them Side By Side.
           </p>
         </div>
       ) : (
@@ -351,7 +351,7 @@ function CpuCompareContent({
                           type="button"
                           onClick={() => handleRemoveCpu(cpu.slug)}
                           className="w-7 h-7 rounded-full border border-transparent hover:border-red-400/45 hover:bg-red-400/10 flex items-center justify-center text-ink-muted hover:text-red-400 transition-all cursor-pointer shrink-0"
-                          title="Remove CPU from comparator"
+                          title="Remove CPU From Comparator"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -390,7 +390,7 @@ function CpuCompareContent({
 
                       <div className="h-10 flex items-center border-b border-border-subtle text-[#38bdf8] font-bold min-w-0">
                         <span className="truncate">
-                          {cpu.cpuSpecs?.l3CacheMB ? `${cpu.cpuSpecs.l3CacheMB} MB L3 Cache` : 'Not available'}
+                          {cpu.cpuSpecs?.l3CacheMB ? `${cpu.cpuSpecs.l3CacheMB} MB L3 Cache` : 'Not Available'}
                         </span>
                       </div>
 
@@ -403,7 +403,7 @@ function CpuCompareContent({
 
                       <div className="h-10 flex items-center justify-between gap-2 border-b border-border-subtle text-[#00ff88] font-bold min-w-0">
                         <span className="truncate">
-                          {cpu.benchmarks?.cpuMark ? `${cpu.benchmarks.cpuMark.toLocaleString()} pts` : 'Not available'}
+                          {cpu.benchmarks?.cpuMark ? `${cpu.benchmarks.cpuMark.toLocaleString()} pts` : 'Not Available'}
                         </span>
                         {selectedCpus.length > 1 && cpu.benchmarks?.cpuMark === highestMultiThread && highestMultiThread > 0 && (
                           <span className="px-1.5 py-0.5 rounded-full bg-[#00ff88]/20 border border-[#00ff88]/40 text-[#00ff88] text-[9px] font-bold shrink-0">
@@ -437,7 +437,7 @@ function CpuCompareContent({
                                 <span className="truncate">{npuTops} TOPS ({cpu.cpuSpecs?.npuName || 'NPU'})</span>
                               </span>
                             ) : (
-                              <span className="text-ink-muted truncate">No dedicated NPU</span>
+                              <span className="text-ink-muted truncate">No Dedicated NPU</span>
                             )}
                           </div>
 
@@ -451,7 +451,7 @@ function CpuCompareContent({
 
                           <div className="h-10 flex items-center justify-between gap-2 border-b border-border-subtle text-[#38bdf8] font-bold min-w-0">
                             <span className="truncate">
-                              {cpu.benchmarks?.threadMark ? `${cpu.benchmarks.threadMark.toLocaleString()} pts` : 'Not available'}
+                              {cpu.benchmarks?.threadMark ? `${cpu.benchmarks.threadMark.toLocaleString()} pts` : 'Not Available'}
                             </span>
                             {selectedCpus.length > 1 && cpu.benchmarks?.threadMark === highestSingleThread && highestSingleThread > 0 && (
                               <span className="px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 border border-[#38bdf8]/40 text-[#38bdf8] text-[9px] font-bold shrink-0">
@@ -464,7 +464,7 @@ function CpuCompareContent({
                             <span className="truncate">
                               {cpu.benchmarks?.cinebenchR23SingleCore && cpu.benchmarks?.cinebenchR23MultiCore
                                 ? `${cpu.benchmarks.cinebenchR23SingleCore} / ${cpu.benchmarks.cinebenchR23MultiCore}`
-                                : 'Not available'}
+                                : 'Not Available'}
                             </span>
                           </div>
 
@@ -472,7 +472,7 @@ function CpuCompareContent({
                             <span className="truncate">
                               {cpu.benchmarks?.geekbench6SingleCore && cpu.benchmarks?.geekbench6MultiCore
                                 ? `${cpu.benchmarks.geekbench6SingleCore} / ${cpu.benchmarks.geekbench6MultiCore}`
-                                : 'Not available'}
+                                : 'Not Available'}
                             </span>
                           </div>
 
@@ -526,7 +526,7 @@ function CpuCompareContent({
                   Best Overall: <span className="text-[#00ff88]">{cpuVerdict.bestOverall.name}</span>
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-ink-secondary">
-                  Leads the combined single-thread, multi-core, and cache telemetry ({formatProductPriceRangeINR(cpuVerdict.bestOverall)}).
+                  Leads The Combined Single-Thread, Multi-Core, And Cache Telemetry ({formatProductPriceRangeINR(cpuVerdict.bestOverall)}).
                   {cpuVerdict.bestGaming.slug !== cpuVerdict.bestOverall.slug && ` Best for gaming/1T: ${cpuVerdict.bestGaming.name}.`}
                   {cpuVerdict.bestValue.slug !== cpuVerdict.bestOverall.slug && ` Best value per ₹: ${cpuVerdict.bestValue.name}.`}
                 </p>

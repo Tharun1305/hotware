@@ -4,6 +4,7 @@ import {
   Cpu, 
   CircuitBoard, 
   Laptop, 
+  Smartphone,
   ArrowRight, 
   Sparkles, 
   Zap, 
@@ -21,23 +22,23 @@ import { HardwareRepository } from '@/lib/repository';
 
 export const metadata = {
   title: 'Hardware Comparator Hub | HOTWARE',
-  description: 'Side-by-side architectural and benchmark comparison for CPUs, discrete GPUs, and gaming laptops.'
+  description: 'Side-By-Side Architectural And Benchmark Comparison For CPUs, Discrete GPUs, Laptops, And Smartphones.'
 };
 
 const cpuCount = HardwareRepository.getCPUs().length;
 const gpuCount = HardwareRepository.getGPUs().length;
 const laptopCount = HardwareRepository.getLaptops().length;
+const smartphoneCount = HardwareRepository.getSmartphones().length;
 
 const COMPARATOR_DOMAINS = [
   {
-    title: 'CPU Architecture Comparator',
+    title: 'CPU Comparator',
     badge: 'Intel • AMD',
     accent: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.15)',
     icon: Cpu,
     href: '/compare/cpu',
     catalogCount: `${cpuCount.toLocaleString()} Verified Processors`,
-    description: 'Side-by-side architectural telemetry covering Intel Core (i3/i5/i7/i9, Core Ultra) and AMD Ryzen (3/5/7/9, X3D).',
+    description: 'Side-By-Side Architectural Telemetry Covering Intel Core (i3/i5/i7/i9, Core Ultra) And AMD Ryzen (3/5/7/9, X3D).',
     metrics: [
       { name: 'P/E Core Topology', icon: Layers },
       { name: '3D V-Cache Hierarchy', icon: Zap },
@@ -47,14 +48,13 @@ const COMPARATOR_DOMAINS = [
     ]
   },
   {
-    title: 'GPU Silicon Comparator',
+    title: 'GPU Comparator',
     badge: 'NVIDIA RTX • AMD Radeon',
     accent: '#00ff88',
-    glow: 'rgba(0, 255, 136, 0.15)',
     icon: CircuitBoard,
     href: '/compare/gpu',
     catalogCount: `${gpuCount.toLocaleString()} Discrete & Mobile GPUs`,
-    description: 'Discrete desktop PCIe add-in cards vs mobile laptop GPUs across NVIDIA GeForce RTX/GTX and AMD Radeon RX.',
+    description: 'Discrete Desktop PCIe Add-In Cards Vs Mobile Laptop GPUs Across NVIDIA GeForce RTX/GTX And AMD Radeon RX.',
     metrics: [
       { name: 'VRAM Buffer & Bus Width', icon: Layers },
       { name: 'Configured TGP Limits', icon: Zap },
@@ -64,14 +64,13 @@ const COMPARATOR_DOMAINS = [
     ]
   },
   {
-    title: 'Laptop & Notebook Comparator',
+    title: 'Laptop Comparator',
     badge: 'Gaming & Creator Laptops',
     accent: '#f59e0b',
-    glow: 'rgba(245, 158, 11, 0.15)',
     icon: Laptop,
     href: '/compare/laptop',
     catalogCount: `${laptopCount.toLocaleString()} Verified Configurations`,
-    description: 'Complete mobile systems compared across true configured OEM TGP limits, calibrated OLED/IPS displays, and vapor chamber thermals.',
+    description: 'Complete Mobile Systems Compared Across True Configured OEM TGP Limits, Calibrated OLED/IPS Displays, And Vapor Chamber Thermals.',
     metrics: [
       { name: 'Chassis TGP Limits (35W–140W)', icon: Zap },
       { name: 'Display Color Gamut & Hz', icon: Activity },
@@ -79,23 +78,43 @@ const COMPARATOR_DOMAINS = [
       { name: 'Battery Whr & Portability', icon: Layers },
       { name: 'RAM & NVMe Upgradability', icon: ShieldCheck },
     ]
+  },
+  {
+    title: 'Mobile Phone Comparator',
+    badge: 'iPhone • Android',
+    accent: '#a855f7',
+    icon: Smartphone,
+    href: '/compare/smartphone',
+    catalogCount: `${smartphoneCount.toLocaleString()} Verified Smartphones`,
+    description: 'Complete Apple iPhone Generation History (2007–2026) And India Android Flagships Across SoCs, Displays, Cameras, Charging, And IP Ratings.',
+    popular: [
+      { label: 'iPhone 18 Pro Vs Galaxy S26 Ultra', href: '/compare/smartphone?left=apple-iphone-18-pro&right=samsung-galaxy-s26-ultra-5g', meta: 'A20 Pro Vs SD 8 Elite Gen 5' },
+      { label: 'OnePlus 13 5G Vs iQOO 13 5G', href: '/compare/smartphone?left=oneplus-13-5g&right=iqoo-13-5g', meta: 'Snapdragon 8 Elite India Battle' }
+    ],
+    metrics: [
+      { name: 'SoC Architecture, CPU & GPU', icon: Cpu },
+      { name: 'OLED/LTPO Size, PPI & Hz', icon: Activity },
+      { name: 'Camera Array & Video Caps', icon: ShieldCheck },
+      { name: 'Battery mAh, Wired & MagSafe', icon: Zap },
+      { name: 'India Launch & Market Est.', icon: Gauge },
+    ]
   }
 ];
 
 export default function CompareHubPage() {
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8 sm:space-y-12">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8 sm:space-y-12">
       {/* Header */}
       <PageHeader
         kicker="PRECISION HARDWARE COMPARATOR HUB"
-        badge="3 COMPARATOR DOMAINS"
+        badge="4 COMPARATOR DOMAINS"
         badgeVariant="green"
         title="Precision Silicon & System Comparison"
-        description="Select a domain to launch side-by-side matrices across architectures, power envelopes, and laboratory benchmarks."
+        description="Select A Domain To Launch Side-By-Side Matrices Across Architectures, Power Envelopes, And Laboratory Benchmarks."
       />
 
       {/* Domain Cards Grid with Rich Telemetry Content */}
-      <StaggerContainer staggerDelay={0.06} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <StaggerContainer staggerDelay={0.06} className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {COMPARATOR_DOMAINS.map((t) => {
           const Icon = t.icon;
           return (
@@ -104,12 +123,6 @@ export default function CompareHubPage() {
                 elevated
                 className="rounded-3xl border border-border-glass-bright p-6 flex flex-col justify-between group hover:border-[#00ff88]/40 transition-all shadow-glass-md h-full"
               >
-                {/* Ambient Glow */}
-                <div 
-                  className="absolute -top-20 -right-20 w-44 h-44 rounded-full pointer-events-none opacity-20 blur-3xl transition-opacity group-hover:opacity-35"
-                  style={{ background: t.accent }}
-                />
-
                 <div className="space-y-4">
                   {/* Top Bar: Icon + Badge */}
                   <div className="flex items-center justify-between">
@@ -165,7 +178,7 @@ export default function CompareHubPage() {
 
                   <Link
                     href={t.href}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00ff88]/10 hover:bg-[#00ff88]/20 border border-transparent hover:border-[#00ff88]/45 hover:shadow-[0_0_16px_rgba(0,255,136,0.24)] text-xs font-sans font-semibold text-[#00ff88] transition-all cursor-pointer group/btn"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00ff88]/10 hover:bg-[#00ff88]/20 border border-transparent hover:border-[#00ff88]/45 hover:shadow-[0_0_16px_rgba(0,255,136,0.24)] text-xs font-sans font-semibold text-[#00ff88] transition-all cursor-pointer group/btn whitespace-nowrap shrink-0"
                   >
                     <span>Launch Domain</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />

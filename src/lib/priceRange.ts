@@ -74,6 +74,18 @@ export function computeEstimatedPriceRangeINR(
     .map((r) => r.priceINR);
 
   const hasLiveRetailerData = product.status === 'active' && inStockQuotes.length > 0;
+  if (
+    allQuotes.length === 0 &&
+    (!product.currentLowestPriceINR || product.currentLowestPriceINR <= 0) &&
+    (!product.msrpINR || product.msrpINR <= 0)
+  ) {
+    return {
+      min: 0,
+      max: 0,
+      hasLiveRetailerData: false,
+      label: 'Estimated Market Price',
+    };
+  }
   const refSpot =
     product.currentLowestPriceINR > 0
       ? product.currentLowestPriceINR
@@ -117,6 +129,10 @@ export function computeEstimatedPriceRangeINR(
     case 'monitors':
       lowAdjRatio = 0.05;
       highAdjRatio = 0.1;
+      break;
+    case 'smartphones':
+      lowAdjRatio = 0.04;
+      highAdjRatio = 0.085;
       break;
     default:
       lowAdjRatio = 0.045;

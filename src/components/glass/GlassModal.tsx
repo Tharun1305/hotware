@@ -95,14 +95,6 @@ export function GlassModal({
               ['--modal-glare-opacity' as string]: '0',
             }}
           >
-            {/* Desktop Specular Glare */}
-            <div
-              className="absolute inset-0 pointer-events-none transition-opacity duration-250 z-0 opacity-[var(--modal-glare-opacity,0)] rounded-2xl overflow-hidden hidden md:block"
-              style={{
-                background: 'radial-gradient(circle 320px at var(--modal-glare-x,50%) var(--modal-glare-y,50%), rgba(255, 255, 255, 0.12) 0%, rgba(0, 255, 136, 0.06) 45%, transparent 75%)',
-              }}
-            />
-
             {/* Specular Edge Top Highlight */}
             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none z-10" />
 
@@ -125,7 +117,7 @@ export function GlassModal({
                   type="button"
                   onClick={onClose}
                   className="w-8 h-8 rounded-full liquid-glass-pill hover:border-white/30 flex items-center justify-center text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
-                  aria-label="Close modal"
+                  aria-label="Close Modal"
                 >
                   <X className="w-4 h-4" />
                 </button>

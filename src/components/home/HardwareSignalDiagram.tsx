@@ -9,7 +9,7 @@ const STAGES = [
     id: 'stage-1',
     coordinate: 'STAGE 01',
     title: 'SILICON ARCHITECTURE',
-    subtitle: 'Micro-op cache, P/E-core IPC, bus width & lithography',
+    subtitle: 'Micro-Op Cache, P/E-Core IPC, Bus Width & Lithography',
     icon: Cpu,
     stat: '3nm / 4N TSMC Nodes',
     color: '#38bdf8'
@@ -18,7 +18,7 @@ const STAGES = [
     id: 'stage-2',
     coordinate: 'STAGE 02',
     title: 'THERMAL & TGP LIMITS',
-    subtitle: 'Chassis wattage envelope & sustained dissipation',
+    subtitle: 'Chassis Wattage Envelope & Sustained Dissipation',
     icon: Gauge,
     stat: '35W - 140W Range',
     color: '#00ff88'
@@ -27,7 +27,7 @@ const STAGES = [
     id: 'stage-3',
     coordinate: 'STAGE 03',
     title: 'LABORATORY BENCHMARKS',
-    subtitle: 'Multi-pass Geekbench 6, Blender Cycles, 1% low FPS',
+    subtitle: 'Multi-Pass Geekbench 6, Blender Cycles, 1% Low FPS',
     icon: CircuitBoard,
     stat: 'Deterministic Data',
     color: '#f59e0b'
@@ -36,7 +36,7 @@ const STAGES = [
     id: 'stage-4',
     coordinate: 'STAGE 04',
     title: 'PRICE TELEMETRY',
-    subtitle: '180-day historical retailer trends across Indian vendors',
+    subtitle: '180-Day Historical Retailer Trends Across Indian Vendors',
     icon: DollarSign,
     stat: 'Daily INR Snapshots',
     color: '#a78bfa'
@@ -45,7 +45,7 @@ const STAGES = [
     id: 'stage-5',
     coordinate: 'STAGE 05',
     title: 'AI WORKLOAD SOLVER',
-    subtitle: 'Deterministic match for ROS 2, PyTorch, Rendering, Gaming',
+    subtitle: 'Deterministic Match For ROS 2, PyTorch, Rendering, Gaming',
     icon: Sparkles,
     stat: 'Grounded Output',
     color: '#00ff88'
@@ -86,7 +86,7 @@ export function HardwareSignalDiagram() {
       </div>
 
       {/* Interactive Process Pipeline */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3.5 relative z-10" role="tablist" aria-label="Hardware telemetry pipeline stages">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3.5 relative z-10" role="tablist" aria-label="Hardware Telemetry Pipeline Stages">
         {STAGES.map((stage, idx) => {
           const Icon = stage.icon;
           const isActive = activeStage === idx;

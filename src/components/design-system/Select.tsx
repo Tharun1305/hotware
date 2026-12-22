@@ -18,7 +18,7 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
   ({ options, icon, label, className = '', ...props }, ref) => {
     return (
-      <div className={`relative inline-flex items-center ${className || 'w-full'}`}>
+      <div className={`relative inline-flex items-center min-w-0 max-w-full ${className || 'w-full'}`}>
         {icon && (
           <span className="absolute left-3 text-ink-muted pointer-events-none z-10">
             {icon}
@@ -26,7 +26,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         )}
         <select
           ref={ref}
-          className={`w-full appearance-none liquid-glass-pill py-2 text-xs font-mono text-ink-primary bg-[var(--bg-surface)] border border-border-glass focus:outline-none focus:border-[#00ff88]/60 focus:shadow-glass-glow-green cursor-pointer transition-all ${
+          className={`w-full min-w-0 truncate appearance-none liquid-glass-pill py-2 text-xs font-mono text-ink-primary bg-[var(--bg-surface)] border border-border-glass focus:outline-none focus:border-[#00ff88]/60 focus:shadow-glass-glow-green cursor-pointer transition-all ${
             icon ? 'pl-9 pr-9' : 'pl-4 pr-9'
           }`}
           {...props}

@@ -35,7 +35,7 @@ const ACTIVE_SESSION_KEY = 'hotware_advisor_active_session_id';
 export const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  content: 'Hi! Welcome to Hotware AI Advisor. Ask me anything about CPUs, GPUs, laptops, compatibility, or PC builds.',
+  content: 'Hi! Welcome To Hotware AI Advisor. Ask Me Anything About CPUs, GPUs, Laptops, Smartphones, Compatibility, Or PC Builds.',
   timestamp: 'Ready',
 };
 

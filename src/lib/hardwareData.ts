@@ -8,9 +8,11 @@ import {
 import gpuDatabase from '@/data/gpuDatabase.json';
 import cpuDatabase from '@/data/cpuDatabase.json';
 import expansionCatalogue from '@/data/expansionCatalogue.json';
+import smartphoneDatabase from '@/data/smartphoneDatabase.json';
 import { computeEstimatedPriceRangeINR } from '@/lib/priceRange';
+import { toTitleCase } from '@/lib/formatters';
 
-export const BRANDS: Brand[] = [
+const RAW_BRANDS: Brand[] = [
   {
     id: 'nvidia',
     name: 'NVIDIA',
@@ -51,8 +53,8 @@ export const BRANDS: Brand[] = [
     originCountry: 'United States',
     foundedYear: 1976,
     websiteUrl: 'https://www.apple.com',
-    overview: 'Creator of Apple Silicon (M-series SOCs) built on ARM architectures with unified memory and extreme energy efficiency.',
-    categories: ['cpus', 'laptops', 'desktop-pcs'],
+    overview: 'Creator of Apple Silicon (M-series SOCs) and A-series mobile silicon (iPhone) built on ARM architectures with extreme energy efficiency.',
+    categories: ['cpus', 'laptops', 'desktop-pcs', 'smartphones'],
     ticker: 'AAPL'
   },
   {
@@ -155,8 +157,8 @@ export const BRANDS: Brand[] = [
     originCountry: 'South Korea',
     foundedYear: 1969,
     websiteUrl: 'https://semiconductor.samsung.com',
-    overview: 'World leader in V-NAND flash storage, DRAM memory fabrication, and high-performance PCIe Gen 4/5 990 PRO NVMe SSDs.',
-    categories: ['ssds', 'ram', 'monitors']
+    overview: 'World leader in V-NAND flash storage, DRAM memory fabrication, Galaxy S flagship smartphones, Exynos mobile SoCs, and OLED displays.',
+    categories: ['ssds', 'ram', 'monitors', 'smartphones']
   },
   {
     id: 'kingston',
@@ -479,21 +481,40 @@ export const BRANDS: Brand[] = [
   { id: 'framework', name: 'Framework', slug: 'framework', originCountry: 'United States', foundedYear: 2020, websiteUrl: 'https://frame.work', overview: 'Modular, repairable laptops with swappable Expansion Cards and AMD silicon.', categories: ['laptops'] },
   { id: 'huawei', name: 'Huawei', slug: 'huawei', originCountry: 'China', foundedYear: 1987, websiteUrl: 'https://consumer.huawei.com', overview: 'MateBook slim ultrabooks featuring high-resolution 3:2/16:10 displays.', categories: ['laptops'] },
   { id: 'honor', name: 'Honor', slug: 'honor', originCountry: 'China', foundedYear: 2013, websiteUrl: 'https://www.honor.com', overview: 'MagicBook productivity laptops with thin-and-light metal chassis.', categories: ['laptops'] },
-  { id: 'infinix', name: 'Infinix', slug: 'infinix', originCountry: 'Hong Kong', foundedYear: 2013, websiteUrl: 'https://www.infinixmobility.com', overview: 'Value-focused Indian market ultrabooks including the Zero Book series.', categories: ['laptops'] },
-  { id: 'xiaomi', name: 'Xiaomi', slug: 'xiaomi', originCountry: 'China', foundedYear: 2010, websiteUrl: 'https://www.mi.com', overview: 'RedmiBook Pro productivity notebooks balancing battery life and high-refresh panels.', categories: ['laptops'] },
+  { id: 'infinix', name: 'Infinix', slug: 'infinix', originCountry: 'Hong Kong', foundedYear: 2013, websiteUrl: 'https://www.infinixmobility.com', overview: 'Value-focused Indian market ultrabooks and GT-series gaming smartphones.', categories: ['laptops', 'smartphones'] },
+  { id: 'xiaomi', name: 'Xiaomi', slug: 'xiaomi', originCountry: 'China', foundedYear: 2010, websiteUrl: 'https://www.mi.com', overview: 'Leica-co-engineered flagship smartphones, RedmiBook Pro notebooks, and AIoT silicon.', categories: ['laptops', 'smartphones'] },
+  { id: 'google', name: 'Google Pixel', slug: 'google', originCountry: 'United States', foundedYear: 1998, websiteUrl: 'https://store.google.com', overview: 'Custom Tensor mobile silicon and Android reference Pixel flagship and a-series smartphones.', categories: ['smartphones'], ticker: 'GOOGL' },
+  { id: 'oneplus', name: 'OnePlus', slug: 'oneplus', originCountry: 'China', foundedYear: 2013, websiteUrl: 'https://www.oneplus.in', overview: 'Performance-driven flagship and R-series Indian smartphones featuring ProXDR LTPO AMOLED displays and SUPERVOOC charging.', categories: ['smartphones'] },
+  { id: 'nothing', name: 'Nothing', slug: 'nothing', originCountry: 'United Kingdom', foundedYear: 2020, websiteUrl: 'https://nothing.tech', overview: 'London consumer tech brand designing Phone flagship and a-series smartphones with Glyph hardware interfaces.', categories: ['smartphones'] },
+  { id: 'iqoo', name: 'iQOO', slug: 'iqoo', originCountry: 'China', foundedYear: 2019, websiteUrl: 'https://www.iqoo.com/in', overview: 'Performance-tuned esports and flagship smartphones combining top-tier Snapdragon silicon with ultra-fast FlashCharge.', categories: ['smartphones'] },
+  { id: 'redmi', name: 'Redmi', slug: 'redmi', originCountry: 'China', foundedYear: 2013, websiteUrl: 'https://www.mi.com/in', overview: 'Xiaomi sub-brand delivering high-value Note Pro+ and K-series performance smartphones across India.', categories: ['smartphones'] },
+  { id: 'poco', name: 'POCO', slug: 'poco', originCountry: 'India / China', foundedYear: 2018, websiteUrl: 'https://www.po.co', overview: 'Performance-focused Indian smartphone brand engineered for high-refresh gaming displays and Silicon-Carbon batteries.', categories: ['smartphones'] },
+  { id: 'realme', name: 'realme', slug: 'realme', originCountry: 'China', foundedYear: 2018, websiteUrl: 'https://www.realme.com/in', overview: 'High-speed charging GT flagships and mainstream 5G smartphones across the Indian market.', categories: ['smartphones'] },
+  { id: 'vivo', name: 'vivo', slug: 'vivo', originCountry: 'China', foundedYear: 2009, websiteUrl: 'https://www.vivo.com/in', overview: 'ZEISS-engineered optical telephoto flagships including the X-series photography lineup.', categories: ['smartphones'] },
+  { id: 'motorola', name: 'Motorola', slug: 'motorola', originCountry: 'United States', foundedYear: 1928, websiteUrl: 'https://www.motorola.in', overview: 'Android pioneer producing clean near-stock flagships, Signature ultra-tier devices, and Moto Edge smartphones.', categories: ['smartphones'] },
+  { id: 'oppo', name: 'OPPO', slug: 'oppo', originCountry: 'China', foundedYear: 2004, websiteUrl: 'https://www.oppo.com/in', overview: 'Imaging-focused Find X flagships paired with high-wattage SUPERVOOC / AIRVOOC charging systems.', categories: ['smartphones'] },
+  { id: 'tecno', name: 'Tecno', slug: 'tecno', originCountry: 'Hong Kong', foundedYear: 2006, websiteUrl: 'https://www.tecno-mobile.in', overview: 'Indian mainstream Spark and Camon 5G smartphones prioritizing large battery endurance and durability.', categories: ['smartphones'] },
+  { id: 'lava', name: 'Lava', slug: 'lava', originCountry: 'India', foundedYear: 2009, websiteUrl: 'https://www.lavamobiles.com', overview: 'Homegrown Indian mobile manufacturer producing budget Bold 5G and Agni-series smartphones.', categories: ['smartphones'] },
   { id: 'dynabook', name: 'Dynabook', slug: 'dynabook', originCountry: 'Japan', foundedYear: 1985, websiteUrl: 'https://dynabook.com', overview: 'Enterprise Tecra business laptops built for durability and security.', categories: ['laptops'] },
   { id: 'fujitsu', name: 'Fujitsu', slug: 'fujitsu', originCountry: 'Japan', foundedYear: 1935, websiteUrl: 'https://www.fujitsu.com', overview: 'Ultralight Japanese corporate Lifebook U-series notebooks.', categories: ['laptops'] },
   { id: 'chuwi', name: 'Chuwi', slug: 'chuwi', originCountry: 'China', foundedYear: 2004, websiteUrl: 'https://www.chuwi.com', overview: 'Budget CoreBook compact laptops for students and everyday office workloads.', categories: ['laptops'] },
   { id: 'avita', name: 'Avita', slug: 'avita', originCountry: 'Hong Kong', foundedYear: 2016, websiteUrl: 'https://www.avita.com', overview: 'Entry-level thin-and-light Liber notebooks in the Indian consumer segment.', categories: ['laptops'] }
 ];
 
-export const CATEGORIES: ProductCategory[] = [
+export const BRANDS: Brand[] = RAW_BRANDS.map((b) => ({
+  ...b,
+  originCountry: toTitleCase(b.originCountry),
+  overview: toTitleCase(b.overview),
+}));
+
+const RAW_CATEGORIES: ProductCategory[] = [
   { id: 'cpus', name: 'Processors (CPUs)', slug: 'cpus', description: 'Desktop and mobile microprocessors from AMD, Intel, and Apple.' },
   { id: 'desktop-cpus', name: 'Desktop CPUs', slug: 'desktop-cpus', description: 'High-performance desktop socketed processors (AM5, LGA1700).' },
   { id: 'laptop-cpus', name: 'Laptop CPUs', slug: 'laptop-cpus', description: 'Power-efficient and enthusiast mobile BGA silicon.' },
   { id: 'gpus', name: 'Graphics Cards (GPUs)', slug: 'gpus', description: 'Discrete desktop and laptop graphics silicon with architecture and TGP details.' },
   { id: 'desktop-gpus', name: 'Desktop GPUs', slug: 'desktop-gpus', description: 'PCIe discrete desktop graphics cards with full TDP power envelopes.' },
   { id: 'laptop-gpus', name: 'Laptop GPUs', slug: 'laptop-gpus', description: 'Mobile graphics silicon with manufacturer-configured TGP and Dynamic Boost.' },
+  { id: 'smartphones', name: 'Smartphones', slug: 'smartphones', description: 'Complete Apple iPhone lineup (2007–2026) and India Android flagship & mid-range mobile specifications.' },
   { id: 'laptops', name: 'Laptops & Workstations', slug: 'laptops', description: 'Complete notebooks with verified TGP, displays, and thermal telemetry.' },
   { id: 'desktop-pcs', name: 'Desktop PCs & Systems', slug: 'desktop-pcs', description: 'Prebuilt enthusiast desktops and workstation towers.' },
   { id: 'ram', name: 'Memory (RAM)', slug: 'ram', description: 'Desktop DIMMs and mobile SO-DIMMs across DDR4 and DDR5 generations.' },
@@ -518,6 +539,12 @@ export const CATEGORIES: ProductCategory[] = [
   { id: 'usb-hubs', name: 'USB Hubs & Adapters', slug: 'usb-hubs', description: 'Multiport USB-C hubs, USB4 display adapters, and compact travel docks.' },
   { id: 'peripherals', name: 'Peripherals & Audio', slug: 'peripherals', description: 'Streaming decks, studio controllers, and companion hardware.' }
 ];
+
+export const CATEGORIES: ProductCategory[] = RAW_CATEGORIES.map((c) => ({
+  ...c,
+  name: toTitleCase(c.name),
+  description: toTitleCase(c.description),
+}));
 
 // Helper to generate realistic historical price points
 const generatePricePoints = (basePrice: number, volatility: number = 0.05) => {
@@ -2566,18 +2593,26 @@ const gpuSlugs = new Set(extraGpus.map(g => g.slug));
 const extraCpus = cpuDbList.filter(c => !curatedSlugs.has(c.slug) && !gpuSlugs.has(c.slug));
 const existingSlugsAll = new Set([...curatedSlugs, ...gpuSlugs, ...extraCpus.map(c => c.slug)]);
 const extraExpansion = (expansionCatalogue as unknown as ProductComplete[]).filter(e => !existingSlugsAll.has(e.slug));
+const existingWithExpansion = new Set([...existingSlugsAll, ...extraExpansion.map(e => e.slug)]);
+const extraSmartphones = (smartphoneDatabase as unknown as ProductComplete[]).filter(s => !existingWithExpansion.has(s.slug));
 
-export const PRODUCTS: ProductComplete[] = [...enrichedCurated, ...extraGpus, ...extraCpus, ...extraExpansion].map((p) => {
+export const PRODUCTS: ProductComplete[] = [...enrichedCurated, ...extraGpus, ...extraCpus, ...extraExpansion, ...extraSmartphones].map((p) => {
   const range = computeEstimatedPriceRangeINR(p);
   return {
     ...p,
+    shortSummary: toTitleCase(p.shortSummary),
+    verificationSource: p.verificationSource ? toTitleCase(p.verificationSource) : p.verificationSource,
+    tags: Array.isArray(p.tags) ? p.tags.map((t) => toTitleCase(t)) : p.tags,
+    specSummaryPairs: Array.isArray(p.specSummaryPairs)
+      ? p.specSummaryPairs.map((pair) => ({ label: toTitleCase(pair.label), value: toTitleCase(pair.value) }))
+      : p.specSummaryPairs,
     estimatedPriceMinINR: range.min,
     estimatedPriceMaxINR: range.max,
     hasLiveRetailerData: range.hasLiveRetailerData,
   };
 });
 
-export const NEWS_ARTICLES: NewsArticle[] = [
+const RAW_NEWS_ARTICLES: NewsArticle[] = [
   {
     id: 'news-blackwell-b200-announcement',
     headline: 'NVIDIA Expands Blackwell Architecture Deployments and Outlines RTX 50-Series Roadmap',
@@ -2635,5 +2670,13 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     relatedProductIds: ['ssd-samsung-990-pro-2tb', 'ssd-crucial-t700-2tb']
   }
 ];
+
+export const NEWS_ARTICLES: NewsArticle[] = RAW_NEWS_ARTICLES.map((a) => ({
+  ...a,
+  headline: toTitleCase(a.headline),
+  summary: toTitleCase(a.summary),
+  contentSnippet: toTitleCase(a.contentSnippet),
+  category: toTitleCase(a.category),
+}));
 
 export { GLOSSARY_TERMS } from '@/data/glossaryData';

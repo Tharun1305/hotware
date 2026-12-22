@@ -21,8 +21,8 @@ const SEED_CPU_SLUGS = [
 ];
 
 export const metadata = {
-  title: 'CPU Architecture Comparator | HOTWARE',
-  description: 'Compare Intel Core & AMD Ryzen processors across cores, IPC clocks, 3D V-Cache, TDP limits, and benchmarks.',
+  title: 'CPU Comparator | HOTWARE',
+  description: 'Compare Intel Core & AMD Ryzen Processors Across Cores, IPC Clocks, 3D V-Cache, TDP Limits, And Benchmarks.',
 };
 
 export default function CpuComparePage() {

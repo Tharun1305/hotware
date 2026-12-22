@@ -13,7 +13,7 @@ import {
   Check,
 } from 'lucide-react';
 import { Brand, CategorySlug, ProductCategory, ProductComplete } from '@/types/hardware';
-import { formatProductPriceRangeINR } from '@/lib/formatters';
+import { formatProductPriceRangeINR, toTitleCase } from '@/lib/formatters';
 import { UniversalSearchBar } from '@/components/search/UniversalSearchBar';
 import { useComparison } from '@/context/ComparisonContext';
 import { GlassCard } from '@/components/glass';
@@ -178,16 +178,34 @@ function getHardwareTelemetry(prod: ProductComplete) {
     };
   }
 
-  const formattedCategory = prod.category.replace(/-/g, ' ');
+  if (prod.smartphoneSpecs) {
+    const sm = prod.smartphoneSpecs;
+    const disp = sm.displaySizeInches ? `${sm.displaySizeInches}" ${sm.refreshRateHz ? `${sm.refreshRateHz}Hz` : ''}`.trim() : sm.displayType;
+    const mem = sm.ramOptions.length > 0 ? sm.ramOptions[sm.ramOptions.length - 1].replace(/\s*\(.*?\)/g, '') : 'N/A';
+    const bat = sm.batteryMah ? `${sm.batteryMah} mAh` : sm.releaseYear.toString();
+    return {
+      categoryLabel: 'Smartphone',
+      categoryTextColor: 'text-purple-400',
+      dotColor: 'bg-purple-400',
+      chipBadge: `${sm.releaseYear} • ${sm.chipset.replace('Apple ', '')}`,
+      metrics: [
+        { label: 'Display', value: disp },
+        { label: 'RAM', value: mem },
+        { label: 'Battery', value: bat },
+      ],
+    };
+  }
+
+  const formattedCategory = toTitleCase(prod.category.replace(/-/g, ' '));
   return {
-    categoryLabel: formattedCategory.charAt(0).toUpperCase() + formattedCategory.slice(1),
+    categoryLabel: formattedCategory,
     categoryTextColor: 'text-ink-secondary',
     dotColor: 'bg-[#00ff88]',
     chipBadge: prod.brandId.toUpperCase(),
     metrics: [
       { label: 'Category', value: formattedCategory },
       { label: 'Brand', value: prod.brandId.toUpperCase() },
-      { label: 'Spec', value: prod.tags[2] || prod.modelNumber || 'Standard' },
+      { label: 'Spec', value: toTitleCase(prod.tags[2] || prod.modelNumber || 'Standard') },
     ],
   };
 }
@@ -288,7 +306,16 @@ type SortOption =
   | 'newest'
   | 'benchmark-cpu'
   | 'benchmark-thread'
-  | 'lowest-power';
+  | 'lowest-power'
+  | 'battery-desc'
+  | 'refresh-desc'
+  | 'display-desc';
+
+const SMARTPHONE_YEARS = Array.from({ length: 20 }, (_, i) => String(2026 - i));
+const SMARTPHONE_BRAND_IDS = new Set([
+  'apple', 'samsung', 'google', 'oneplus', 'xiaomi', 'iqoo', 'nothing',
+  'redmi', 'poco', 'realme', 'vivo', 'motorola', 'oppo', 'infinix', 'tecno', 'lava'
+]);
 
 function ExplorerContent({
   categories,
@@ -312,6 +339,11 @@ function ExplorerContent({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [maxPrice, setMaxPrice] = useState<number>(800000);
+  const [phoneYear, setPhoneYear] = useState<string>('all');
+  const [phoneChipset, setPhoneChipset] = useState<string>('all');
+  const [phoneMinRam, setPhoneMinRam] = useState<string>('all');
+  const [phoneMinStorage, setPhoneMinStorage] = useState<string>('all');
+  const [phoneDisplay, setPhoneDisplay] = useState<string>('all');
 
   const [products, setProducts] = useState<ProductComplete[]>(initialProducts);
   const [totalMatches, setTotalMatches] = useState<number>(totalCatalogCount);
@@ -325,7 +357,32 @@ function ExplorerContent({
     selectedBrand === 'all' &&
     !searchQuery &&
     maxPrice === 800000 &&
+    phoneYear === 'all' &&
+    phoneChipset === 'all' &&
+    phoneMinRam === 'all' &&
+    phoneMinStorage === 'all' &&
+    phoneDisplay === 'all' &&
     sortBy === 'newest';
+
+  const buildFilterQueryParams = useCallback((offsetVal: number, limitVal: number) => {
+    const params = new URLSearchParams({
+      category: selectedCategory,
+      brand: selectedBrand,
+      q: searchQuery.trim(),
+      sort: sortBy,
+      maxPrice: String(maxPrice),
+      offset: String(offsetVal),
+      limit: String(limitVal),
+    });
+    if (selectedCategory === 'smartphones') {
+      if (phoneYear !== 'all') params.set('year', phoneYear);
+      if (phoneChipset !== 'all') params.set('chipset', phoneChipset);
+      if (phoneMinRam !== 'all') params.set('minRamGB', phoneMinRam);
+      if (phoneMinStorage !== 'all') params.set('minStorageGB', phoneMinStorage);
+      if (phoneDisplay !== 'all') params.set('displayBucket', phoneDisplay);
+    }
+    return params.toString();
+  }, [selectedCategory, selectedBrand, searchQuery, sortBy, maxPrice, phoneYear, phoneChipset, phoneMinRam, phoneMinStorage, phoneDisplay]);
 
   useEffect(() => {
     setVisibleCount(6);
@@ -335,15 +392,7 @@ function ExplorerContent({
       return;
     }
 
-    const qs = new URLSearchParams({
-      category: selectedCategory,
-      brand: selectedBrand,
-      q: searchQuery.trim(),
-      sort: sortBy,
-      maxPrice: String(maxPrice),
-      offset: '0',
-      limit: '24',
-    }).toString();
+    const qs = buildFilterQueryParams(0, 24);
 
     const cached = cacheRef.current.get(qs);
     if (cached) {
@@ -378,20 +427,12 @@ function ExplorerContent({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [selectedCategory, selectedBrand, searchQuery, sortBy, maxPrice, isDefaultInitial, initialProducts, totalCatalogCount]);
+  }, [buildFilterQueryParams, searchQuery, isDefaultInitial, initialProducts, totalCatalogCount]);
 
   const fetchMoreBatch = async (batchSize: number) => {
     setIsFetching(true);
     try {
-      const qs = new URLSearchParams({
-        category: selectedCategory,
-        brand: selectedBrand,
-        q: searchQuery.trim(),
-        sort: sortBy,
-        maxPrice: String(maxPrice),
-        offset: String(products.length),
-        limit: String(batchSize),
-      }).toString();
+      const qs = buildFilterQueryParams(products.length, batchSize);
       const res = await fetch(`/api/products?${qs}`);
       if (!res.ok) return 0;
       const data = await res.json();
@@ -447,20 +488,25 @@ function ExplorerContent({
     setSelectedBrand('all');
     setSearchQuery('');
     setMaxPrice(800000);
+    setPhoneYear('all');
+    setPhoneChipset('all');
+    setPhoneMinRam('all');
+    setPhoneMinStorage('all');
+    setPhoneDisplay('all');
     setSortBy('newest');
     router.push('/explorer');
   };
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
         kicker="HARDWARE CATALOGUE REPOSITORY"
         badge="NODE_04"
         badgeVariant="green"
         title="Silicon & Component Explorer"
-        description="Filter and cross-reference verified processors, graphics silicon, memory, motherboards, and NVMe drives with Indian market pricing."
-        searchBar={<UniversalSearchBar placeholder="Search across all hardware categories..." />}
+        description="Filter And Cross-Reference Verified Processors, Graphics Silicon, Memory, Motherboards, And NVMe Drives With Indian Market Pricing."
+        searchBar={<UniversalSearchBar placeholder="Search Across All Hardware Categories..." />}
       />
 
       <div className="max-w-7xl mx-auto mt-6 space-y-4">
@@ -472,10 +518,10 @@ function ExplorerContent({
           <div className="text-ink-secondary flex items-center gap-2">
             <span className={`w-2 h-2 rounded-full shrink-0 ${isFetching ? 'bg-amber-400 animate-ping' : 'bg-[#00ff88] animate-pulse'}`} />
             <span>
-              {isFetching ? 'Updating catalogue...' : (
+              {isFetching ? 'Updating Catalogue...' : (
                 <>
-                  Showing <span className="text-[#00ff88] font-bold">{visibleProducts.length.toLocaleString()}</span> of{' '}
-                  <span className="text-ink-primary font-semibold">{totalMatches.toLocaleString()}</span> verified hardware units
+                  Showing <span className="text-[#00ff88] font-bold">{visibleProducts.length.toLocaleString()}</span> Of{' '}
+                  <span className="text-ink-primary font-semibold">{totalMatches.toLocaleString()}</span> Verified Hardware Units
                 </>
               )}
             </span>
@@ -483,7 +529,20 @@ function ExplorerContent({
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
             <Select
               value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value as CategorySlug | 'all')}
+              onChange={(e) => {
+                const nextCat = e.target.value as CategorySlug | 'all';
+                setSelectedCategory(nextCat);
+                setSelectedBrand('all');
+                setPhoneYear('all');
+                setPhoneChipset('all');
+                setPhoneMinRam('all');
+                setPhoneMinStorage('all');
+                setPhoneDisplay('all');
+                setMaxPrice(800000);
+                if (nextCat !== 'smartphones' && (sortBy === 'battery-desc' || sortBy === 'refresh-desc' || sortBy === 'display-desc')) {
+                  setSortBy('newest');
+                }
+              }}
               className="w-full sm:w-56"
               options={[
                 { value: 'all', label: `All Components (${totalCatalogCount})` },
@@ -494,18 +553,128 @@ function ExplorerContent({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="w-full sm:w-52"
-              options={[
-                { value: 'newest', label: 'Sort: Latest Release' },
-                { value: 'benchmark-cpu', label: 'Sort: Highest Multi-Thread' },
-                { value: 'benchmark-thread', label: 'Sort: Highest Single-Thread' },
-                { value: 'lowest-power', label: 'Sort: Lowest TDP / Power' },
-                { value: 'price-asc', label: 'Price: Low to High' },
-                { value: 'price-desc', label: 'Price: High to Low' },
-                { value: 'name', label: 'Product Name' },
-              ]}
+              options={
+                selectedCategory === 'smartphones'
+                  ? [
+                      { value: 'newest', label: 'Sort: Latest Release' },
+                      { value: 'price-asc', label: 'Price: Low To High' },
+                      { value: 'price-desc', label: 'Price: High To Low' },
+                      { value: 'battery-desc', label: 'Battery Capacity (mAh)' },
+                      { value: 'refresh-desc', label: 'Refresh Rate (Hz)' },
+                      { value: 'display-desc', label: 'Display Size (Inches)' },
+                      { value: 'name', label: 'Brand / Model Name' },
+                    ]
+                  : [
+                      { value: 'newest', label: 'Sort: Latest Release' },
+                      { value: 'benchmark-cpu', label: 'Sort: Highest Multi-Thread' },
+                      { value: 'benchmark-thread', label: 'Sort: Highest Single-Thread' },
+                      { value: 'lowest-power', label: 'Sort: Lowest TDP / Power' },
+                      { value: 'price-asc', label: 'Price: Low To High' },
+                      { value: 'price-desc', label: 'Price: High To Low' },
+                      { value: 'name', label: 'Product Name' },
+                    ]
+              }
             />
           </div>
         </ScrollReveal>
+
+        {selectedCategory === 'smartphones' && (
+          <div className="p-3.5 sm:px-5 rounded-2xl liquid-glass border border-purple-500/20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 text-xs font-mono">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter Model, Chipset..."
+              className="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-[#00ff88]/50 min-h-[38px]"
+            />
+            <Select
+              value={selectedBrand}
+              onChange={(e) => setSelectedBrand(e.target.value)}
+              options={[
+                { value: 'all', label: 'All Brands' },
+                ...brands
+                  .filter((b) => SMARTPHONE_BRAND_IDS.has(b.id))
+                  .map((b) => ({ value: b.id, label: b.name })),
+              ]}
+            />
+            <Select
+              value={phoneYear}
+              onChange={(e) => setPhoneYear(e.target.value)}
+              options={[
+                { value: 'all', label: 'Any Year (2007–26)' },
+                ...SMARTPHONE_YEARS.map((y) => ({ value: y, label: y })),
+              ]}
+            />
+            <Select
+              value={phoneChipset}
+              onChange={(e) => setPhoneChipset(e.target.value)}
+              options={[
+                { value: 'all', label: 'Any Chipset' },
+                { value: 'Apple A20', label: 'Apple A20 Pro' },
+                { value: 'Apple A19', label: 'Apple A19 / Pro' },
+                { value: 'Apple A18', label: 'Apple A18 / Pro' },
+                { value: 'Apple A17', label: 'Apple A17 Pro' },
+                { value: 'Apple A16', label: 'Apple A16 Bionic' },
+                { value: 'Apple A15', label: 'Apple A15 Bionic' },
+                { value: 'Snapdragon 8 Elite', label: 'Snapdragon 8 Elite' },
+                { value: 'Snapdragon 8 Gen', label: 'Snapdragon 8 Gen' },
+                { value: 'Dimensity', label: 'MediaTek Dimensity' },
+                { value: 'Tensor', label: 'Google Tensor' },
+                { value: 'Exynos', label: 'Samsung Exynos' },
+              ]}
+            />
+            <Select
+              value={phoneMinRam}
+              onChange={(e) => setPhoneMinRam(e.target.value)}
+              options={[
+                { value: 'all', label: 'Any RAM' },
+                { value: '4', label: '4 GB+ RAM' },
+                { value: '6', label: '6 GB+ RAM' },
+                { value: '8', label: '8 GB+ RAM' },
+                { value: '12', label: '12 GB+ RAM' },
+                { value: '16', label: '16 GB+ RAM' },
+              ]}
+            />
+            <Select
+              value={phoneMinStorage}
+              onChange={(e) => setPhoneMinStorage(e.target.value)}
+              options={[
+                { value: 'all', label: 'Any Storage' },
+                { value: '64', label: '64 GB+' },
+                { value: '128', label: '128 GB+' },
+                { value: '256', label: '256 GB+' },
+                { value: '512', label: '512 GB+' },
+                { value: '1024', label: '1 TB+' },
+              ]}
+            />
+            <div className="flex gap-2">
+              <Select
+                value={phoneDisplay}
+                onChange={(e) => setPhoneDisplay(e.target.value)}
+                className="flex-1"
+                options={[
+                  { value: 'all', label: 'Any Size' },
+                  { value: 'compact', label: 'Compact (≤6.1")' },
+                  { value: 'standard', label: 'Mid (6.2–6.6")' },
+                  { value: 'large', label: 'Large (>6.6")' },
+                ]}
+              />
+              <Select
+                value={String(maxPrice)}
+                onChange={(e) => setMaxPrice(Number(e.target.value))}
+                className="flex-1"
+                options={[
+                  { value: '800000', label: 'Any ₹' },
+                  { value: '25000', label: '≤₹25k' },
+                  { value: '50000', label: '≤₹50k' },
+                  { value: '85000', label: '≤₹85k' },
+                  { value: '130000', label: '≤₹1.3L' },
+                  { value: '180000', label: '≤₹1.8L' },
+                ]}
+              />
+            </div>
+          </div>
+        )}
 
         <div
           className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 transition-opacity duration-150 ${
@@ -573,7 +742,7 @@ function ExplorerContent({
           <EmptyState
             icon={<Search className="w-6 h-6 text-ink-muted" />}
             title="No Matching Hardware SKUs Found"
-            description="No components matched your criteria. Clear your search or reset filters to explore the catalog."
+            description="No Components Matched Your Criteria. Clear Your Search Or Reset Filters To Explore The Catalog."
             action={
               <button
                 type="button"

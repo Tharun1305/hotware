@@ -108,18 +108,6 @@ export const LiquidGlass = React.forwardRef<HTMLDivElement, LiquidGlassProps>(
         }}
         {...props}
       >
-        {/* Apple iOS Specular Fresnel Glare Layer with dual-stop optical reflection */}
-        {interactiveGlare && (
-          <div
-            className="absolute inset-0 pointer-events-none transition-opacity duration-250 z-0 opacity-[var(--glare-opacity,0)]"
-            style={{
-              background: accentGlow
-                ? 'radial-gradient(circle 260px at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.12) 0%, rgba(0, 255, 136, 0.07) 45%, transparent 75%)'
-                : 'radial-gradient(circle 260px at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.10) 0%, transparent 75%)',
-            }}
-          />
-        )}
-
         {/* Specular Edge Top Highlight */}
         {specularTop && (
           <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none z-10" />

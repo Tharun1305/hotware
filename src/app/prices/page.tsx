@@ -18,7 +18,7 @@ const SEED_PRICE_IDS = [
 
 export const metadata = {
   title: 'Hardware Price History & Market Movements | HOTWARE',
-  description: 'Track Indian retail spot prices, historic lows, medians, and multi-asset price overlays across CPUs, GPUs, laptops, and components.',
+  description: 'Track Indian Retail Spot Prices, Historic Lows, Medians, And Multi-Asset Price Overlays Across CPUs, GPUs, Laptops, And Components.',
 };
 
 export default function PricesPage() {

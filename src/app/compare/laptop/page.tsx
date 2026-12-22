@@ -19,8 +19,8 @@ const SEED_LAPTOP_SLUGS = [
 ];
 
 export const metadata = {
-  title: 'Laptop SKU Comparator | HOTWARE',
-  description: 'Side-by-side processors, configured GPU TGP, RAM expandability, and display specs across Indian market laptops.',
+  title: 'Laptop Comparator | HOTWARE',
+  description: 'Side-By-Side Processors, Configured GPU TGP, RAM Expandability, And Display Specs Across Indian Market Laptops.',
 };
 
 export default function LaptopComparePage() {

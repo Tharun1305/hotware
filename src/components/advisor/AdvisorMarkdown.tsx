@@ -139,7 +139,7 @@ export function AdvisorMarkdown({ content, className }: AdvisorMarkdownProps) {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88]" />
                   <span>SPECIFICATION MATRIX</span>
                 </span>
-                <span className="text-[9px] opacity-70">Scroll horizontally on mobile ⇄</span>
+                <span className="text-[9px] opacity-70">Scroll Horizontally On Mobile ⇄</span>
               </div>
               <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-border-strong">
                 <table className="w-full text-[11px] font-mono text-left border-collapse min-w-[320px]">{children}</table>

@@ -4,7 +4,8 @@ import {
   ArrowRight,
   Cpu,
   CircuitBoard,
-  Laptop
+  Laptop,
+  Smartphone
 } from 'lucide-react';
 import { HardwareRepository } from '@/lib/repository';
 import { formatProductPriceRangeINR } from '@/lib/formatters';
@@ -22,6 +23,7 @@ import {
 
 export default function HomePage() {
   const productCount = HardwareRepository.getAllProducts().length;
+  const smartphoneCount = HardwareRepository.getSmartphones().length;
   const featuredSlugs = [
     'amd-ryzen-7-7800x3d',
     'nvidia-geforce-rtx-4070-super',
@@ -36,33 +38,19 @@ export default function HomePage() {
 
   return (
     <div className="w-full flex flex-col items-center relative">
-      {/* Subtle Liquid Ambient Backdrop Lights (soft radial gradient without costly GPU blur filter) */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[85vw] max-w-5xl h-[440px] pointer-events-none opacity-35 -z-10"
-        style={{
-          background: 'radial-gradient(ellipse 62% 52% at 50% 28%, rgba(0, 255, 136, 0.22), rgba(56, 189, 248, 0.11), transparent 76%)'
-        }}
-      />
-
       {/* ===================== HERO SECTION ===================== */}
       <section className="w-full relative pt-6 sm:pt-14 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-border-subtle">
         {/* Hero Header */}
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-5 sm:space-y-7">
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-display font-bold tracking-[-0.03em] text-ink-primary leading-[1.08] max-w-4xl text-center">
-            Hardware decisions,{' '}
+            Hardware Decisions,{' '}
             <em className="not-italic animate-gradient-text font-bold">
-              without the guesswork.
+              Without The Guesswork.
             </em>
           </h1>
 
           {/* Universal Search Bar Directly in Hero with Liquid Glass styling */}
           <ScrollReveal distance={10} delay={0.08} className="w-full max-w-[560px] mx-auto text-left relative">
-            <div
-              className="absolute -inset-2 rounded-3xl pointer-events-none opacity-45 -z-10"
-              style={{
-                background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 255, 136, 0.14), rgba(56, 189, 248, 0.06), transparent 75%)'
-              }}
-            />
             <UniversalSearchBar variant="hero-large" />
           </ScrollReveal>
         </div>
@@ -70,11 +58,11 @@ export default function HomePage() {
 
       {/* ===================== QUICK COMPARISON SHORTCUTS ===================== */}
       <section className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12 border-b border-border-subtle">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <SectionHeader
             kicker="Hardware Head-to-Heads"
-            title="Popular Hardware Head-to-Heads"
-            subtitle="Flagship desktop, mobile and discrete silicon head-to-heads."
+            title="Popular Hardware Head-To-Heads"
+            subtitle="Flagship Desktop, Mobile And Discrete Silicon Head-To-Heads."
             actionHref="/compare"
             actionText="Explore All Comparisons"
           />
@@ -96,10 +84,10 @@ export default function HomePage() {
                       <span className="text-[#38bdf8] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/20">Desktop Silicon</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-display font-semibold text-ink-primary group-hover:text-[#00ff88] transition-colors">
-                      Ryzen 7 7800X3D vs Core i7-14700K
+                      Ryzen 7 7800X3D Vs Core i7-14700K
                     </h3>
                     <p className="text-sm font-sans text-ink-secondary mt-1.5 leading-relaxed">
-                      AMD 3D V-Cache gaming vs Intel 20-core hybrid multitasking.
+                      AMD 3D V-Cache Gaming Vs Intel 20-Core Hybrid Multitasking.
                     </p>
                   </div>
                   <div className="mt-5 pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-sans font-medium text-ink-muted group-hover:text-ink-primary">
@@ -126,10 +114,10 @@ export default function HomePage() {
                       <span className="text-[#00ff88] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20">Discrete Graphics</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-display font-semibold text-ink-primary group-hover:text-[#00ff88] transition-colors">
-                      RTX 4070 SUPER vs Radeon RX 7800 XT
+                      RTX 4070 SUPER Vs Radeon RX 7800 XT
                     </h3>
                     <p className="text-sm font-sans text-ink-secondary mt-1.5 leading-relaxed">
-                      DLSS 3.7 &amp; Ray Reconstruction vs AMD 16GB VRAM rasterization.
+                      DLSS 3.7 &amp; Ray Reconstruction Vs AMD 16GB VRAM Rasterization.
                     </p>
                   </div>
                   <div className="mt-5 pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-sans font-medium text-ink-muted group-hover:text-ink-primary">
@@ -156,10 +144,10 @@ export default function HomePage() {
                       <span className="text-[#38bdf8] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/20">Notebook SKUs</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-display font-semibold text-ink-primary group-hover:text-[#00ff88] transition-colors">
-                      Legion Pro 5 vs HP Victus 15
+                      Legion Pro 5 Vs HP Victus 15
                     </h3>
                     <p className="text-sm font-sans text-ink-secondary mt-1.5 leading-relaxed">
-                      140W RTX 4060 gaming vs 75W budget STEM workhorse.
+                      140W RTX 4060 Gaming Vs 75W Budget STEM Workhorse.
                     </p>
                   </div>
                   <div className="mt-5 pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-sans font-medium text-ink-muted group-hover:text-ink-primary">
@@ -175,11 +163,11 @@ export default function HomePage() {
 
       {/* ===================== FEATURED MARKET PRICE RANGES ===================== */}
       <section className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12 border-b border-border-subtle">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <SectionHeader
             kicker="Indian Market Index • Estimated Price Ranges"
             title="Live Hardware Price Bands & Expansion SKUs"
-            subtitle="Explore realistic estimated Indian market price ranges across CPUs, GPUs, laptops, monitors, motherboards, and memory."
+            subtitle="Explore Realistic Estimated Indian Market Price Ranges Across CPUs, GPUs, Laptops, Monitors, Motherboards, And Memory."
             actionHref="/explorer"
             actionText="Open Full Explorer"
           />
@@ -223,21 +211,13 @@ export default function HomePage() {
 
       {/* ===================== TRACKED SILICON & HARDWARE CATALOG ===================== */}
       <section className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <ScrollReveal distance={16} duration={0.48}>
             <GlassCard
               elevated
               hoverLift={false}
               className="rounded-2xl sm:rounded-3xl border border-border-glass-bright p-7 sm:p-12 shadow-glass-lg text-center flex flex-col items-center justify-center"
             >
-            {/* Ambient Emerald Radial Glow */}
-            <div
-              className="absolute inset-0 pointer-events-none opacity-25"
-              style={{
-                background: 'radial-gradient(circle 350px at 50% 50%, rgba(0, 255, 136, 0.14) 0%, transparent 72%)',
-              }}
-            />
-
             <div className="relative z-10 max-w-2xl mx-auto space-y-4">
               {/* Kicker */}
               <ScrollReveal distance={8} delay={0.05} className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass-pill text-xs font-mono font-semibold text-[#00ff88] border border-[#00ff88]/30">
@@ -255,7 +235,7 @@ export default function HomePage() {
 
               {/* Scroll-Triggered Description */}
               <ParagraphReveal
-                text={`Explore ${productCount.toLocaleString()}+ hardware CPUs, GPUs, laptops, monitors, components, and peripherals with estimated Indian market price ranges.`}
+                text={`Explore ${productCount.toLocaleString()}+ hardware CPUs, GPUs, laptops, smartphones, monitors, components, and peripherals with estimated Indian market price ranges.`}
                 className="text-sm sm:text-base font-sans text-ink-secondary leading-relaxed text-center"
                 delay={0.1}
               />
@@ -282,6 +262,13 @@ export default function HomePage() {
                 >
                   <Laptop className="w-3.5 h-3.5 text-amber-400" />
                   <span>Laptops (203)</span>
+                </Link>
+                <Link
+                  href="/explorer?category=smartphones"
+                  className="px-3.5 py-2 min-h-[38px] rounded-full bg-white/[0.04] border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 text-xs font-sans font-medium text-ink-secondary hover:text-[#00ff88] transition-all flex items-center gap-1.5"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-purple-400" />
+                  <span>Smartphones ({smartphoneCount})</span>
                 </Link>
                 {[
                   ['monitors', 'Monitors'],
@@ -314,7 +301,7 @@ export default function HomePage() {
                   href="/explorer"
                   className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#00ff88]/10 hover:bg-[#00ff88]/20 border border-transparent hover:border-[#00ff88]/50 text-sm font-sans font-semibold text-[#00ff88] hover:shadow-[0_0_24px_rgba(0,255,136,0.28)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
                 >
-                  <span>Click to Explore More</span>
+                  <span>Click To Explore More</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </ScrollReveal>

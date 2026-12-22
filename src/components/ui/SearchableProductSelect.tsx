@@ -320,7 +320,7 @@ export function SearchableProductSelect({
             <span
               onClick={handleClear}
               className="p-0.5 rounded-full hover:bg-white/10 hover:text-signal-red transition-colors"
-              title="Clear selection"
+              title="Clear Selection"
             >
               <X className="w-3.5 h-3.5" />
             </span>
@@ -362,7 +362,7 @@ export function SearchableProductSelect({
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       onKeyDown={handleInputKeyDown}
-                      placeholder="Search model..."
+                      placeholder="Search Model..."
                       className="w-full min-h-[36px] pl-8 pr-8 py-2 rounded-xl bg-[var(--bg-subtle)] border border-white/10 text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-[#00ff88]/50 text-xs font-mono"
                     />
                     {query && (
@@ -479,10 +479,10 @@ export function SearchableProductSelect({
                   {matchingOptions.length === 0 && (
                     <div className="py-6 px-4 text-center space-y-1">
                       <p className="text-xs text-ink-secondary font-medium">
-                        No components match &quot;<span className="text-ink-primary font-bold">{query}</span>&quot;
+                        No Components Match &quot;<span className="text-ink-primary font-bold">{query}</span>&quot;
                       </p>
                       <p className="text-[11px] text-ink-muted">
-                        Try searching by model number, e.g. &quot;i5&quot;, &quot;12400&quot;, &quot;4070&quot;, &quot;ryzen&quot;
+                        Try Searching By Model Number, E.g. &quot;i5&quot;, &quot;12400&quot;, &quot;4070&quot;, &quot;ryzen&quot;
                       </p>
                     </div>
                   )}
@@ -491,7 +491,7 @@ export function SearchableProductSelect({
                 {/* Footer hint */}
                 {!query.trim() && options.length > maxInitialOptions && (
                   <div className="px-3 py-1.5 bg-white/[0.02] border-t border-border-subtle/50 text-[10px] font-mono text-ink-muted text-center">
-                    Showing top picks • Type above to search across all components
+                    Showing Top Picks • Type Above To Search Across All Components
                   </div>
                 )}
               </motion.div>

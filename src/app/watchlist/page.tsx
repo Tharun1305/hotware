@@ -11,7 +11,7 @@ const DEFAULT_IDS = [
 
 export const metadata = {
   title: 'Hardware Watchlist & Price Alerts | HOTWARE',
-  description: 'Monitor shortlisted components and track Indian retail price movements.',
+  description: 'Monitor Shortlisted Components And Track Indian Retail Price Movements.',
 };
 
 export default function WatchlistPage() {

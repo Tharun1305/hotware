@@ -44,7 +44,7 @@ const jetbrainsMono = localFont({
 
 export const metadata: Metadata = {
   title: 'HOTWARE — Silicon Intelligence & Hardware Discovery Platform',
-  description: 'Understand the hardware. Compare the performance. Analyse historical prices. Make the right purchase without guesswork.',
+  description: 'Understand The Hardware. Compare The Performance. Analyse Historical Prices. Make The Right Purchase Without Guesswork.',
   keywords: ['hotware', 'hardware comparison', 'cpu benchmark', 'gpu tgp comparison', 'laptop specs', 'hardware price history india', 'ai hardware advisor', 'hardware discovery'],
   authors: [{ name: 'HOTWARE Engineering' }],
   metadataBase: new URL('https://hotware.in'),
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
   openGraph: {
     title: 'HOTWARE — Silicon Intelligence & Hardware Discovery Platform',
-    description: 'Hardware decisions, without the guesswork. Grounded specifications, exact laptop TGP, and historical price intelligence.',
+    description: 'Hardware Decisions, Without The Guesswork. Grounded Specifications, Exact Laptop TGP, And Historical Price Intelligence.',
     siteName: 'HOTWARE',
     type: 'website',
   },

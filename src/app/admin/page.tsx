@@ -436,7 +436,7 @@ export default function AdminPage() {
                 type="password"
                 value={adminToken}
                 onChange={(e) => setAdminToken(e.target.value)}
-                placeholder="hw-admin-2026"
+                placeholder="Hw-Admin-2026"
                 className="w-full px-4 py-2.5 rounded-full liquid-glass-pill border border-border-subtle text-xs font-mono text-ink-primary focus:outline-none focus:border-[#00ff88]/60 text-center tracking-widest bg-surface/80"
               />
             </div>
@@ -449,7 +449,7 @@ export default function AdminPage() {
           </form>
 
           <div className="p-3 rounded-2xl liquid-glass border border-border-glass text-[10px] font-mono text-ink-muted text-center">
-            Authorized Key: <span className="text-[#00ff88]">hw-admin-2026</span>
+            Authorized Key: <span className="text-[#00ff88]">Hw-Admin-2026</span>
           </div>
         </div>
       </div>
@@ -540,7 +540,7 @@ export default function AdminPage() {
               type="button"
               onClick={handleClearCache}
               className="px-3 py-1.5 rounded-full liquid-glass-pill hover:border-amber-400/40 text-xs font-mono text-amber-400 transition-all flex items-center gap-1.5 cursor-pointer min-h-[36px]"
-              title="Flush response cache"
+              title="Flush Response Cache"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Flush Cache</span>
@@ -565,7 +565,7 @@ export default function AdminPage() {
                 <span className="font-bold text-[#00ff88]">{usageReport.overview.cacheHitRate}</span>
               </div>
               <div className="text-[10px] text-ink-muted">
-                {usageReport.overview.cachedRequests} requests served from cache (0 tokens)
+                {usageReport.overview.cachedRequests} Requests Served From Cache (0 Tokens)
               </div>
             </div>
 
@@ -612,7 +612,7 @@ export default function AdminPage() {
                 <ShieldAlert className="w-4 h-4 text-amber-400" />
               </div>
               <div className="text-3xl font-bold text-ink-primary">
-                {usageReport.overview.failedRequests} <span className="text-xs font-normal text-ink-muted">errors</span>
+                {usageReport.overview.failedRequests} <span className="text-xs font-normal text-ink-muted">Errors</span>
               </div>
               <div className="flex items-center justify-between text-[11px] pt-1 border-t border-border-subtle/50">
                 <span className="text-ink-secondary">Rate Limit (429):</span>
@@ -625,7 +625,7 @@ export default function AdminPage() {
           </div>
         ) : (
           <div className="p-8 rounded-3xl liquid-glass text-center text-xs font-mono text-ink-muted animate-pulse">
-            Loading API usage analytics...
+            Loading API Usage Analytics...
           </div>
         )}
       </div>
@@ -673,7 +673,7 @@ export default function AdminPage() {
               onClick={() => dispatchAdminAction('flush_caches')}
               disabled={operatingAction === 'flush_caches'}
               className="px-3.5 py-1.5 rounded-full liquid-glass-pill hover:border-amber-400/40 text-xs font-mono text-amber-400 transition-all flex items-center gap-1.5 cursor-pointer min-h-[36px]"
-              title="Flush all 8 adapter caches"
+              title="Flush All 8 Adapter Caches"
             >
               <Trash2 className={`w-3.5 h-3.5 ${operatingAction === 'flush_caches' ? 'animate-spin' : ''}`} />
               <span>Flush All Caches</span>
@@ -992,7 +992,7 @@ export default function AdminPage() {
               </div>
             ) : (
               <div className="p-8 rounded-3xl liquid-glass text-center text-xs font-mono text-ink-muted animate-pulse">
-                Probing active adapter fleet across 8 hardware data domains...
+                Probing Active Adapter Fleet Across 8 Hardware Data Domains...
               </div>
             )}
           </div>
@@ -1039,10 +1039,10 @@ export default function AdminPage() {
                         {job.lastRun ? new Date(job.lastRun).toLocaleTimeString() : 'Standby'}
                       </td>
                       <td className="py-3 px-3 text-[#00ff88] whitespace-nowrap">
-                        {job.nextRun ? new Date(job.nextRun).toLocaleTimeString() : 'Every interval'}
+                        {job.nextRun ? new Date(job.nextRun).toLocaleTimeString() : 'Every Interval'}
                       </td>
                       <td className="py-3 px-3 font-semibold text-ink-primary">
-                        {job.itemsProcessed.toLocaleString()} records
+                        {job.itemsProcessed.toLocaleString()} Records
                       </td>
                       <td className="py-3 px-3">
                         <Badge 
@@ -1166,7 +1166,7 @@ export default function AdminPage() {
               </div>
             ) : (
               <div className="py-8 text-center text-xs font-mono text-ink-muted">
-                No audit log entries matching criteria. Telemetry records on active background cycles and queries.
+                No Audit Log Entries Matching Criteria. Telemetry Records On Active Background Cycles And Queries.
               </div>
             )}
           </div>
@@ -1323,7 +1323,7 @@ export default function AdminPage() {
               </div>
             ) : (
               <div className="p-6 rounded-2xl liquid-glass text-center text-xs font-mono text-ink-muted">
-                No change logs recorded yet. Trigger a refresh cycle above to monitor delta audits.
+                No Change Logs Recorded Yet. Trigger A Refresh Cycle Above To Monitor Delta Audits.
               </div>
             )}
           </div>
@@ -1341,7 +1341,7 @@ export default function AdminPage() {
               <span>Automated Hardware Data Refresh System</span>
             </h2>
             <p className="text-xs font-mono text-ink-muted mt-1">
-              Multi-tiered ingestion pipeline covering Intel Core, AMD Ryzen, NVIDIA RTX, AMD Radeon, Laptops &amp; PC Components.
+              Multi-Tiered Ingestion Pipeline Covering Intel Core, AMD Ryzen, NVIDIA RTX, AMD Radeon, Laptops &amp; PC Components.
             </p>
           </div>
 
@@ -1417,7 +1417,7 @@ export default function AdminPage() {
           </div>
 
           <p className="text-xs font-sans text-ink-secondary leading-relaxed">
-            Paste validated ProductComplete JSON records conforming to the Hotware schema. Supports bulk addition of new GPUs, CPUs, or OEM Laptop SKUs.
+            Paste Validated ProductComplete JSON Records Conforming To The Hotware Schema. Supports Bulk Addition Of New GPUs, CPUs, Or OEM Laptop SKUs.
           </p>
 
           <form onSubmit={handleImport} className="space-y-3">
@@ -1425,7 +1425,7 @@ export default function AdminPage() {
               rows={4}
               value={importJson}
               onChange={(e) => setImportJson(e.target.value)}
-              placeholder='[ { "name": "NVIDIA GeForce RTX 5080", "category": "desktop-gpus", "currentLowestPriceINR": 115000 } ]'
+              placeholder='[ { "Name": "NVIDIA GeForce RTX 5080", "Category": "Desktop-Gpus", "CurrentLowestPriceINR": 115000 } ]'
               className="w-full p-3.5 rounded-2xl liquid-glass text-xs font-mono text-ink-primary focus:outline-none focus:border-[#38bdf8]/60"
             />
             <button

@@ -4,7 +4,7 @@ import { ExplorerClient } from '@/components/explorer/ExplorerClient';
 
 export const metadata = {
   title: 'Silicon & Component Explorer | HOTWARE',
-  description: 'Filter and cross-reference verified CPUs, GPUs, laptops, memory, motherboards, and NVMe SSDs in India.',
+  description: 'Filter And Cross-Reference Verified CPUs, GPUs, Laptops, Memory, Motherboards, And NVMe SSDs In India.',
 };
 
 export default function ExplorerPage() {

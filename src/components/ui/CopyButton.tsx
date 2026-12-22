@@ -26,7 +26,7 @@ export function CopyButton({
       toast.success(successMessage, text);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error('Failed to copy', 'Please copy manually from the address bar.');
+      toast.error('Failed To Copy', 'Please Copy Manually From The Address Bar.');
     }
   };
 
@@ -35,7 +35,7 @@ export function CopyButton({
       type="button"
       onClick={handleCopy}
       className={`px-3.5 py-1.5 min-h-[36px] rounded-full liquid-glass-pill hover:border-[#00ff88]/40 text-xs font-mono text-ink-secondary hover:text-ink-primary transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer ${className}`}
-      title="Copy to clipboard"
+      title="Copy To Clipboard"
     >
       {copied ? (
         <>

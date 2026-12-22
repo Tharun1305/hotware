@@ -72,9 +72,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const isDesktopGPU = product.category === 'desktop-gpus' || (Boolean(product.gpuSpecs) && !product.gpuSpecs?.isLaptopGPU);
   const isLaptopCPU = product.category === 'laptop-cpus' || Boolean(product.cpuSpecs?.isLaptopCPU);
   const isDesktopCPU = product.category === 'desktop-cpus' || (Boolean(product.cpuSpecs) && !product.cpuSpecs?.isLaptopCPU);
+  const isSmartphone = product.category === 'smartphones' || Boolean(product.smartphoneSpecs);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       {/* Top Breadcrumb & Metadata Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6 text-xs font-mono text-ink-muted">
         <Link
@@ -82,7 +83,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           className="flex items-center gap-1.5 text-ink-secondary hover:text-[#00ff88] transition-colors rounded-full px-3.5 py-2 min-h-[36px] liquid-glass-pill hover:border-white/20"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Silicon Explorer</span>
+          <span>Back To Silicon Explorer</span>
         </Link>
         <div className="flex flex-wrap items-center gap-2">
           <CopyButton text={`https://hotware.in/product/${product.slug}`} label="Share Link" />
@@ -112,12 +113,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 )}
                 {isDesktopGPU && (
                   <span className="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-400 text-[10px] font-mono font-bold">
-                    DESKTOP PCIE ADD-IN
+                    DESKTOP PCIe ADD-In
                   </span>
                 )}
                 {isLaptopCPU && (
                   <span className="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 text-[10px] font-mono font-bold">
                     LAPTOP CPU
+                  </span>
+                )}
+                {isSmartphone && (
+                  <span className="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10px] font-mono font-bold">
+                    SMARTPHONE SILICON ({product.smartphoneSpecs?.releaseYear})
                   </span>
                 )}
                 {isDesktopCPU && (
@@ -184,7 +190,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   {formatProductPriceRangeINR(product)}
                 </div>
                 <div className="text-xs font-mono text-ink-muted mt-1">
-                  Reference MSRP: {formatCurrencyINR(product.msrpINR)}
+                  {product.msrpINR > 0
+                    ? `Reference MSRP: ${formatCurrencyINR(product.msrpINR)}`
+                    : product.smartphoneSpecs?.launchPriceIntl
+                      ? `Launch Reference: ${product.smartphoneSpecs.launchPriceIntl}`
+                      : 'Launch Reference: Not Disclosed In INR'}
                 </div>
               </div>
 
@@ -193,10 +203,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <AddToCompareButton product={product} />
 
                 <Link
-                  href={`/compare/${product.category.includes('cpu') ? 'cpu' : (product.category.includes('gpu') ? 'gpu' : 'laptop')}?left=${product.slug}`}
+                  href={`/compare/${product.category.includes('cpu') ? 'cpu' : product.category.includes('gpu') ? 'gpu' : product.category === 'smartphones' ? 'smartphone' : 'laptop'}?left=${product.slug}`}
                   className="w-full py-2.5 px-4 rounded-full liquid-glass-pill hover:border-[#00ff88]/50 text-xs font-mono text-ink-primary flex items-center justify-center gap-2 transition-all"
                 >
-                  <span>Launch in Head-to-Head Compare</span>
+                  <span>Launch In Head-To-Head Compare</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
 
@@ -205,7 +215,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   className="w-full py-2.5 px-4 bg-[#00ff88]/10 hover:bg-[#00ff88]/20 border border-[#00ff88]/30 text-xs font-mono text-[#00ff88] rounded-full flex items-center justify-center gap-2 transition-all font-semibold shadow-sm"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Ask Advisor about this SKU</span>
+                  <span>Ask Advisor About This SKU</span>
                 </Link>
               </div>
             </div>
@@ -260,7 +270,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-[#38bdf8] font-bold">L3 Cache Hierarchy</span>
-                  <span className="text-[#38bdf8] font-bold">{product.cpuSpecs.l3CacheMB ? `${product.cpuSpecs.l3CacheMB} MB L3 Cache` : 'Not available'}</span>
+                  <span className="text-[#38bdf8] font-bold">{product.cpuSpecs.l3CacheMB ? `${product.cpuSpecs.l3CacheMB} MB L3 Cache` : 'Not Available'}</span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-amber-400 font-bold">Power Envelope (PBP / MTP)</span>
@@ -303,19 +313,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Ray Tracing Hardware</span>
                   <span className="text-ink-primary font-bold">
-                    {product.gpuSpecs.rayTracingCores ? `${product.gpuSpecs.rayTracingCores} Cores` : 'Not available'}
+                    {product.gpuSpecs.rayTracingCores ? `${product.gpuSpecs.rayTracingCores} Cores` : 'Not Available'}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">AI / Tensor Hardware</span>
                   <span className="text-ink-primary font-bold">
-                    {product.gpuSpecs.tensorOrAICores ? `${product.gpuSpecs.tensorOrAICores} Units` : 'Not available'}
+                    {product.gpuSpecs.tensorOrAICores ? `${product.gpuSpecs.tensorOrAICores} Units` : 'Not Available'}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Texture &amp; Render Units</span>
                   <span className="text-ink-primary font-bold">
-                    {product.gpuSpecs.tmus ? `${product.gpuSpecs.tmus} TMUs` : 'Not available'} / {product.gpuSpecs.rops ? `${product.gpuSpecs.rops} ROPs` : 'Not available'}
+                    {product.gpuSpecs.tmus ? `${product.gpuSpecs.tmus} TMUs` : 'Not Available'} / {product.gpuSpecs.rops ? `${product.gpuSpecs.rops} ROPs` : 'Not Available'}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
@@ -324,11 +334,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">VRAM &amp; Bus Width</span>
-                  <span className="text-ink-primary font-bold">{product.gpuSpecs.vramGB}GB {product.gpuSpecs.vramType} ({product.gpuSpecs.memoryBusWidthBits}-bit)</span>
+                  <span className="text-ink-primary font-bold">{product.gpuSpecs.vramGB}GB {product.gpuSpecs.vramType} ({product.gpuSpecs.memoryBusWidthBits}-Bit)</span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Memory Bandwidth</span>
-                  <span className="text-[#38bdf8] font-bold">{product.gpuSpecs.memoryBandwidthGBs} GB/s</span>
+                  <span className="text-[#38bdf8] font-bold">{product.gpuSpecs.memoryBandwidthGBs} GB/S</span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary font-bold text-amber-400">Power Envelope (TGP/TDP)</span>
@@ -398,7 +408,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Brightness &amp; HDR</span>
-                  <span className="text-ink-primary font-bold">{product.monitorSpecs.brightnessNits} nits • {product.monitorSpecs.hdrCertification}</span>
+                  <span className="text-ink-primary font-bold">{product.monitorSpecs.brightnessNits} Nits • {product.monitorSpecs.hdrCertification}</span>
                 </div>
               </div>
             )}
@@ -412,7 +422,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Form Factor &amp; Memory</span>
-                  <span className="text-ink-primary font-bold">{product.motherboardSpecs.formFactor} • {product.motherboardSpecs.memoryType} ({product.motherboardSpecs.memorySlots}x Slots, up to {product.motherboardSpecs.maxMemoryGB}GB)</span>
+                  <span className="text-ink-primary font-bold">{product.motherboardSpecs.formFactor} • {product.motherboardSpecs.memoryType} ({product.motherboardSpecs.memorySlots}X Slots, Up To {product.motherboardSpecs.maxMemoryGB}GB)</span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Expansion &amp; Networking</span>
@@ -426,11 +436,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <div className="space-y-3 text-xs font-mono">
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-[#00ff88] font-bold">Capacity &amp; Kit</span>
-                  <span className="text-[#00ff88] font-bold">{product.ramSpecs.capacityGB}GB ({product.ramSpecs.moduleCount}x Modules)</span>
+                  <span className="text-[#00ff88] font-bold">{product.ramSpecs.capacityGB}GB ({product.ramSpecs.moduleCount}X Modules)</span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Generation &amp; Speed</span>
-                  <span className="text-ink-primary font-bold">{product.ramSpecs.generation}-{product.ramSpecs.speedMHz} MT/s (CL{product.ramSpecs.casLatency})</span>
+                  <span className="text-ink-primary font-bold">{product.ramSpecs.generation}-{product.ramSpecs.speedMHz} MT/S (CL{product.ramSpecs.casLatency})</span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Profiles &amp; Form</span>
@@ -452,7 +462,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">Sequential R/W Throughput</span>
-                  <span className="text-ink-primary font-bold">{product.storageSpecs.sequentialReadMBs.toLocaleString()} / {product.storageSpecs.sequentialWriteMBs.toLocaleString()} MB/s</span>
+                  <span className="text-ink-primary font-bold">{product.storageSpecs.sequentialReadMBs.toLocaleString()} / {product.storageSpecs.sequentialWriteMBs.toLocaleString()} MB/S</span>
                 </div>
               </div>
             )}
@@ -502,13 +512,126 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
                   <span className="text-ink-secondary">GPU / Radiator Clearance</span>
-                  <span className="text-ink-primary font-bold">Up to {product.caseSpecs.maxGpuLengthMm}mm GPU • {product.caseSpecs.topRadiatorSupportMm}mm Top Rad</span>
+                  <span className="text-ink-primary font-bold">Up To {product.caseSpecs.maxGpuLengthMm}mm GPU • {product.caseSpecs.topRadiatorSupportMm}mm Top Rad</span>
+                </div>
+              </div>
+            )}
+
+            {/* Smartphone Specs */}
+            {product.smartphoneSpecs && (
+              <div className="space-y-3 text-xs font-mono">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Series &amp; Release Date</span>
+                  <span className="text-ink-primary font-bold">
+                    {product.smartphoneSpecs.series} • {product.smartphoneSpecs.launchDateLabel} ({product.smartphoneSpecs.releaseYear})
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-[#00ff88] font-bold">Processor / Chipset</span>
+                  <span className="text-[#00ff88] font-bold">{product.smartphoneSpecs.chipset}</span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">CPU Architecture &amp; Cores</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.cpuCores} ({product.smartphoneSpecs.cpuArchitecture})
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">GPU Silicon</span>
+                  <span className="text-ink-primary font-bold">{product.smartphoneSpecs.gpu}</span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-[#38bdf8] font-bold">Display Size &amp; Panel</span>
+                  <span className="text-[#38bdf8] font-bold text-right">
+                    {product.smartphoneSpecs.displaySizeInches ? `${product.smartphoneSpecs.displaySizeInches}" ` : ''}
+                    {product.smartphoneSpecs.displayType}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Resolution, ppi &amp; Refresh Rate</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.resolution}
+                    {product.smartphoneSpecs.ppi ? ` • ${product.smartphoneSpecs.ppi} ppi` : ''}
+                    {product.smartphoneSpecs.refreshRateHz ? ` • ${product.smartphoneSpecs.refreshRateHz}Hz` : ''}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">RAM &amp; Internal Storage</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.ramOptions.join(' / ')} RAM • {product.smartphoneSpecs.storageOptions.join(' / ')}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Rear Camera Array</span>
+                  <span className="text-ink-primary font-bold text-right">{product.smartphoneSpecs.rearCamera}</span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Front Camera</span>
+                  <span className="text-ink-primary font-bold text-right">{product.smartphoneSpecs.frontCamera}</span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Video Recording</span>
+                  <span className="text-ink-primary font-bold text-right">{product.smartphoneSpecs.videoRecording}</span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-[#00ff88] font-bold">Battery &amp; Wired Charging</span>
+                  <span className="text-[#00ff88] font-bold text-right">
+                    {product.smartphoneSpecs.batteryNote} • {product.smartphoneSpecs.wiredCharging}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Wireless Charging &amp; Port</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.wirelessCharging} • {product.smartphoneSpecs.connector}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">OS (Launch -&gt; Latest Supported)</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.osAtLaunch} -&gt; {product.smartphoneSpecs.latestSupportedOs}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Dimensions &amp; Weight</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.dimensions}
+                    {product.smartphoneSpecs.weightGrams ? ` • ${product.smartphoneSpecs.weightGrams} g` : ' • Weight Not Confirmed'}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Build &amp; IP Resistance</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.ipRating} • {product.smartphoneSpecs.buildMaterials}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Cellular / Wi-Fi / BT / NFC</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.connectivity.cellular} • {product.smartphoneSpecs.connectivity.wifi} • {product.smartphoneSpecs.connectivity.bluetooth} • NFC: {product.smartphoneSpecs.connectivity.nfc}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Biometric Security</span>
+                  <span className="text-ink-primary font-bold">{product.smartphoneSpecs.biometrics}</span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-b border-border-subtle">
+                  <span className="text-ink-secondary">Launch Price Reference</span>
+                  <span className="text-ink-primary font-bold text-right">
+                    {product.smartphoneSpecs.launchPriceIndiaINR
+                      ? `India ${formatCurrencyINR(product.smartphoneSpecs.launchPriceIndiaINR)} • `
+                      : ''}
+                    {product.smartphoneSpecs.launchPriceIntl}
+                  </span>
+                </div>
+                <div className="mt-3 p-3.5 rounded-xl liquid-glass border border-purple-500/20 text-[11px] font-sans text-ink-secondary leading-relaxed">
+                  <span className="font-mono font-bold text-purple-300 uppercase mr-2">Data Verification Note:</span>
+                  {product.smartphoneSpecs.verificationNotes}
                 </div>
               </div>
             )}
 
             {/* Peripheral / Expansion Summary Specs */}
-            {!product.cpuSpecs && !product.gpuSpecs && !product.laptopSpecs && product.specSummaryPairs && product.specSummaryPairs.length > 0 && (
+            {!product.cpuSpecs && !product.gpuSpecs && !product.laptopSpecs && !product.smartphoneSpecs && product.specSummaryPairs && product.specSummaryPairs.length > 0 && (
               <div className="space-y-3 text-xs font-mono pt-1">
                 {product.specSummaryPairs.map((pair, idx) => (
                   <div key={idx} className="flex flex-wrap items-baseline justify-between gap-1 py-2.5 border-b border-border-subtle">
@@ -533,10 +656,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="p-3.5 rounded-2xl liquid-glass space-y-1">
                   <div className="font-mono font-bold text-ink-primary text-xs flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88]" />
-                    <span>P-Cores vs E-Cores (Hybrid Architecture)</span>
+                    <span>P-Cores Vs E-Cores (Hybrid Architecture)</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    Performance cores (P-cores) handle demanding foreground tasks like gaming and compilation at maximum clock speed. Efficiency cores (E-cores) handle background processes and parallel render loops using minimal power.
+                    Performance Cores (P-Cores) Handle Demanding Foreground Tasks Like Gaming And Compilation At Maximum Clock Speed. Efficiency Cores (E-Cores) Handle Background Processes And Parallel Render Loops Using Minimal Power.
                   </p>
                 </div>
 
@@ -546,7 +669,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span>L3 Cache &amp; 3D V-Cache</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    Ultra-low latency memory on the silicon die next to compute cores. Large L3 pools (e.g. 96MB 3D V-Cache) prevent cache misses during gaming loops, smoothing 1% low frame times dramatically.
+                    Ultra-Low Latency Memory On The Silicon Die Next To Compute Cores. Large L3 Pools (E.g. 96MB 3D V-Cache) Prevent Cache Misses During Gaming Loops, Smoothing 1% Low Frame Times Dramatically.
                   </p>
                 </div>
 
@@ -556,7 +679,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span>TDP, Base Power &amp; Max Turbo Power (PL2)</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    Base Power (PBP) is sustained thermal consumption under standard load. Max Turbo Power (MTP) allows bursts up to 253W on desktop or 157W on mobile HX chips for rapid heavy compute bursts.
+                    Base Power (PBP) Is Sustained Thermal Consumption Under Standard Load. Max Turbo Power (MTP) Allows Bursts Up To 253W On Desktop Or 157W On Mobile HX Chips For Rapid Heavy Compute Bursts.
                   </p>
                 </div>
 
@@ -566,7 +689,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span>NPU TOPS (Neural Processing Units)</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    Dedicated hardware accelerators for local AI workloads (like Microsoft Copilot+, background blur, and speech translation). Chips with 40+ TOPS run local LLMs and diffusion models with minimal battery drain.
+                    Dedicated Hardware Accelerators For Local AI Workloads (Like Microsoft Copilot+, Background Blur, And Speech Translation). Chips With 40+ TOPS Run Local LLMs And Diffusion Models With Minimal Battery Drain.
                   </p>
                 </div>
               </div>
@@ -589,17 +712,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span>VRAM (Video Memory)</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    Dedicated ultra-fast memory on the graphics card holding game textures, 3D geometry buffers, and AI model weights. Insufficient VRAM causes severe stuttering when exceeding budget at 1440p or 4K.
+                    Dedicated Ultra-Fast Memory On The Graphics Card Holding Game Textures, 3D Geometry Buffers, And AI Model Weights. Insufficient VRAM Causes Severe Stuttering When Exceeding Budget At 1440p Or 4K.
                   </p>
                 </div>
 
                 <div className="p-3.5 rounded-2xl liquid-glass space-y-1">
                   <div className="font-mono font-bold text-ink-primary text-xs flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
-                    <span>Memory Bandwidth (GB/s)</span>
+                    <span>Memory Bandwidth (GB/S)</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    The highway throughput speed between the GPU processor and VRAM. Calculated from bus width and clock speed; wide buses (256-bit or 384-bit) prevent bottlenecks during high-resolution ray tracing.
+                    The Highway Throughput Speed Between The GPU Processor And VRAM. Calculated From Bus Width And Clock Speed; Wide Buses (256-Bit Or 384-Bit) Prevent Bottlenecks During High-Resolution Ray Tracing.
                   </p>
                 </div>
 
@@ -609,7 +732,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span>TGP (Total Graphics Power)</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    The exact electrical power allocated to the GPU. On laptops, OEMs configure TGP between 35W and 140W for the exact same GPU, causing up to 35% performance variance in identical model names.
+                    The Exact Electrical Power Allocated To The GPU. On Laptops, OEMs Configure TGP Between 35W And 140W For The Exact Same GPU, Causing Up To 35% Performance Variance In Identical Model Names.
                   </p>
                 </div>
 
@@ -619,7 +742,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span>Compute Cores &amp; RT/Tensor</span>
                   </div>
                   <p className="leading-relaxed text-[11px]">
-                    CUDA cores or Stream Processors crunch parallel 3D graphics calculations. Specialized RT cores calculate realistic light rays, while Tensor cores accelerate AI upscaling like DLSS and FSR.
+                    CUDA Cores Or Stream Processors Crunch Parallel 3D Graphics Calculations. Specialized RT Cores Calculate Realistic Light Rays, While Tensor Cores Accelerate AI Upscaling Like DLSS And FSR.
                   </p>
                 </div>
               </div>
@@ -627,6 +750,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           )}
 
           {/* Benchmark Scores */}
+          {[
+            product.benchmarks.cpuMark,
+            product.benchmarks.threadMark,
+            product.benchmarks.geekbench6SingleCore,
+            product.benchmarks.geekbench6MultiCore,
+            product.benchmarks.cinebenchR23SingleCore,
+            product.benchmarks.cinebenchR23MultiCore,
+            product.benchmarks.timeSpyGraphicsScore,
+            product.benchmarks.blenderCyclesScore,
+            product.benchmarks.gaming1080pUltraAvgFPS,
+            product.benchmarks.gaming1440pUltraAvgFPS,
+            product.benchmarks.gaming4kUltraAvgFPS,
+          ].some((s) => typeof s === 'number') && (
           <div className="p-5 md:p-6 rounded-2xl liquid-glass-card relative overflow-hidden">
             <HardwareScanLine direction="vertical" color="cyan" duration={5} opacity={0.3} />
             <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-ink-primary pb-4 border-b border-border-subtle mb-4 flex items-center justify-between relative z-10">
@@ -643,9 +779,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 { label: 'Cinebench R23 Multi-Core', score: product.benchmarks.cinebenchR23MultiCore, max: 45000, color: 'cyan' as const },
                 { label: '3DMark Time Spy Graphics', score: product.benchmarks.timeSpyGraphicsScore, max: 40000, color: 'green' as const },
                 { label: 'Blender Cycles Score', score: product.benchmarks.blenderCyclesScore, max: 6000, color: 'amber' as const },
-                { label: '1080p Ultra Gaming (Avg FPS)', score: product.benchmarks.gaming1080pUltraAvgFPS, max: 260, color: 'green' as const },
-                { label: '1440p Ultra Gaming (Avg FPS)', score: product.benchmarks.gaming1440pUltraAvgFPS, max: 200, color: 'green' as const },
-                { label: '4K Ultra Gaming (Avg FPS)', score: product.benchmarks.gaming4kUltraAvgFPS, max: 150, color: 'green' as const },
+                { label: '1080p Ultra Gaming (Avg fps)', score: product.benchmarks.gaming1080pUltraAvgFPS, max: 260, color: 'green' as const },
+                { label: '1440p Ultra Gaming (Avg fps)', score: product.benchmarks.gaming1440pUltraAvgFPS, max: 200, color: 'green' as const },
+                { label: '4K Ultra Gaming (Avg fps)', score: product.benchmarks.gaming4kUltraAvgFPS, max: 150, color: 'green' as const },
               ]
                 .filter((b): b is { label: string; score: number; max: number; color: 'green' | 'cyan' | 'amber' } => typeof b.score === 'number')
                 .map((bench, idx) => (
@@ -665,10 +801,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               )}
             </div>
           </div>
+          )}
         </div>
 
         {/* Right: Price History Chart & Indian Retailers */}
         <div className="lg:col-span-5 space-y-6">
+          {product.priceHistory && product.priceHistory.length > 0 && (
           <div className="p-5 md:p-6 rounded-2xl liquid-glass-card">
             <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-ink-primary pb-4 border-b border-border-subtle mb-4">
               Indian Retail Price History (180-Day)
@@ -683,6 +821,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               />
             </ChartReveal>
           </div>
+          )}
 
           {/* Verified Retailers Availability */}
           <div className="p-5 md:p-6 rounded-2xl liquid-glass-card space-y-3">
@@ -691,7 +830,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </h2>
             {product.retailerPrices.length === 0 ? (
               <div className="p-3.5 rounded-2xl liquid-glass border border-amber-500/20 text-xs font-sans text-ink-secondary leading-relaxed">
-                Indicative India-market estimate band based on regional channel positioning and model configuration. Exact configuration, seller, GST invoice, and warranty may vary — confirm live SKU quotes before ordering.
+                Indicative India-Market Estimate Band Based On Regional Channel Positioning And Model Configuration. Exact Configuration, Seller, GST Invoice, And Warranty May Vary — Confirm Live SKU Quotes Before Ordering.
               </div>
             ) : (
             <div className="space-y-2.5">
@@ -712,7 +851,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       {ret.inStock ? (
                         <span className="text-[#00ff88]">● In Stock</span>
                       ) : (
-                        <span className="text-red-400">Out of Stock</span>
+                        <span className="text-red-400">Out Of Stock</span>
                       )}
                     </div>
                   </div>

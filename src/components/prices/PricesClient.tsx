@@ -13,6 +13,7 @@ import { formatCurrencyINR, formatProductPriceRangeINR } from '@/lib/formatters'
 import { UniversalSearchBar } from '@/components/search/UniversalSearchBar';
 import { ProductPriceIntelligence } from '@/lib/prices/types';
 import {
+  PageHeader,
   SkeletonChart,
   toast,
   Badge,
@@ -20,8 +21,6 @@ import {
 import {
   AnimatedDataText,
   ScrollReveal,
-  TextReveal,
-  ParagraphReveal,
   StaggerContainer,
   StaggerItem,
 } from '@/components/animation';
@@ -31,6 +30,32 @@ const DualPriceComparisonChart = dynamic(
   () => import('@/components/prices/DualPriceComparisonChart').then((mod) => mod.DualPriceComparisonChart),
   { loading: () => <SkeletonChart height={380} /> }
 );
+
+function formatCategoryLabel(category: string): string {
+  const labels: Record<string, string> = {
+    'desktop-cpus': 'Desktop CPUs',
+    'laptop-cpus': 'Laptop CPUs',
+    'desktop-gpus': 'Desktop GPUs',
+    'laptop-gpus': 'Laptop GPUs',
+    laptops: 'Laptops',
+    smartphones: 'Smartphones',
+    ram: 'RAM',
+    ssd: 'SSD',
+    hdd: 'HDD',
+    motherboards: 'Motherboards',
+    psu: 'Power Supplies',
+    cooling: 'Cooling',
+    monitors: 'Monitors',
+    cases: 'PC Cases',
+  };
+  return (
+    labels[category] ||
+    category
+      .split('-')
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(' ')
+  );
+}
 
 function findSnapshotAtDate<T extends { date: string; priceINR: number; retailerName?: string }>(
   sortedHistory: T[],
@@ -402,14 +427,14 @@ function PricesContent({
           <AlertCircle className="w-8 h-8 text-amber-400 mx-auto" />
           <h2 className="text-lg font-mono font-bold text-ink-primary">Product Not Found</h2>
           <p className="text-xs text-ink-secondary">
-            Unable to locate the requested hardware asset in the current catalog index.
+            Unable To Locate The Requested Hardware Asset In The Current Catalog Index.
           </p>
           <button
             type="button"
             onClick={() => handleSelectPrimary(defaultId)}
             className="px-4 py-2 rounded-full bg-[#00ff88]/20 border border-[#00ff88]/50 text-xs font-mono text-[#00ff88] font-bold cursor-pointer"
           >
-            Reset to Flagship Component
+            Reset To Flagship Component
           </button>
         </div>
       </div>
@@ -417,54 +442,35 @@ function PricesContent({
   }
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-6">
-      <div className="relative z-30">
-        <div className="relative z-30 p-4 sm:p-5 rounded-2xl liquid-glass border border-border-glass flex flex-col justify-between space-y-4 shadow-glass-sm overflow-visible">
-          <div className="space-y-3 text-center">
-            <div className="flex items-center justify-center gap-2 text-[10px] font-mono pb-2.5 border-b border-border-subtle/80">
-              <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse" aria-hidden="true" />
-              <span className="text-[#00ff88] font-bold uppercase tracking-wider">
-                HOTWARE AUTOMATED PRICE INTELLIGENCE
-              </span>
-            </div>
-
-            <div className="space-y-1.5 flex flex-col items-center text-center">
-              <TextReveal
-                text="Hardware Price History & Market Movements"
-                as="h1"
-                className="text-xl sm:text-2xl font-sans font-bold text-ink-primary tracking-tight text-center"
-              />
-              <ParagraphReveal
-                text="Deterministic retail spot discovery, MSRP delta benchmarks, and multi-asset comparison across verified Indian vendors."
-                className="text-xs font-sans text-ink-secondary leading-relaxed max-w-2xl mx-auto text-center"
-                delay={0.06}
-              />
-            </div>
-          </div>
-
-          <div className="pt-2 relative z-40 w-full max-w-xl mx-auto">
-            <UniversalSearchBar
-              variant="header-compact"
-              placeholder="Search CPUs, GPUs, laptops or parts to inspect or compare..."
-              onSelectProduct={(p) => {
-                setProductsById((prev) => ({ ...prev, [p.id]: p }));
-                handleSelectPrimary(p.id);
-                toast.success('Primary Asset Updated', p.name);
-              }}
-              onCompareProduct={(p) => {
-                if (p.id === selectedProductId) {
-                  toast.info('Already Primary Asset', 'Select a different SKU to overlay.');
-                  return;
-                }
-                setProductsById((prev) => ({ ...prev, [p.id]: p }));
-                handleSelectCompare(p.id);
-                toast.success('Comparison Overlay Loaded', p.name);
-              }}
-              compareButtonLabel="Overlay"
-            />
-          </div>
-        </div>
-      </div>
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-6">
+      <PageHeader
+        kicker="AUTOMATED PRICE INTELLIGENCE"
+        badge="INDIAN RETAIL INDEX"
+        badgeVariant="green"
+        title="Hardware Price History & Market Movements"
+        description="Deterministic Retail Spot Discovery, MSRP Delta Benchmarks, And Multi-Asset Comparison Across Verified Indian Vendors."
+        searchBar={
+          <UniversalSearchBar
+            variant="header-compact"
+            placeholder="Search CPUs, GPUs, Laptops, Phones Or Parts To Inspect Or Compare..."
+            onSelectProduct={(p) => {
+              setProductsById((prev) => ({ ...prev, [p.id]: p }));
+              handleSelectPrimary(p.id);
+              toast.success('Primary Asset Updated', p.name);
+            }}
+            onCompareProduct={(p) => {
+              if (p.id === selectedProductId) {
+                toast.info('Already Primary Asset', 'Select A Different SKU To Overlay.');
+                return;
+              }
+              setProductsById((prev) => ({ ...prev, [p.id]: p }));
+              handleSelectCompare(p.id);
+              toast.success('Comparison Overlay Loaded', p.name);
+            }}
+            compareButtonLabel="Overlay"
+          />
+        }
+      />
 
       {stats && stats.trackingNotice && (
         <div className="p-4 rounded-2xl liquid-glass border border-amber-500/40 text-xs font-mono text-amber-400 flex items-start gap-3">
@@ -472,9 +478,9 @@ function PricesContent({
           <div className="space-y-0.5">
             <strong className="text-amber-300 font-bold uppercase tracking-wide">Tracking Baseline Notice:</strong>
             <p className="text-ink-secondary leading-relaxed">
-              {stats.trackingNotice} Tracked since {stats.firstTrackedDate} ({stats.daysTracked} day
-              {stats.daysTracked > 1 ? 's' : ''} of verified observations). Long-term moving averages will populate
-              automatically as daily observations accumulate.
+              {stats.trackingNotice} Tracked Since {stats.firstTrackedDate} ({stats.daysTracked} Day
+              {stats.daysTracked > 1 ? 's' : ''} Of Verified Observations). Long-Term Moving Averages Will Populate
+              Automatically As Daily Observations Accumulate.
             </p>
           </div>
         </div>
@@ -483,13 +489,13 @@ function PricesContent({
       <div className="relative overflow-hidden p-4 sm:p-5 rounded-2xl liquid-glass-elevated border border-border-glass-bright shadow-glass-sm space-y-4">
           <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none z-10" />
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-subtle">
-            <div className="space-y-1">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-border-subtle">
+            <div className="space-y-2.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2 py-0.5 rounded-full liquid-glass-pill text-[10px] font-mono text-ink-muted uppercase">
-                  {primaryProduct.category}
+                <span className="px-2.5 py-0.5 rounded-full liquid-glass-pill text-[10px] font-mono font-semibold text-ink-secondary">
+                  {formatCategoryLabel(primaryProduct.category)}
                 </span>
-                <span className="text-xs font-mono text-ink-secondary">SKU: {primaryProduct.modelNumber}</span>
+                <span className="text-[11px] font-mono text-ink-muted">SKU: {primaryProduct.modelNumber}</span>
 
                 {stats?.availabilityStatus === 'DISCONTINUED' ? (
                   <Badge variant="amber" size="xs">DISCONTINUED / EOL</Badge>
@@ -505,40 +511,46 @@ function PricesContent({
 
                 {compareProduct && (
                   <span className="px-2 py-0.5 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#38bdf8] text-[10px] font-mono font-bold">
-                    VS {compareProduct.name}
+                    Vs {compareProduct.name}
                   </span>
                 )}
               </div>
 
-              <AnimatedDataText dataKey={`${selectedProductId}-${timeRange}`} className="flex flex-wrap items-baseline gap-3 pt-0.5">
-                <h2 className="text-lg sm:text-xl font-mono font-bold text-ink-primary">{primaryProduct.name}</h2>
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
-                    Estimated Market Price
-                  </div>
-                  <div className="text-xl sm:text-2xl font-mono font-extrabold text-[#00ff88] tracking-tight tabular-nums">
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-ink-primary tracking-tight leading-snug">
+                {primaryProduct.name}
+              </h2>
+
+              <AnimatedDataText
+                dataKey={`${selectedProductId}-${timeRange}`}
+                className="space-y-1"
+              >
+                <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                  Estimated Market Price
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="text-2xl sm:text-3xl font-mono font-extrabold text-signal-green tracking-tight tabular-nums leading-none">
                     {formatProductPriceRangeINR(primaryProduct)}
                   </div>
-                </div>
 
-                {stats && (
-                  <span
-                    className={`px-2.5 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1 border ${
-                      stats.isDrop
-                        ? 'bg-[#00ff88]/15 border-[#00ff88]/40 text-[#00ff88]'
-                        : 'bg-red-500/15 border-red-500/40 text-red-400'
-                    }`}
-                  >
-                    {stats.isDrop ? <TrendingDown className="w-3.5 h-3.5" /> : <TrendingUp className="w-3.5 h-3.5" />}
-                    <span>
-                      {stats.isDrop ? '-' : '+'}
-                      {formatCurrencyINR(Math.abs(stats.change))} ({stats.percentChange}%)
+                  {stats && (
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-xs font-mono font-bold inline-flex items-center gap-1 border tabular-nums ${
+                        stats.isDrop
+                          ? 'bg-[#00ff88]/10 border-[#00ff88]/35 text-signal-green'
+                          : 'bg-red-500/15 border-red-500/35 text-red-400'
+                      }`}
+                    >
+                      {stats.isDrop ? <TrendingDown className="w-3.5 h-3.5" /> : <TrendingUp className="w-3.5 h-3.5" />}
+                      <span>
+                        {stats.isDrop ? '-' : '+'}
+                        {formatCurrencyINR(Math.abs(stats.change))} ({stats.percentChange}%)
+                      </span>
                     </span>
-                  </span>
-                )}
+                  )}
+                </div>
               </AnimatedDataText>
 
-              <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-ink-muted">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-ink-muted pt-0.5">
                 {sortedRetailers[0] && (
                   <span>
                     Verified Lowest: <strong className="text-ink-primary">{sortedRetailers[0].retailerName}</strong>
@@ -556,24 +568,24 @@ function PricesContent({
               </div>
             </div>
 
-            <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
-              <div className="flex flex-wrap items-center justify-center sm:justify-end gap-1 text-xs font-mono liquid-glass-pill p-1 border border-border-glass w-fit">
+            <div className="flex flex-col lg:items-end gap-2 shrink-0">
+              <div className="flex flex-wrap items-center justify-center lg:justify-end gap-1 text-xs font-mono liquid-glass-pill p-1 border border-border-glass w-fit">
                 {(['7D', '30D', '3M', '6M', '1Y'] as const).map((tr) => (
                   <button
                     key={tr}
                     type="button"
                     onClick={() => setTimeRange(tr)}
-                    className={`min-h-[32px] sm:min-h-[36px] px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all text-center text-[11px] sm:text-xs font-mono flex items-center justify-center cursor-pointer ${
+                    className={`min-h-[32px] sm:min-h-[34px] px-3 sm:px-3.5 py-1 rounded-full transition-all text-center text-[11px] sm:text-xs font-mono flex items-center justify-center cursor-pointer border ${
                       timeRange === tr
-                        ? 'bg-[#00ff88]/20 text-[#00ff88] font-bold border border-[#00ff88]/50 shadow-sm'
-                        : 'text-ink-secondary hover:text-ink-primary'
+                        ? 'bg-[#00ff88]/15 text-signal-green font-bold border-[#00ff88]/40'
+                        : 'border-transparent text-ink-secondary hover:text-ink-primary'
                     }`}
                   >
                     {tr}
                   </button>
                 ))}
               </div>
-              <div className="text-[10px] font-mono text-ink-muted">
+              <div className="text-[10px] font-mono text-ink-muted tabular-nums">
                 {chartData.length} Daily Observations • Tracked Since {stats?.firstTrackedDate || '2026-11-04'}
               </div>
             </div>
@@ -592,7 +604,7 @@ function PricesContent({
               <AlertCircle className="w-8 h-8 text-ink-muted" />
               <div className="text-sm font-mono text-ink-primary font-bold">No Historical Snapshots Available</div>
               <p className="text-xs text-ink-secondary max-w-sm">
-                No recorded retailer price points exist in the selected time horizon.
+                No Recorded Retailer Price Points Exist In The Selected Time Horizon.
               </p>
             </div>
           )}
@@ -635,7 +647,7 @@ function PricesContent({
                     {ret.inStock ? (
                       <span className="text-[#00ff88]">● In Stock</span>
                     ) : (
-                      <span className="text-red-400">○ Out of Stock</span>
+                      <span className="text-red-400">○ Out Of Stock</span>
                     )}
                   </div>
                 </div>

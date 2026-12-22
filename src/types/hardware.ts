@@ -27,7 +27,8 @@ export type CategorySlug =
   | 'networking'
   | 'external-storage'
   | 'usb-hubs'
-  | 'peripherals';
+  | 'peripherals'
+  | 'smartphones';
 
 export interface ProductCategory {
   id: string;
@@ -297,6 +298,49 @@ export interface DesktopPCSpecifications {
   formFactor: string;
 }
 
+export interface SmartphoneSpecifications {
+  series: string; // Standard, Pro, Pro Max, Plus, mini, SE, Air, Foldable, Ultra
+  releaseYear: number;
+  launchDateLabel: string; // e.g., "2025-09-19" or "2007-06-29"
+  displaySizeInches?: number; // Undefined if unconfirmed
+  displayType: string;
+  resolution: string;
+  ppi?: number;
+  refreshRateHz?: number;
+  chipset: string;
+  cpuArchitecture: string;
+  cpuCores: string;
+  gpu: string;
+  ramOptions: string[];
+  ramMaxGB?: number; // Numeric ceiling in GB (e.g., 0.128, 8, 16) for filtering/sorting
+  storageOptions: string[];
+  storageMaxGB?: number; // Numeric ceiling in GB (e.g., 256, 1024, 2048)
+  rearCamera: string;
+  frontCamera: string;
+  videoRecording: string;
+  batteryMah?: number;
+  batteryNote: string;
+  wiredCharging: string;
+  wirelessCharging: string;
+  connector: string;
+  osAtLaunch: string;
+  latestSupportedOs: string;
+  dimensions: string;
+  weightGrams?: number;
+  buildMaterials: string;
+  ipRating: string;
+  connectivity: {
+    cellular: string;
+    wifi: string;
+    bluetooth: string;
+    nfc: string;
+  };
+  biometrics: string;
+  launchPriceIndiaINR?: number;
+  launchPriceIntl: string;
+  verificationNotes: string;
+}
+
 export interface BenchmarkMetrics {
   cpuMark?: number; // PassMark CPU Mark
   threadMark?: number; // PassMark Single Thread Mark
@@ -346,6 +390,7 @@ export interface ProductComplete extends BaseProduct {
   monitorSpecs?: MonitorSpecifications;
   peripheralSpecs?: PeripheralSpecifications;
   desktopPcSpecs?: DesktopPCSpecifications;
+  smartphoneSpecs?: SmartphoneSpecifications;
   benchmarks: BenchmarkMetrics;
   retailerPrices: RetailerPricePoint[];
   priceHistory: PriceSnapshot[];

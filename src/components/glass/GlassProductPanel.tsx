@@ -122,7 +122,7 @@ export function GlassProductPanel({ product, className = '' }: GlassProductPanel
               <div className="p-3.5 rounded-2xl liquid-glass border border-border-glass">
                 <div className="text-[10px] font-mono text-ink-muted">MEMORY BUS</div>
                 <div className="font-mono font-bold text-lg text-ink-primary mt-1">
-                  {product.gpuSpecs.memoryBusWidthBits}-bit
+                  {product.gpuSpecs.memoryBusWidthBits}-Bit
                 </div>
               </div>
               <div className="p-3.5 rounded-2xl liquid-glass border border-border-glass">
@@ -170,6 +170,37 @@ export function GlassProductPanel({ product, className = '' }: GlassProductPanel
               </div>
             </>
           )}
+
+          {product.smartphoneSpecs && (
+            <>
+              <div className="p-3.5 rounded-2xl liquid-glass border border-border-glass">
+                <div className="text-[10px] font-mono text-ink-muted">CHIPSET / SOC</div>
+                <div className="font-mono font-bold text-sm text-ink-primary mt-1 truncate">
+                  {product.smartphoneSpecs.chipset}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-2xl liquid-glass border border-border-glass">
+                <div className="text-[10px] font-mono text-ink-muted">DISPLAY</div>
+                <div className="font-mono font-bold text-sm text-ink-primary mt-1 truncate">
+                  {product.smartphoneSpecs.displaySizeInches ? `${product.smartphoneSpecs.displaySizeInches}" ` : ''}
+                  {product.smartphoneSpecs.refreshRateHz ? `${product.smartphoneSpecs.refreshRateHz}Hz` : product.smartphoneSpecs.displayType}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-2xl liquid-glass border border-border-glass">
+                <div className="text-[10px] font-mono text-ink-muted">MEMORY &amp; STORAGE</div>
+                <div className="font-mono font-bold text-sm text-ink-primary mt-1 truncate">
+                  {product.smartphoneSpecs.ramOptions.join('/')} • {product.smartphoneSpecs.storageOptions[0]}
+                  {product.smartphoneSpecs.storageOptions.length > 1 ? `–${product.smartphoneSpecs.storageOptions[product.smartphoneSpecs.storageOptions.length - 1]}` : ''}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-2xl liquid-glass border border-border-glass">
+                <div className="text-[10px] font-mono text-ink-muted">BATTERY &amp; LAUNCH</div>
+                <div className="font-mono font-bold text-sm text-ink-primary mt-1 truncate">
+                  {product.smartphoneSpecs.batteryMah ? `${product.smartphoneSpecs.batteryMah} mAh` : product.smartphoneSpecs.batteryNote} • {product.smartphoneSpecs.releaseYear}
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -182,9 +213,9 @@ export function GlassProductPanel({ product, className = '' }: GlassProductPanel
           b.geekbench6SingleCore && { label: 'Geekbench 6 Single', score: b.geekbench6SingleCore, max: 3500 },
           b.geekbench6MultiCore && { label: 'Geekbench 6 Multi', score: b.geekbench6MultiCore, max: 25000 },
           b.timeSpyGraphicsScore && { label: '3DMark Time Spy', score: b.timeSpyGraphicsScore, max: 25000 },
-          b.gaming1080pUltraAvgFPS && { label: '1080p Ultra Avg FPS', score: b.gaming1080pUltraAvgFPS, max: 200 },
-          b.gaming1440pUltraAvgFPS && { label: '1440p Ultra Avg FPS', score: b.gaming1440pUltraAvgFPS, max: 150 },
-          b.gaming4kUltraAvgFPS && { label: '4K Ultra Avg FPS', score: b.gaming4kUltraAvgFPS, max: 100 },
+          b.gaming1080pUltraAvgFPS && { label: '1080p Ultra Avg fps', score: b.gaming1080pUltraAvgFPS, max: 200 },
+          b.gaming1440pUltraAvgFPS && { label: '1440p Ultra Avg fps', score: b.gaming1440pUltraAvgFPS, max: 150 },
+          b.gaming4kUltraAvgFPS && { label: '4K Ultra Avg fps', score: b.gaming4kUltraAvgFPS, max: 100 },
         ].filter(Boolean) as { label: string; score: number; max: number }[];
         if (entries.length === 0) return null;
         return (
@@ -239,7 +270,7 @@ export function GlassProductPanel({ product, className = '' }: GlassProductPanel
                     {offer.inStock ? (
                       <span className="text-[#00ff88]">● In Stock</span>
                     ) : (
-                      <span className="text-red-400">Out of Stock</span>
+                      <span className="text-red-400">Out Of Stock</span>
                     )}
                   </div>
                 </div>

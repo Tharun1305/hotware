@@ -36,7 +36,7 @@ export const GEMINI_TOOLS = [
           type: 'OBJECT',
           properties: {
             query: { type: 'STRING', description: 'Search keywords, model numbers or silicon names (e.g. "RTX 4060", "Core Ultra", "Victus", "7800X3D")' },
-            category: { type: 'STRING', description: 'Optional category filter: cpus, gpus, laptops, ram, ssds, hdds, motherboards, power-supplies, cooling, monitors, keyboards, mice, peripherals' },
+            category: { type: 'STRING', description: 'Optional category filter: cpus, gpus, smartphones, laptops, ram, ssds, hdds, motherboards, power-supplies, cooling, monitors, keyboards, mice, peripherals' },
             maxPriceINR: { type: 'NUMBER', description: 'Optional maximum price ceiling in Indian Rupees (INR)' }
           },
           required: ['query']
@@ -207,6 +207,8 @@ export async function executeToolCall(toolName: string, args: any, sessionContex
             ? { architecture: p.cpuSpecs.architecture, cores: p.cpuSpecs.totalCores, threads: p.cpuSpecs.threads, tdpWatts: p.cpuSpecs.basePowerTDPWatts, socket: p.cpuSpecs.socket }
             : p.gpuSpecs
             ? { vramGB: p.gpuSpecs.vramGB, busBits: p.gpuSpecs.memoryBusWidthBits, tgpWatts: p.gpuSpecs.tgpWatts.typical }
+            : p.smartphoneSpecs
+            ? { chipset: p.smartphoneSpecs.chipset, display: `${p.smartphoneSpecs.displaySizeInches || '?'}" ${p.smartphoneSpecs.displayType}`, refreshHz: p.smartphoneSpecs.refreshRateHz, ram: p.smartphoneSpecs.ramOptions.join('/'), battery: p.smartphoneSpecs.batteryNote, releaseYear: p.smartphoneSpecs.releaseYear }
             : undefined
         }))
       };
@@ -275,7 +277,8 @@ export async function executeToolCall(toolName: string, args: any, sessionContex
           cooler: product.coolerSpecs,
           ram: product.ramSpecs,
           storage: product.storageSpecs,
-          monitor: product.monitorSpecs
+          monitor: product.monitorSpecs,
+          smartphone: product.smartphoneSpecs
         },
         benchmarks: product.benchmarks
       };
@@ -301,6 +304,7 @@ export async function executeToolCall(toolName: string, args: any, sessionContex
       if (category.includes('cpu')) compareUrl = `/compare/cpu?left=${products[0].slug}&right=${products[1].slug}`;
       else if (category.includes('gpu')) compareUrl = `/compare/gpu?left=${products[0].slug}&right=${products[1].slug}`;
       else if (category === 'laptops') compareUrl = `/compare/laptop?left=${products[0].slug}&right=${products[1].slug}`;
+      else if (category === 'smartphones') compareUrl = `/compare/smartphone?left=${products[0].slug}&right=${products[1].slug}`;
 
       return {
         comparisonCount: products.length,
@@ -319,6 +323,8 @@ export async function executeToolCall(toolName: string, args: any, sessionContex
             ? `Cores: ${p.cpuSpecs.totalCores} (${p.cpuSpecs.performanceCores || p.cpuSpecs.totalCores}P+${p.cpuSpecs.efficiencyCores || 0}E) | L3: ${p.cpuSpecs.l3CacheMB || 0}MB | TDP: ${p.cpuSpecs.basePowerTDPWatts}W`
             : p.gpuSpecs
             ? `VRAM: ${p.gpuSpecs.vramGB}GB ${p.gpuSpecs.vramType} (${p.gpuSpecs.memoryBusWidthBits}-bit) | TGP: ${p.gpuSpecs.tgpWatts.typical}W`
+            : p.smartphoneSpecs
+            ? `SoC: ${p.smartphoneSpecs.chipset} | Display: ${p.smartphoneSpecs.displaySizeInches ? `${p.smartphoneSpecs.displaySizeInches}"` : p.smartphoneSpecs.displayType} @ ${p.smartphoneSpecs.refreshRateHz || '?'}Hz | RAM: ${p.smartphoneSpecs.ramOptions.join('/')} | Battery: ${p.smartphoneSpecs.batteryNote}`
             : p.shortSummary,
           benchmarks: p.benchmarks
         }))

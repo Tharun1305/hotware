@@ -144,14 +144,14 @@ function GpuCompareContent({
   }, [selectedGpus]);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
         kicker="GPU COMPARATOR"
         badge={`${totalIndexedCount.toLocaleString()} GPUS INDEXED`}
         badgeVariant="green"
-        title="GPU & TGP Comparator"
-        description="Side-by-side VRAM, compute cores, memory bandwidth, TGP limits, and benchmarks."
+        title="GPU Comparator"
+        description="Side-By-Side VRAM, Compute Cores, Memory Bandwidth, TGP Limits, And Benchmarks."
       />
 
       <CompareToolbar
@@ -171,7 +171,7 @@ function GpuCompareContent({
       {selectedGpus.length === 0 ? (
         <div className="max-w-xl mx-auto p-8 rounded-2xl liquid-glass text-center space-y-2">
           <p className="text-sm font-sans text-ink-secondary">
-            Search and select up to 4 GPUs above to compare them side by side.
+            Search And Select Up To 4 GPUs Above To Compare Them Side By Side.
           </p>
         </div>
       ) : (
@@ -348,7 +348,7 @@ function GpuCompareContent({
                           type="button"
                           onClick={() => handleRemoveGpu(gpu.slug)}
                           className="w-7 h-7 rounded-full border border-transparent hover:border-red-400/45 hover:bg-red-400/10 flex items-center justify-center text-ink-muted hover:text-red-400 transition-all cursor-pointer shrink-0"
-                          title="Remove from comparison"
+                          title="Remove From Comparison"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -382,7 +382,7 @@ function GpuCompareContent({
                       <div className="h-10 flex items-center border-b border-border-subtle text-ink-primary font-bold min-w-0">
                         <span className="truncate">
                           {gpu.gpuSpecs?.vramGB ?? '—'}GB {gpu.gpuSpecs?.vramType || ''} (
-                          {gpu.gpuSpecs?.memoryBusWidthBits ?? '—'}-bit)
+                          {gpu.gpuSpecs?.memoryBusWidthBits ?? '—'}-Bit)
                         </span>
                       </div>
 
@@ -405,7 +405,7 @@ function GpuCompareContent({
                         <span className="truncate">
                           {gpu.benchmarks?.timeSpyGraphicsScore
                             ? gpu.benchmarks.timeSpyGraphicsScore.toLocaleString()
-                            : 'Not available'}
+                            : 'Not Available'}
                         </span>
                         {selectedGpus.length > 1 && gpu.benchmarks?.timeSpyGraphicsScore === highestTimeSpy && highestTimeSpy > 0 && (
                           <span className="px-1.5 py-0.5 rounded-full bg-[#00ff88]/20 border border-[#00ff88]/40 text-[#00ff88] text-[9px] font-bold shrink-0">
@@ -417,7 +417,7 @@ function GpuCompareContent({
                       {showAllSpecs && (
                         <>
                           <div className="h-10 flex items-center border-b border-border-subtle text-ink-primary min-w-0">
-                            <span className="truncate">{isLaptopGpu ? 'Mobile Notebook OEM' : 'Desktop PCIe Add-in'}</span>
+                            <span className="truncate">{isLaptopGpu ? 'Mobile Notebook OEM' : 'Desktop PCIe Add-In'}</span>
                           </div>
 
                           <div className="h-10 flex items-center border-b border-border-subtle text-ink-primary min-w-0">
@@ -458,7 +458,7 @@ function GpuCompareContent({
                             <span className="truncate">
                               {gpu.benchmarks?.gaming1080pUltraAvgFPS
                                 ? `${gpu.benchmarks.gaming1080pUltraAvgFPS} FPS Avg`
-                                : 'Not available'}
+                                : 'Not Available'}
                             </span>
                           </div>
 
@@ -466,7 +466,7 @@ function GpuCompareContent({
                             <span className="truncate">
                               {gpu.benchmarks?.gaming1440pUltraAvgFPS
                                 ? `${gpu.benchmarks.gaming1440pUltraAvgFPS} FPS Avg`
-                                : 'Not available'}
+                                : 'Not Available'}
                             </span>
                             {selectedGpus.length > 1 && gpu.benchmarks?.gaming1440pUltraAvgFPS === highest1440p && highest1440p > 0 && (
                               <span className="px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 border border-[#38bdf8]/40 text-[#38bdf8] text-[9px] font-bold shrink-0">
@@ -479,7 +479,7 @@ function GpuCompareContent({
                             <span className="truncate">
                               {gpu.benchmarks?.gaming4kUltraAvgFPS
                                 ? `${gpu.benchmarks.gaming4kUltraAvgFPS} FPS Avg`
-                                : 'Not available'}
+                                : 'Not Available'}
                             </span>
                           </div>
 
@@ -533,7 +533,7 @@ function GpuCompareContent({
                   Best Overall: <span className="text-[#00ff88]">{gpuVerdict.bestOverall.name}</span>
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-ink-secondary">
-                  Strongest combined rasterization, 3DMark Time Spy, and VRAM capacity ({gpuVerdict.bestOverall.gpuSpecs?.vramGB}GB,{' '}
+                  Strongest Combined Rasterization, 3DMark Time Spy, And VRAM Capacity ({gpuVerdict.bestOverall.gpuSpecs?.vramGB}GB,{' '}
                   {formatProductPriceRangeINR(gpuVerdict.bestOverall)}).
                   {gpuVerdict.bestValue.slug !== gpuVerdict.bestOverall.slug &&
                     ` Best value per ₹: ${gpuVerdict.bestValue.name} (${formatProductPriceRangeINR(gpuVerdict.bestValue)}).`}

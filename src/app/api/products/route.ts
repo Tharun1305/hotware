@@ -51,6 +51,18 @@ export async function GET(req: NextRequest) {
     const sortBy = (searchParams.get('sort') || 'newest') as CatalogSortOption;
     const maxPriceParam = searchParams.get('maxPrice');
     const maxPrice = maxPriceParam ? Number(maxPriceParam) : undefined;
+    const yearParam = searchParams.get('year');
+    const year = yearParam ? Number(yearParam) : undefined;
+    const chipset = searchParams.get('chipset') || undefined;
+    const minRamParam = searchParams.get('minRamGB');
+    const minRamGB = minRamParam ? Number(minRamParam) : undefined;
+    const minStorageParam = searchParams.get('minStorageGB');
+    const minStorageGB = minStorageParam ? Number(minStorageParam) : undefined;
+    const displayBucketParam = searchParams.get('displayBucket');
+    const displayBucket =
+      displayBucketParam === 'compact' || displayBucketParam === 'standard' || displayBucketParam === 'large'
+        ? displayBucketParam
+        : undefined;
     const offset = Math.max(0, Number(searchParams.get('offset')) || 0);
     const limit = Math.max(1, Math.min(60, Number(searchParams.get('limit')) || 24));
     const pickerMode = searchParams.get('picker') === '1';
@@ -60,6 +72,11 @@ export async function GET(req: NextRequest) {
       brand,
       query,
       maxPrice: Number.isFinite(maxPrice) ? maxPrice : undefined,
+      year: year && Number.isFinite(year) ? year : undefined,
+      chipset,
+      minRamGB: minRamGB && Number.isFinite(minRamGB) ? minRamGB : undefined,
+      minStorageGB: minStorageGB && Number.isFinite(minStorageGB) ? minStorageGB : undefined,
+      displayBucket,
       sortBy,
       offset,
       limit,

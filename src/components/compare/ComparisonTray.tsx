@@ -16,6 +16,7 @@ import {
   Cpu, 
   CircuitBoard, 
   Laptop, 
+  Smartphone,
   AlertTriangle,
   Sparkles
 } from 'lucide-react';
@@ -89,7 +90,17 @@ export function ComparisonTray() {
       if (slugs[0]) p.set('left', slugs[0]);
       if (slugs[1]) p.set('right', slugs[1]);
       if (slugs[2]) p.set('third', slugs[2]);
+      if (slugs[3]) p.set('fourth', slugs[3]);
       return `/compare/laptop?${p.toString()}`;
+    }
+
+    if (firstCat === 'smartphones') {
+      const p = new URLSearchParams();
+      if (slugs[0]) p.set('left', slugs[0]);
+      if (slugs[1]) p.set('right', slugs[1]);
+      if (slugs[2]) p.set('third', slugs[2]);
+      if (slugs[3]) p.set('fourth', slugs[3]);
+      return `/compare/smartphone?${p.toString()}`;
     }
 
     return `/compare/cpu?left=${slugs[0] || ''}&right=${slugs[1] || ''}`;
@@ -99,11 +110,19 @@ export function ComparisonTray() {
     if (category.includes('cpu')) return <Cpu className="w-3.5 h-3.5 text-[#38bdf8]" />;
     if (category.includes('gpu')) return <CircuitBoard className="w-3.5 h-3.5 text-[#00ff88]" />;
     if (category.includes('laptop')) return <Laptop className="w-3.5 h-3.5 text-[#f59e0b]" />;
+    if (category === 'smartphones') return <Smartphone className="w-3.5 h-3.5 text-[#a855f7]" />;
     return <Layers className="w-3.5 h-3.5 text-[#9a9aa2]" />;
   };
 
   return (
-    <div className="fixed bottom-3 sm:bottom-5 inset-x-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none">
+    <div
+      className="fixed inset-x-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none"
+      style={{
+        bottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))',
+        paddingLeft: 'max(0.75rem, env(safe-area-inset-left, 0px))',
+        paddingRight: 'max(0.75rem, env(safe-area-inset-right, 0px))',
+      }}
+    >
       <motion.div
         initial={{ opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -122,14 +141,6 @@ export function ComparisonTray() {
           ['--tray-glare-opacity' as string]: '0',
         }}
       >
-        {/* Desktop Fresnel Glare Reflection */}
-        <div
-          className="absolute inset-0 pointer-events-none transition-opacity duration-250 z-0 opacity-[var(--tray-glare-opacity,0)] rounded-2xl md:rounded-full overflow-hidden hidden md:block"
-          style={{
-            background: 'radial-gradient(circle 260px at var(--tray-glare-x,50%) var(--tray-glare-y,50%), rgba(255, 255, 255, 0.12) 0%, rgba(0, 255, 136, 0.08) 45%, transparent 75%)',
-          }}
-        />
-
         {/* Top Specular Rim */}
         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none rounded-2xl md:rounded-full z-10" />
 
@@ -179,7 +190,7 @@ export function ComparisonTray() {
             {isMixedWarning && (
               <div className="flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-[11px] font-mono text-amber-500 dark:text-amber-400">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                <span>Notice: Selection mixes Desktop and Mobile Laptop variants. Power limits (TDP/TGP) and thermal envelopes differ.</span>
+                <span>Notice: Selection Mixes Desktop And Mobile Laptop Variants. Power Limits (TDP/TGP) And Thermal Envelopes Differ.</span>
               </div>
             )}
 
@@ -218,7 +229,7 @@ export function ComparisonTray() {
                           type="button"
                           onClick={() => removeProduct(product.id)}
                           className="w-5 h-5 rounded-full flex items-center justify-center text-ink-muted hover:text-red-400 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-                          title="Remove from comparison"
+                          title="Remove From Comparison"
                           aria-label={`Remove ${product.name} from comparison`}
                         >
                           <X className="w-3 h-3" />
@@ -231,7 +242,7 @@ export function ComparisonTray() {
                 {/* Hint only when 1 item is docked */}
                 {selectedProducts.length === 1 && (
                   <div className="hidden md:flex items-center px-3 py-1.5 rounded-full border border-dashed border-border-subtle text-[11px] font-mono text-ink-muted shrink-0 whitespace-nowrap">
-                    <span>+ Select 1 more to compare</span>
+                    <span>+ Select 1 More To Compare</span>
                   </div>
                 )}
               </div>
@@ -243,7 +254,7 @@ export function ComparisonTray() {
                     type="button"
                     onClick={clearAll}
                     className="px-2.5 py-1.5 rounded-full text-xs font-mono text-ink-muted hover:text-red-400 hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1 min-h-[34px] cursor-pointer whitespace-nowrap"
-                    title="Clear all selected"
+                    title="Clear All Selected"
                   >
                     <Trash2 className="w-3.5 h-3.5 shrink-0" />
                     <span>Clear</span>
@@ -253,8 +264,8 @@ export function ComparisonTray() {
                     type="button"
                     onClick={() => setIsTrayMinimized(true)}
                     className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center text-ink-muted hover:text-ink-primary transition-colors cursor-pointer shrink-0"
-                    title="Minimize dock"
-                    aria-label="Minimize comparison dock"
+                    title="Minimize Dock"
+                    aria-label="Minimize Comparison Dock"
                   >
                     <ChevronDown className="w-4 h-4" />
                   </button>

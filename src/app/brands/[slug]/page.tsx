@@ -43,7 +43,7 @@ export default async function BrandProfilePage({ params }: BrandProfileProps) {
   const news = HardwareRepository.getNewsByBrand(brand.id);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       {/* Breadcrumb Navigation */}
       <div className="mb-6 text-xs font-mono text-ink-muted">
         <Link 
@@ -51,7 +51,7 @@ export default async function BrandProfilePage({ params }: BrandProfileProps) {
           className="inline-flex items-center gap-1.5 w-fit text-ink-secondary hover:text-[#00ff88] transition-colors rounded-full px-3.5 py-2 min-h-[36px] liquid-glass-pill hover:border-white/20"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Brand Intelligence Directory</span>
+          <span>Back To Brand Intelligence Directory</span>
         </Link>
       </div>
 
@@ -104,10 +104,10 @@ export default async function BrandProfilePage({ params }: BrandProfileProps) {
       <div className="mb-12">
         <div className="flex items-center justify-between mb-6 pb-2 border-b border-border-subtle">
           <h2 className="text-xl font-sans font-bold text-ink-primary">
-            Tracked Hardware SKUs by {brand.name} ({products.length})
+            Tracked Hardware SKUs By {brand.name} ({products.length})
           </h2>
           <Link href={`/explorer?brand=${brand.id}`} className="text-xs font-mono text-ink-secondary hover:text-[#00ff88] transition-colors">
-            View All {products.length} in Explorer →
+            View All {products.length} In Explorer →
           </Link>
         </div>
 
@@ -162,7 +162,7 @@ export default async function BrandProfilePage({ params }: BrandProfileProps) {
               href={`/explorer?brand=${brand.id}`}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-pill hover:border-[#00ff88]/50 text-xs font-mono text-[#00ff88] transition-all"
             >
-              <span>Browse all {products.length.toLocaleString()} {brand.name} components in Explorer</span>
+              <span>Browse All {products.length.toLocaleString()} {brand.name} Components In Explorer</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -173,7 +173,7 @@ export default async function BrandProfilePage({ params }: BrandProfileProps) {
       {news.length > 0 && (
         <div>
           <h2 className="text-xl font-sans font-bold text-ink-primary mb-6 pb-2 border-b border-border-subtle">
-            Verified Announcements &amp; News for {brand.name}
+            Verified Announcements &amp; News For {brand.name}
           </h2>
           <StaggerContainer staggerDelay={0.05} className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {news.map(art => (

@@ -22,8 +22,8 @@ const SEED_GPU_SLUGS = [
 ];
 
 export const metadata = {
-  title: 'GPU & TGP Comparator | HOTWARE',
-  description: 'Side-by-side VRAM, compute cores, memory bandwidth, TGP limits, and benchmarks across desktop & laptop GPUs.',
+  title: 'GPU Comparator | HOTWARE',
+  description: 'Side-By-Side VRAM, Compute Cores, Memory Bandwidth, TGP Limits, And Benchmarks Across Desktop & Laptop GPUs.',
 };
 
 export default function GpuComparePage() {

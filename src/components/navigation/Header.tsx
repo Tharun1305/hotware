@@ -8,9 +8,6 @@ import {
   Menu,
   X,
   Search,
-  Cpu,
-  CircuitBoard,
-  Laptop,
   Compass,
   TrendingUp,
   Newspaper,
@@ -80,54 +77,27 @@ export const PRIMARY_NAV_LINKS = [
 
 export const MODULE_GROUPS = [
   {
-    group: 'Hardware',
-    description: 'Silicon matrices & chassis benchmarks',
-    items: [
-      {
-        href: '/compare/cpu',
-        label: 'CPUs',
-        sublabel: 'Instruction IPC, cores, cache & socket telemetry',
-        icon: Cpu,
-        accent: 'text-signal-cyan',
-      },
-      {
-        href: '/compare/gpu',
-        label: 'GPUs',
-        sublabel: 'Discrete rasterization, VRAM buffer & TGP limits',
-        icon: CircuitBoard,
-        accent: 'text-signal-green',
-      },
-      {
-        href: '/compare/laptop',
-        label: 'Laptops',
-        sublabel: 'Notebook chassis power envelopes & display metrics',
-        icon: Laptop,
-        accent: 'text-amber-500',
-      },
-    ],
-  },
-  {
     group: 'Tools',
-    description: 'Deterministic engineering utilities',
+    description: 'Deterministic Engineering Utilities',
     items: [
       {
         href: '/builder',
         label: 'PC Builder',
-        sublabel: 'Component compatibility matrix & power headroom',
+        sublabel: 'Component Compatibility Matrix & Power Headroom',
         icon: Wrench,
         accent: 'text-signal-cyan',
       },
       {
         href: '/watchlist',
         label: 'Watchlist',
-        sublabel: 'Saved hardware telemetry & price drop alerts',
+        sublabel: 'Saved Hardware Telemetry & Price Drop Alerts',
         icon: Bookmark,
         accent: 'text-signal-green',
       },
       {
         href: '/advisor',
         label: 'AI Advisor',
-        sublabel: 'HW-AI intelligent hardware consultation',
+        sublabel: 'HW-AI Intelligent Hardware Consultation',
         icon: Sparkles,
         accent: 'text-[#00ff88]',
       },
@@ -135,19 +105,19 @@ export const MODULE_GROUPS = [
   },
   {
     group: 'Discover',
-    description: 'Industry dossiers & verified glossary',
+    description: 'Brand Profiles & Simple Spec Guide',
     items: [
       {
         href: '/brands',
         label: 'Brands',
-        sublabel: 'Semiconductor manufacturer dossiers & roadmaps',
+        sublabel: 'Semiconductor Manufacturer Dossiers & Roadmaps',
         icon: Building2,
         accent: 'text-purple-400',
       },
       {
         href: '/glossary',
-        label: 'Glossary',
-        sublabel: 'Hardware engineering terminology dictionary',
+        label: 'Spec Guide',
+        sublabel: 'Simple Explanations Of Hardware Specs & Terms',
         icon: BookOpen,
         accent: 'text-signal-cyan',
       },
@@ -160,7 +130,6 @@ export function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isModulesOpen, setIsModulesOpen] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLogoVisible, setIsLogoVisible] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
@@ -173,7 +142,6 @@ export function Header() {
   useEffect(() => {
     const savedMotion = localStorage.getItem('hw_reduced_motion');
     if (savedMotion === 'true') {
-      setReducedMotion(true);
       document.documentElement.setAttribute('data-reduced-motion', 'true');
     }
 
@@ -199,13 +167,12 @@ export function Header() {
     };
     window.addEventListener('keydown', handleKeyDown);
 
-    // Check if intro animation should be bypassed or was already completed
+    // Check if intro animation should be bypassed (reduced motion / test mode)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const userReducedMotion = localStorage.getItem('hw_reduced_motion') === 'true';
     const testBypass = sessionStorage.getItem('hotware_test_bypass') === 'true';
-    const alreadyPlayed = sessionStorage.getItem('hw_intro_played') === 'true';
 
-    if (prefersReducedMotion || userReducedMotion || testBypass || alreadyPlayed) {
+    if (prefersReducedMotion || userReducedMotion || testBypass) {
       setIsLogoVisible(true);
     }
 
@@ -303,23 +270,8 @@ export function Header() {
     }
   };
 
-  const toggleReducedMotion = () => {
-    const next = !reducedMotion;
-    setReducedMotion(next);
-    localStorage.setItem('hw_reduced_motion', String(next));
-    if (next) {
-      document.documentElement.setAttribute('data-reduced-motion', 'true');
-    } else {
-      document.documentElement.removeAttribute('data-reduced-motion');
-    }
-  };
-
   // Determine active state for primary items
   const isPrimaryActive = (href: string) => {
-    if (href === '/compare') {
-      // Compare is active only when exactly on /compare (sub-compare like /compare/cpu is in Modules)
-      return pathname === '/compare';
-    }
     return pathname === href || (href !== '/' && pathname.startsWith(href));
   };
 
@@ -344,30 +296,28 @@ export function Header() {
       {/* Route Change Progress Indicator */}
       <NavigationProgress />
 
-      <header className="fixed top-0 left-0 right-0 z-40 w-full pt-2.5 sm:pt-3 px-3 sm:px-6 transition-all duration-300 pointer-events-none flex flex-col items-center">
+      <header
+        className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 pointer-events-none flex flex-col items-center"
+        style={{
+          paddingTop: 'max(0.625rem, env(safe-area-inset-top, 0px))',
+          paddingLeft: 'max(0.75rem, env(safe-area-inset-left, 0px))',
+          paddingRight: 'max(0.75rem, env(safe-area-inset-right, 0px))',
+        }}
+      >
         {/* Apple iOS Floating Liquid Glass Capsule Bar - Cleanly Sized for All Pages */}
         <div
           ref={navRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           className={`w-full max-w-[680px] lg:w-fit lg:min-w-[756px] lg:max-w-4xl mx-auto rounded-full transition-all duration-300 relative overflow-visible pointer-events-auto ${isScrolled
-            ? 'liquid-glass-elevated py-1.5 px-4 sm:px-5 shadow-glass-lg border-border-glass-bright'
-            : 'liquid-glass py-1.5 px-4 sm:px-5 border-border-glass shadow-glass-sm'
+            ? 'liquid-glass-elevated py-1.5 px-3 sm:px-5 shadow-glass-lg border-border-glass-bright'
+            : 'liquid-glass py-1.5 px-3 sm:px-5 border-border-glass shadow-glass-sm'
             }`}
         >
-          {/* Cursor-Responsive Green Liquid Glass Ambient Glow */}
-          <div
-            className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-0 hidden lg:block opacity-[var(--nav-glare-opacity,0)] rounded-full overflow-hidden"
-            style={{
-              background: 'radial-gradient(circle 240px at var(--nav-glare-x,50%) var(--nav-glare-y,50%), rgba(255, 255, 255, 0.12) 0%, var(--signal-green-glow) 40%, transparent 75%)',
-              filter: 'blur(6px)',
-            }}
-          />
-
           {/* Specular Edge Top Highlight */}
           <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none z-10 rounded-full" />
 
-          <div className="flex items-center justify-between gap-4 relative z-10">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 relative z-10 min-w-0">
             {/* 1. Hotware Brand Identity -> Navigates to Home (/) */}
             <Link
               href="/"
@@ -400,6 +350,8 @@ export function Header() {
                 {PRIMARY_NAV_LINKS.map(link => {
                   const isActive = isPrimaryActive(link.href);
                   const isHovered = hoveredNav === link.href;
+                  const isAnyHovered = hoveredNav !== null || isModulesOpen;
+                  const showGreen = isHovered || (!isAnyHovered && isActive);
                   const Icon = link.icon;
 
                   return (
@@ -407,10 +359,10 @@ export function Header() {
                       key={link.href}
                       href={link.href}
                       onMouseEnter={() => setHoveredNav(link.href)}
-                      className={`group relative px-3 py-1.5 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border border-transparent ${isActive
-                        ? 'text-[#00ff88] font-semibold'
-                        : isHovered
-                          ? 'text-[#00ff88]'
+                      className={`group relative px-3 py-1.5 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border border-transparent ${showGreen
+                        ? 'text-signal-green font-semibold'
+                        : isActive
+                          ? 'text-ink-primary font-semibold'
                           : 'text-ink-secondary'
                         }`}
                     >
@@ -418,10 +370,10 @@ export function Header() {
                         <motion.div
                           layoutId="hover-nav-pill"
                           transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                          className="absolute inset-0 rounded-full border border-[#00ff88]/50 bg-[#00ff88]/12 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_0_14px_rgba(0,255,136,0.24)] -z-10"
+                          className="absolute inset-0 rounded-full border border-[#00ff88]/40 bg-[#00ff88]/10 backdrop-blur-md -z-10"
                         />
                       )}
-                      <Icon className={`w-3.5 h-3.5 transition-colors ${isActive || isHovered ? 'text-[#00ff88]' : 'text-ink-muted'}`} />
+                      <Icon className={`w-3.5 h-3.5 transition-colors ${showGreen ? 'text-signal-green' : 'text-ink-muted'}`} />
                       <span>{link.label}</span>
                     </Link>
                   );
@@ -440,34 +392,43 @@ export function Header() {
                     handleModulesMouseLeave();
                   }}
                 >
+                  {(() => {
+                    const showModulesPill =
+                      hoveredNav === 'modules' ||
+                      (hoveredNav === null && isModulesOpen);
+                    const isModulesHighlighted =
+                      showModulesPill ||
+                      (hoveredNav === null && !isModulesOpen && isModulesActive);
+                    return (
                   <button
                     type="button"
                     onClick={() => setIsModulesOpen(true)}
-                    className={`relative px-3 py-1.5 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border border-transparent ${isModulesActive
-                      ? 'text-[#00ff88] font-semibold'
-                      : isModulesOpen || hoveredNav === 'modules'
-                        ? 'text-[#00ff88]'
+                    className={`relative px-3 py-1.5 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border border-transparent ${isModulesHighlighted
+                      ? 'text-signal-green font-semibold'
+                      : isModulesActive
+                        ? 'text-ink-primary font-semibold'
                         : 'text-ink-secondary'
                       }`}
                     aria-expanded={isModulesOpen}
                     aria-haspopup="true"
                   >
-                    {(hoveredNav === 'modules' || isModulesOpen) && (
+                    {showModulesPill && (
                       <motion.div
                         layoutId="hover-nav-pill"
                         transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                        className="absolute inset-0 rounded-full border border-[#00ff88]/50 bg-[#00ff88]/12 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_0_14px_rgba(0,255,136,0.24)] -z-10"
+                        className="absolute inset-0 rounded-full border border-[#00ff88]/40 bg-[#00ff88]/10 backdrop-blur-md -z-10"
                       />
                     )}
                     <span>Modules</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${isModulesOpen ? 'rotate-180 text-[#00ff88]' : 'text-ink-muted'
-                        }`}
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${isModulesOpen ? 'rotate-180 ' : ''}${isModulesHighlighted ? 'text-signal-green' : 'text-ink-muted'}`}
                     />
                     {isModulesActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88] animate-pulse" />
+                      <span className={`w-1.5 h-1.5 rounded-full ${isModulesHighlighted ? 'bg-[#00ff88] animate-pulse' : 'bg-ink-muted/60'}`} />
                     )}
                   </button>
+                    );
+                  })()}
 
                   {/* Compact Floating Modules Dropdown Panel */}
                   <AnimatePresence>
@@ -491,14 +452,6 @@ export function Header() {
                           ['--modules-glare-opacity' as string]: '0',
                         }}
                       >
-                        {/* Interactive Desktop Fresnel Glare */}
-                        <div
-                          className="absolute inset-0 pointer-events-none transition-opacity duration-250 z-0 opacity-[var(--modules-glare-opacity,0)] rounded-xl overflow-hidden hidden md:block"
-                          style={{
-                            background: 'radial-gradient(circle 160px at var(--modules-glare-x,50%) var(--modules-glare-y,50%), rgba(255, 255, 255, 0.08) 0%, rgba(0, 255, 136, 0.05) 45%, transparent 75%)',
-                          }}
-                        />
-
                         {/* Top Specular Rim */}
                         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
 
@@ -517,6 +470,7 @@ export function Header() {
                                   const Icon = item.icon;
                                   const isItemActive = pathname === item.href || pathname.startsWith(item.href);
                                   const isModuleHovered = hoveredModule === item.href;
+                                  const showItemGreen = isModuleHovered || (hoveredModule === null && isItemActive);
 
                                   return (
                                     <Link
@@ -524,10 +478,10 @@ export function Header() {
                                       href={item.href}
                                       onMouseEnter={() => setHoveredModule(item.href)}
                                       onClick={() => setIsModulesOpen(false)}
-                                      className={`relative w-full h-7 px-2 rounded-lg text-xs font-sans font-medium flex items-center gap-2 transition-colors duration-150 cursor-pointer border border-transparent ${isItemActive
+                                      className={`relative w-full h-7 px-2 rounded-lg text-xs font-sans font-medium flex items-center gap-2 transition-colors duration-150 cursor-pointer border border-transparent ${showItemGreen
                                         ? 'text-[#00ff88] font-semibold'
-                                        : isModuleHovered
-                                          ? 'text-[#00ff88]'
+                                        : isItemActive
+                                          ? 'text-ink-primary font-semibold'
                                           : 'text-ink-secondary'
                                         }`}
                                     >
@@ -535,7 +489,7 @@ export function Header() {
                                         <motion.div
                                           layoutId="hover-module-pill"
                                           transition={{ type: 'spring', stiffness: 500, damping: 34 }}
-                                          className="absolute inset-0 rounded-lg border border-[#00ff88]/50 bg-[#00ff88]/12 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_0_12px_rgba(0,255,136,0.2)] -z-10"
+                                          className="absolute inset-0 rounded-lg border border-[#00ff88]/40 bg-[#00ff88]/10 backdrop-blur-md -z-10"
                                         />
                                       )}
                                       <Icon className={`w-3.5 h-3.5 shrink-0 ${item.accent}`} />
@@ -560,16 +514,16 @@ export function Header() {
             </div>
 
             {/* Mobile & Tablet Navigation Controls: Quick Search + Theme Toggle + Menu Button */}
-            <div className="lg:hidden flex items-center gap-1.5 sm:gap-2">
+            <div className="lg:hidden flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent('hotware:close-search-dropdowns'));
                   setIsSearchOpen(true);
                 }}
-                className="w-10 h-10 rounded-full border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 hover:shadow-[0_0_14px_rgba(0,255,136,0.2)] flex items-center justify-center text-ink-secondary hover:text-[#00ff88] cursor-pointer transition-all"
-                aria-label="Open quick hardware search"
-                title="Search hardware (Ctrl+K)"
+                className="w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 rounded-full border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 hover:shadow-[0_0_14px_rgba(0,255,136,0.2)] flex items-center justify-center text-ink-secondary hover:text-[#00ff88] cursor-pointer transition-all"
+                aria-label="Open Quick Hardware Search"
+                title="Search Hardware (Ctrl+K)"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -577,8 +531,8 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="w-10 h-10 rounded-full border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 hover:shadow-[0_0_14px_rgba(0,255,136,0.2)] flex items-center justify-center text-ink-secondary hover:text-[#00ff88] cursor-pointer transition-all"
-                aria-label="Toggle navigation menu"
+                className="w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 rounded-full border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 hover:shadow-[0_0_14px_rgba(0,255,136,0.2)] flex items-center justify-center text-ink-secondary hover:text-[#00ff88] cursor-pointer transition-all"
+                aria-label="Toggle Navigation Menu"
                 aria-expanded={isMobileMenuOpen}
               >
                 {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -632,7 +586,7 @@ export function Header() {
               <div className="pt-2 border-t border-border-subtle space-y-3">
                 <div className="flex items-center justify-between text-[10px] font-mono text-ink-muted uppercase px-2">
                   <span>Modules Directory</span>
-                  <span className="text-[#00ff88]">8 SECTIONS</span>
+                  <span className="text-signal-green">{MODULE_GROUPS.reduce((sum, g) => sum + g.items.length, 0)} SECTIONS</span>
                 </div>
 
                 {MODULE_GROUPS.map(group => (
@@ -666,18 +620,6 @@ export function Header() {
                     </div>
                   </div>
                 ))}
-              </div>
-
-              {/* Mobile Footer Controls */}
-              <div className="pt-3 border-t border-border-subtle flex items-center justify-between px-2 text-xs font-mono text-ink-muted">
-                <span>CURRENCY: INR (₹)</span>
-                <button
-                  type="button"
-                  onClick={toggleReducedMotion}
-                  className="text-ink-secondary hover:text-[#00ff88] cursor-pointer"
-                >
-                  MOTION: {reducedMotion ? 'PAUSED' : 'ACTIVE'}
-                </button>
               </div>
             </motion.div>
           )}

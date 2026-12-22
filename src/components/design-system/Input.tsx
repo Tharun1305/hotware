@@ -34,7 +34,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           value={value}
-          className={`flex-1 bg-transparent text-ink-primary placeholder:text-ink-muted focus:outline-none font-mono ${sizeClasses}`}
+          className={`flex-1 min-w-0 bg-transparent text-ink-primary placeholder:text-ink-muted focus:outline-none font-mono ${sizeClasses}`}
           {...props}
         />
 
@@ -43,7 +43,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             type="button"
             onClick={onClear}
             className="pr-3 pl-1 text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
-            aria-label="Clear input"
+            aria-label="Clear Input"
           >
             <X className="w-3.5 h-3.5" />
           </button>

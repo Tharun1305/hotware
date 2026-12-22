@@ -8,22 +8,22 @@ import { PageHeader } from '@/components/design-system';
 
 export const metadata: Metadata = {
   title: 'Brand Intelligence Hub | HOTWARE',
-  description: 'Profiles, architectures, and tracked products across major semiconductor manufacturers and PC OEMs.'
+  description: 'Profiles, Architectures, And Tracked Products Across Major Semiconductor Manufacturers And PC OEMs.'
 };
 
 export default function BrandsDirectoryPage() {
   const brands = HardwareRepository.getAllBrands();
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         kicker="SEMICONDUCTOR & OEM DIRECTORY"
         badge={`${brands.length} MANUFACTURERS`}
         badgeVariant="cyan"
         title="Brand Intelligence Hub"
-        description="Architectural roadmaps, manufacturing nodes, and component catalogs for premier hardware manufacturers."
+        description="Architectural Roadmaps, Manufacturing Nodes, And Component Catalogs For Premier Hardware Manufacturers."
         searchBar={
-          <UniversalSearchBar placeholder="Search brands or hardware..." />
+          <UniversalSearchBar placeholder="Search Brands Or Hardware..." />
         }
       />
 

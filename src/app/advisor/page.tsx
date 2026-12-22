@@ -46,6 +46,7 @@ function AdvisorTerminal() {
   const queryTriggered = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesScrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Conversation sessions state
@@ -101,9 +102,13 @@ function AdvisorTerminal() {
     });
   };
 
-  // Scroll to bottom on updates
+  // Scroll ONLY the internal chat list (never the page window under the fixed navbar)
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = messagesScrollRef.current;
+    if (!container) return;
+    if (messages.length > 1 || isLoading) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }
   }, [messages, isLoading]);
 
   // Handle URL query param on first load
@@ -553,7 +558,7 @@ function AdvisorTerminal() {
                   <button
                     type="button"
                     onClick={() => setConfirmClearOpen(true)}
-                    title="Clear all chats"
+                    title="Clear All Chats"
                     className="p-1 rounded-md text-ink-muted hover:text-rose-400 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -579,7 +584,7 @@ function AdvisorTerminal() {
 
               {confirmClearOpen && (
                 <div className="mb-2 p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[11px] font-mono space-y-1.5">
-                  <p className="text-rose-300 text-[10px]">Delete all chats?</p>
+                  <p className="text-rose-300 text-[10px]">Delete All Chats?</p>
                   <div className="flex gap-1.5">
                     <button
                       type="button"
@@ -676,7 +681,7 @@ function AdvisorTerminal() {
               type="button"
               onClick={() => setIsSidebarOpen(true)}
               className="w-8 h-8 rounded-full liquid-glass-pill hover:border-[#00ff88]/40 text-ink-secondary hover:text-ink-primary flex items-center justify-center cursor-pointer shrink-0"
-              title="Chat history"
+              title="Chat History"
             >
               <Menu className="w-4 h-4" />
             </button>
@@ -693,7 +698,7 @@ function AdvisorTerminal() {
             <button
               type="button"
               onClick={handleNewChat}
-              title="New chat"
+              title="New Chat"
               className="w-8 h-8 rounded-full liquid-glass-pill hover:border-[#00ff88]/40 text-[#00ff88] flex items-center justify-center cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -702,7 +707,7 @@ function AdvisorTerminal() {
         </div>
 
         {/* Clean Scrollable Message Area */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scrollbar-thin scrollbar-thumb-border-subtle">
+        <div ref={messagesScrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scrollbar-thin scrollbar-thumb-border-subtle">
           {messages.map((msg, idx) => (
             <div
               key={msg.id}
@@ -742,7 +747,7 @@ function AdvisorTerminal() {
                     {msg.isError && (
                       <div className="mt-2 pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5 text-rose-400 text-[11px]">
-                          <AlertCircle className="w-3.5 h-3.5" /> Connection issue
+                          <AlertCircle className="w-3.5 h-3.5" /> Connection Issue
                         </span>
                         <button
                           type="button"
@@ -801,7 +806,7 @@ function AdvisorTerminal() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about CPUs, GPUs, laptops or builds..."
+              placeholder="Ask Anything About CPUs, GPUs, Laptops Or Builds..."
               disabled={isLoading}
               className="w-full min-h-[42px] liquid-glass-pill pl-4 pr-12 py-2 text-xs sm:text-sm font-sans text-ink-primary placeholder-ink-muted focus:outline-none focus:border-[#00ff88]/60"
             />

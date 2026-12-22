@@ -51,11 +51,11 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     <button
       type="button"
       role="switch"
-      aria-label="Toggle dark/light theme"
+      aria-label="Toggle Dark/Light Theme"
       aria-checked={isDark}
       onClick={toggleTheme}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className={`relative grid grid-cols-2 items-center w-[54px] h-[28px] !min-h-[28px] p-0 rounded-full bg-white/[0.04] border border-transparent hover:border-[#00ff88]/45 hover:shadow-[0_0_14px_rgba(0,255,136,0.2)] transition-all cursor-pointer select-none group shrink-0 overflow-hidden ${className}`}
+      className={`relative grid grid-cols-2 items-center w-[54px] h-[28px] !min-h-[28px] p-0 rounded-full bg-white/[0.04] border border-border-glass hover:border-[#00ff88]/45 transition-all cursor-pointer select-none group shrink-0 overflow-hidden ${className}`}
     >
       {/* Sliding Liquid Glass Circular Thumb (symmetric 2px vertical & 3px horizontal inset inside 52x26 box) */}
       <motion.div

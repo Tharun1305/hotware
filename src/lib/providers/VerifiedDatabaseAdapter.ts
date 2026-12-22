@@ -56,7 +56,8 @@ export class VerifiedDatabaseAdapter implements HardwareProviderAdapter {
         p.shortSummary.toLowerCase().includes(sf) ||
         (p.cpuSpecs && JSON.stringify(p.cpuSpecs).toLowerCase().includes(sf)) ||
         (p.gpuSpecs && JSON.stringify(p.gpuSpecs).toLowerCase().includes(sf)) ||
-        (p.laptopSpecs && JSON.stringify(p.laptopSpecs).toLowerCase().includes(sf))
+        (p.laptopSpecs && JSON.stringify(p.laptopSpecs).toLowerCase().includes(sf)) ||
+        (p.smartphoneSpecs && JSON.stringify(p.smartphoneSpecs).toLowerCase().includes(sf))
       );
     }
 
@@ -138,6 +139,9 @@ export class VerifiedDatabaseAdapter implements HardwareProviderAdapter {
           variantHighlight = `${product.laptopSpecs.cpuCores}C/${product.laptopSpecs.cpuThreads}T • ${product.laptopSpecs.gpuConfiguredTGPWatts}W TGP • ${product.laptopSpecs.ramGB}GB RAM`;
         } else if (product.cpuSpecs) {
           variantHighlight = `${product.cpuSpecs.totalCores} Cores • ${product.cpuSpecs.socket} • ${product.cpuSpecs.basePowerTDPWatts}W TDP`;
+        } else if (product.smartphoneSpecs) {
+          const sm = product.smartphoneSpecs;
+          variantHighlight = `${sm.chipset} • ${sm.ramOptions.join('/')} RAM • ${sm.releaseYear}`;
         }
 
         scoredResults.push({

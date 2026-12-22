@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Zap } from 'lucide-react';
 
-type IntroStage = 'initial' | 'center' | 'sweep' | 'travel' | 'handover';
+type IntroStage = 'initial' | 'center' | 'sweep' | 'travel' | 'done';
 
 export function HotwareOpeningAnimation() {
   const [isVisible, setIsVisible] = useState(true);
@@ -30,29 +30,25 @@ export function HotwareOpeningAnimation() {
 
   const calculateTarget = useCallback(() => {
     const navLogo = document.getElementById('hotware-navbar-logo');
-    const introGroup = introGroupRef.current;
 
     if (navLogo) {
       const rect = navLogo.getBoundingClientRect();
-      const targetCenterX = rect.left + rect.width / 2;
-      const targetCenterY = rect.top + rect.height / 2;
-      const screenCenterX = window.innerWidth / 2;
-      const screenCenterY = window.innerHeight / 2;
-      const measuredIntroHeight = introGroup
-        ? introGroup.getBoundingClientRect().height
-        : (window.innerWidth >= 640 ? 64 : 56);
-      const scale = rect.height / (measuredIntroHeight || 64);
+      // Exact 2x intro geometry -> 0.5x target scale aligns every icon/glyph pixel-for-pixel
+      const targetCenterX = Math.round(rect.left + rect.width / 2);
+      const targetCenterY = Math.round(rect.top + rect.height / 2);
+      const screenCenterX = Math.round(window.innerWidth / 2);
+      const screenCenterY = Math.round(window.innerHeight / 2);
 
       return {
         x: targetCenterX - screenCenterX,
         y: targetCenterY - screenCenterY,
-        scale: scale || 0.5,
+        scale: 0.5,
       };
     }
 
     return {
-      x: -(window.innerWidth / 2) + 120,
-      y: -(window.innerHeight / 2) + 32,
+      x: Math.round(-(window.innerWidth / 2) + 96),
+      y: Math.round(-(window.innerHeight / 2) + 32),
       scale: 0.5,
     };
   }, []);
@@ -61,20 +57,14 @@ export function HotwareOpeningAnimation() {
     if (handoverStartedRef.current) return;
     handoverStartedRef.current = true;
 
-    // 1. Reveal real navbar logo underneath smoothly
-    try {
-      sessionStorage.setItem('hw_intro_played', 'true');
-    } catch { }
+    // Reveal the crisp native-resolution navbar logo directly underneath and unmount cleanly
+    // in the next paint frame — zero lingering scaled-down bitmap ghost or blur over the logo.
     window.dispatchEvent(new CustomEvent('hotware:intro-complete', { detail: { skipped: false } }));
+    updateStage('done');
 
-    // 2. Wait two paint frames so navbar logo is guaranteed visible before cross-dissolving overlay
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        updateStage('handover');
-        const unmountId = window.setTimeout(() => {
-          setIsVisible(false);
-        }, 160);
-        timersRef.current.push(unmountId);
+        setIsVisible(false);
       });
     });
   }, [updateStage]);
@@ -89,20 +79,19 @@ export function HotwareOpeningAnimation() {
     let raf1 = 0;
     let raf2 = 0;
 
-    // Wait for initial hydration/paint frames to settle before scheduling animation timers
     raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
-        const tCenter = window.setTimeout(() => updateStage('center'), 16);
-        const tSweep = window.setTimeout(() => updateStage('sweep'), 160);
+        const tCenter = window.setTimeout(() => updateStage('center'), 20);
+        const tSweep = window.setTimeout(() => updateStage('sweep'), 260);
         const tTravel = window.setTimeout(() => {
           setTargetVector(calculateTarget());
           updateStage('travel');
-        }, 380);
+        }, 620);
 
         // Safety failsafe if tab is backgrounded / animation complete event is delayed
         const tFailsafe = window.setTimeout(() => {
           completeHandover();
-        }, 1200);
+        }, 1500);
 
         timersRef.current.push(tCenter, tSweep, tTravel, tFailsafe);
       });
@@ -119,9 +108,8 @@ export function HotwareOpeningAnimation() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const userReducedMotion = localStorage.getItem('hw_reduced_motion') === 'true';
     const testBypass = sessionStorage.getItem('hotware_test_bypass') === 'true';
-    const alreadyPlayed = sessionStorage.getItem('hw_intro_played') === 'true';
 
-    if (prefersReducedMotion || userReducedMotion || testBypass || alreadyPlayed) {
+    if (prefersReducedMotion || userReducedMotion || testBypass) {
       setIsVisible(false);
       window.dispatchEvent(new CustomEvent('hotware:intro-complete', { detail: { skipped: true } }));
       return;
@@ -146,7 +134,7 @@ export function HotwareOpeningAnimation() {
       if (e.key === 'Escape' && isVisible) {
         clearAllTimers();
         setIsVisible(false);
-        updateStage('handover');
+        updateStage('done');
         window.dispatchEvent(new CustomEvent('hotware:intro-complete', { detail: { skipped: true } }));
       }
     };
@@ -156,20 +144,19 @@ export function HotwareOpeningAnimation() {
 
   if (!isVisible) return null;
 
-  const isTraveling = stage === 'travel' || stage === 'handover';
+  const isTraveling = stage === 'travel' || stage === 'done';
 
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center select-none overflow-hidden pointer-events-none"
       aria-hidden="true"
     >
-      {/* Solid Backdrop Scrim: dissolves cleanly during travel */}
+      {/* Solid Backdrop Scrim: clears slightly before logo lands so destination is razor-sharp */}
       <motion.div
         initial={{ opacity: 1 }}
         animate={{ opacity: isTraveling ? 0 : 1 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-0 bg-page pointer-events-none"
-        style={{ willChange: 'opacity' }}
       />
 
       {/* Specular Horizon Sweep Axis */}
@@ -177,14 +164,13 @@ export function HotwareOpeningAnimation() {
         initial={{ scaleX: 0, opacity: 0 }}
         animate={{
           scaleX: stage === 'sweep' ? 1 : 0,
-          opacity: stage === 'sweep' ? 0.6 : 0,
+          opacity: stage === 'sweep' ? 0.5 : 0,
         }}
-        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#00ff88] to-transparent pointer-events-none z-10"
-        style={{ willChange: 'transform, opacity' }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute h-[1.5px] w-full bg-gradient-to-r from-transparent via-signal-green to-transparent pointer-events-none z-10"
       />
 
-      {/* Outer Traveling Wrapper: ONLY animates transform (x, y, scale) and hands over cleanly in onAnimationComplete */}
+      {/* Traveling Logo Group: EXACT 2x dimensions of #hotware-navbar-logo -> lands cleanly at scale(0.5) */}
       <motion.div
         ref={introGroupRef}
         initial={{ x: 0, y: 0, scale: 1 }}
@@ -198,68 +184,56 @@ export function HotwareOpeningAnimation() {
             : { x: 0, y: 0, scale: 1 }
         }
         transition={{
-          duration: isTraveling ? 0.38 : 0.16,
-          ease: [0.32, 0.72, 0, 1],
+          duration: isTraveling ? 0.52 : 0.18,
+          ease: [0.22, 1, 0.36, 1],
         }}
         onAnimationComplete={() => {
           if (stageRef.current === 'travel') {
             completeHandover();
           }
         }}
-        className="relative z-20 origin-center pointer-events-none"
-        style={{ willChange: 'transform' }}
+        className="relative z-20 origin-center pointer-events-none flex items-center gap-[20px]"
+        style={{ backfaceVisibility: 'hidden', WebkitFontSmoothing: 'antialiased' }}
       >
-        {/* Inner Cross-Dissolve Layer: separates opacity fade from outer transform so WAAPI never restarts */}
+        {/* Emblem Circle: pure non-blur surface (no backdrop-filter) so it never smears during travel */}
         <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: stage === 'handover' ? 0 : 1 }}
-          transition={{ duration: 0.1, ease: 'easeOut' }}
-          className="flex items-center gap-[17.5px] sm:gap-5 pointer-events-none"
-          style={{ willChange: 'opacity' }}
+          initial={{ scale: 0.82, opacity: 0, rotate: -12 }}
+          animate={{
+            scale: stage !== 'initial' ? 1 : 0.82,
+            opacity: stage !== 'initial' ? 1 : 0,
+            rotate: 0,
+          }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className={`w-16 h-16 rounded-full border flex items-center justify-center relative overflow-hidden shrink-0 transition-[border-color,background-color,box-shadow] duration-200 ${
+            isTraveling
+              ? 'bg-transparent border-transparent shadow-none'
+              : 'bg-[var(--bg-surface)] border-border-glass-bright shadow-glass-sm'
+          }`}
         >
-          {/* Emblem Circle (proportion-matched 2x to navbar logo; softens border & shadow during flight to match resting navbar pill) */}
           <motion.div
-            initial={{ scale: 0.72, opacity: 0, rotate: -18 }}
+            initial={{ x: '-140%' }}
             animate={{
-              scale: stage !== 'initial' ? 1 : 0.72,
-              opacity: stage !== 'initial' ? 1 : 0,
-              rotate: 0,
+              x: stage === 'sweep' ? '220%' : '-140%',
             }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full border flex items-center justify-center relative overflow-hidden shrink-0 transition-[border-color,background-color] duration-300 ${
-              isTraveling
-                ? 'bg-white/[0.06] border-white/15'
-                : 'bg-[#11151b] border-white/25'
-            }`}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <motion.div
-              initial={{ x: '-140%' }}
-              animate={{
-                x: stage === 'sweep' ? '220%' : '-140%',
-              }}
-              transition={{ duration: 0.38, ease: 'easeInOut' }}
-              className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/35 to-transparent skew-x-[-20deg] pointer-events-none"
-              style={{ willChange: 'transform' }}
-            />
-            <Zap className="w-7 h-7 sm:w-8 sm:h-8 text-[#00ff88]" />
-          </motion.div>
+            transition={{ duration: 0.42, ease: 'easeInOut' }}
+            className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[-20deg] pointer-events-none"
+          />
+          <Zap className="w-8 h-8 text-signal-green" />
+        </motion.div>
 
-          {/* Wordmark (exact proportional match to navbar text, pure GPU transform + opacity) */}
-          <motion.div
-            initial={{ opacity: 0, x: 14 }}
-            animate={{
-              opacity: stage !== 'initial' ? 1 : 0,
-              x: stage !== 'initial' ? 0 : 14,
-            }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1], delay: 0.03 }}
-            className="relative flex items-center select-none"
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <div className="font-display font-bold tracking-tight text-[28px] sm:text-4xl leading-8 sm:leading-10 text-ink-primary">
-              HOT<span className="text-[#00ff88] font-mono">WARE</span>
-            </div>
-          </motion.div>
+        {/* Wordmark: EXACT 2x of Header.tsx (16px/24px mobile -> 32px/48px, 18px/28px desktop -> 36px/56px) */}
+        <motion.div
+          initial={{ opacity: 0, x: 12 }}
+          animate={{
+            opacity: stage !== 'initial' ? 1 : 0,
+            x: stage !== 'initial' ? 0 : 12,
+          }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
+          className="relative flex items-center select-none whitespace-nowrap"
+        >
+          <div className="font-display font-bold tracking-tight text-[32px] leading-[48px] sm:text-[36px] sm:leading-[56px] text-ink-primary">
+            HOT<span className="text-signal-green font-mono">WARE</span>
+          </div>
         </motion.div>
       </motion.div>
     </div>

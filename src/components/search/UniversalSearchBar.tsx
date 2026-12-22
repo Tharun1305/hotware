@@ -44,6 +44,7 @@ const CATEGORY_TABS: { label: string; slug?: CategorySlug }[] = [
   { label: 'Laptop CPUs', slug: 'laptop-cpus' },
   { label: 'Desktop GPUs', slug: 'desktop-gpus' },
   { label: 'Laptop GPUs', slug: 'laptop-gpus' },
+  { label: 'Smartphones', slug: 'smartphones' },
   { label: 'Laptops', slug: 'laptops' },
   { label: 'RAM', slug: 'ram' },
   { label: 'SSDs', slug: 'ssds' },
@@ -269,9 +270,9 @@ export function UniversalSearchBar({
       if (!list.includes(product.slug)) {
         list.push(product.slug);
         localStorage.setItem('hotware_watchlist', JSON.stringify(list));
-        toast.success('Added to Watchlist', product.name);
+        toast.success('Added To Watchlist', product.name);
       } else {
-        toast.info('Already in Watchlist', product.name);
+        toast.info('Already In Watchlist', product.name);
       }
       setAddedAlertMap(prev => ({ ...prev, [product.id]: true }));
       setTimeout(() => {
@@ -387,7 +388,7 @@ export function UniversalSearchBar({
           {/* Results List */}
           <div
             className={`overflow-y-auto divide-y divide-border-subtle ${
-              isFullModal ? 'max-h-[46vh]' : 'max-h-[60vh]'
+              isFullModal ? 'max-h-[50dvh]' : 'max-h-[58dvh]'
             }`}
           >
             {/* Recent Searches (if input is empty) */}
@@ -525,7 +526,7 @@ export function UniversalSearchBar({
                           ? 'bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/50 shadow-glass-glow-green'
                           : 'liquid-glass-pill hover:border-[#00ff88]/40 text-ink-primary'
                           }`}
-                        title={onCompareProduct ? 'Compare in chart overlay' : 'Add to Persistent Compare Dock'}
+                        title={onCompareProduct ? 'Compare In Chart Overlay' : 'Add To Persistent Compare Dock'}
                       >
                         {inTray && !onCompareProduct ? <Check className="w-3 h-3 text-[#00ff88]" /> : null}
                         <span>{inTray && !onCompareProduct ? 'Docked' : compareButtonLabel}</span>
@@ -551,7 +552,7 @@ export function UniversalSearchBar({
                           ? 'bg-[#00ff88]/20 text-[#00ff88] border-[#00ff88]'
                           : 'text-ink-muted hover:text-ink-primary hover:border-white/20'
                           }`}
-                        title="Add to Watchlist"
+                        title="Add To Watchlist"
                       >
                         <Bookmark className="w-3.5 h-3.5" />
                       </button>
@@ -569,10 +570,10 @@ export function UniversalSearchBar({
                 </div>
                 <div>
                   <h3 className="text-sm font-mono font-bold text-ink-primary">
-                    Exact match for &quot;{query}&quot; was not found in active telemetry
+                    Exact Match For &quot;{query}&quot; Was Not Found In Active Telemetry
                   </h3>
                   <p className="text-xs text-ink-secondary font-sans mt-1 max-w-md mx-auto">
-                    We never fabricate fictitious specs. Below are verified engineering alternatives within this hardware domain:
+                    We Never Fabricate Fictitious Specs. Below Are Verified Engineering Alternatives Within This Hardware Domain:
                   </p>
                 </div>
 

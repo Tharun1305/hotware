@@ -185,7 +185,7 @@ export function CompareToolbar({
               setRemoteResults(null);
             }}
             className="p-1 rounded-full text-ink-muted hover:text-ink-primary transition-colors cursor-pointer shrink-0"
-            aria-label="Clear search"
+            aria-label="Clear Search"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -201,11 +201,11 @@ export function CompareToolbar({
           <div className="max-h-72 overflow-y-auto divide-y divide-border-subtle/50 scrollbar-thin">
             {isSearching && filteredItems.length === 0 ? (
               <div className="p-4 text-center text-xs font-mono text-ink-muted">
-                Searching {itemLabel.toLowerCase()}s...
+                Searching {itemLabel.toLowerCase()}S...
               </div>
             ) : filteredItems.length === 0 ? (
               <div className="p-4 text-center text-xs font-mono text-ink-muted">
-                No matching {itemLabel.toLowerCase()}s found.
+                No Matching {itemLabel.toLowerCase()}S Found.
               </div>
             ) : (
               filteredItems.map((item) => (

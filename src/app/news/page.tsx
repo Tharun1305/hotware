@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { NewsArticle } from '@/types/hardware';
 import { GlassCard } from '@/components/glass';
+import { toTitleCase } from '@/lib/formatters';
 import { SkeletonCard } from '@/components/ui/loading/Skeletons';
 import { PageHeader, Select, EmptyState } from '@/components/design-system';
 
@@ -213,13 +214,14 @@ export default function NewsPage() {
   };
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       {/* Editorial Header */}
       <PageHeader
-        kicker="HOTWARE"
-        textOnlyKicker
+        kicker="HARDWARE INTELLIGENCE WIRE"
+        badge="LIVE DISPATCHES"
+        badgeVariant="green"
         title="Hardware Intelligence & Architectural Wire"
-        description="Real-time intelligence on NVIDIA Blackwell, AMD Zen 5, Intel Arrow Lake, and semiconductor fabrication."
+        description="Real-Time Intelligence On NVIDIA Blackwell, AMD Zen 5, Intel Arrow Lake, And Semiconductor Fabrication."
       />
 
       {/* Compact Single-Row Filter Bar */}
@@ -230,9 +232,9 @@ export default function NewsPage() {
               key={tf.id}
               type="button"
               onClick={() => setTimeframe(tf.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-sans font-medium transition-all cursor-pointer border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 hover:shadow-[0_0_12px_rgba(0,255,136,0.18)] ${timeframe === tf.id
-                ? 'text-[#00ff88] font-semibold'
-                : 'text-ink-secondary hover:text-[#00ff88]'
+              className={`px-3 py-1.5 rounded-full text-xs font-sans font-medium transition-all cursor-pointer border ${timeframe === tf.id
+                ? 'bg-[#00ff88]/10 border-[#00ff88]/30 text-[#00ff88] font-semibold'
+                : 'border-transparent text-ink-secondary hover:border-[#00ff88]/40 hover:bg-[#00ff88]/10 hover:text-[#00ff88]'
                 }`}
             >
               {tf.label}
@@ -258,7 +260,7 @@ export default function NewsPage() {
             onClick={() => fetchNews(true)}
             disabled={isSyncing}
             className="px-3 py-1.5 rounded-full border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 hover:shadow-[0_0_12px_rgba(0,255,136,0.18)] text-xs font-sans font-medium text-ink-secondary hover:text-[#00ff88] flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 shrink-0"
-            title="Sync live hardware dispatches now"
+            title="Sync Live Hardware Dispatches Now"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-[#00ff88]' : ''}`} />
             <span>{isSyncing ? 'Syncing...' : 'Sync'}</span>
@@ -317,7 +319,7 @@ export default function NewsPage() {
                   <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="font-mono text-[#00ff88] uppercase truncate">
-                        {article.category}
+                        {toTitleCase(article.category)}
                       </span>
                       {article.relatedBrandId && article.relatedBrandId !== 'general' && (
                         <span className="font-mono text-ink-secondary uppercase truncate">
@@ -327,18 +329,18 @@ export default function NewsPage() {
                     </div>
                     <div className="flex items-center gap-1 shrink-0 font-mono">
                       <Clock className="w-3 h-3" />
-                      <span>{formatTimeAgo(article.publishedAt)}</span>
+                      <span>{toTitleCase(formatTimeAgo(article.publishedAt))}</span>
                     </div>
                   </div>
 
                   {/* Headline */}
                   <h2 className="text-base font-display font-semibold text-ink-primary group-hover:text-[#00ff88] transition-colors leading-snug line-clamp-2">
-                    {article.headline}
+                    {toTitleCase(article.headline)}
                   </h2>
 
                   {/* Brief Summary */}
                   <p className="text-xs sm:text-sm font-sans text-ink-secondary leading-relaxed line-clamp-2">
-                    {article.summary}
+                    {toTitleCase(article.summary)}
                   </p>
                 </div>
 
@@ -369,7 +371,7 @@ export default function NewsPage() {
                 onClick={() => setVisibleCount(prev => prev + 6)}
                 className="px-5 py-2.5 rounded-full bg-white/[0.04] border border-transparent hover:border-[#00ff88]/45 hover:bg-[#00ff88]/10 hover:shadow-[0_0_14px_rgba(0,255,136,0.18)] text-xs font-sans font-medium text-ink-primary hover:text-[#00ff88] transition-all cursor-pointer"
               >
-                Load 6 More ({Math.min(visibleCount, articles.length)} of {articles.length})
+                Load 6 More ({Math.min(visibleCount, articles.length)} Of {articles.length})
               </button>
             </div>
           )}
@@ -378,7 +380,7 @@ export default function NewsPage() {
         <EmptyState
           icon={<Newspaper className="w-6 h-6 text-ink-muted" />}
           title="No Matching Dispatches Found"
-          description="No engineering news articles matched the current facet filter or keyword query."
+          description="No Engineering News Articles Matched The Current Facet Filter Or Keyword Query."
           action={
             <button
               type="button"
