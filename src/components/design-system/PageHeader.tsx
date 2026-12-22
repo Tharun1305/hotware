@@ -45,6 +45,7 @@ export function PageHeader({
       className={`mb-6 border-b border-border-subtle pb-6 space-y-3 ${isCentered ? 'flex flex-col items-center text-center' : ''} ${className}`}
     >
       {/* Top Telemetry / Kicker Row */}
+      {(kicker || badge || metaNotice) && (
       <div className={`flex flex-wrap items-center gap-3 text-xs font-mono max-w-full overflow-hidden ${isCentered ? 'justify-center' : 'justify-between'}`}>
         <div className={`flex flex-wrap items-center gap-2 max-w-full ${isCentered ? 'justify-center' : ''}`}>
           {textOnlyKicker ? (
@@ -73,6 +74,7 @@ export function PageHeader({
           </div>
         )}
       </div>
+      )}
 
       {/* Main Title & Description */}
       <div className={`space-y-1.5 ${isCentered ? 'w-full max-w-4xl mx-auto flex flex-col items-center text-center' : ''}`}>
@@ -103,7 +105,7 @@ export function PageHeader({
 
       {/* Embedded Search Bar Slot */}
       {searchBar && (
-        <div className={`pt-2 w-full ${isCentered ? 'max-w-[460px] mx-auto text-left' : 'max-w-[480px]'}`}>
+        <div className={`pt-2 w-full ${isCentered ? 'max-w-[520px] mx-auto text-left' : 'max-w-[520px]'}`}>
           {searchBar}
         </div>
       )}

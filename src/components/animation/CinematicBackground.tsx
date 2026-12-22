@@ -12,7 +12,11 @@ export function CinematicBackground() {
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none -z-50 overflow-hidden select-none max-w-full"
-      style={{ contain: 'strict' }}
+      style={{
+        contain: 'strict',
+        transform: 'translate3d(0, 0, 0)',
+        WebkitTransform: 'translate3d(0, 0, 0)',
+      }}
     >
       {/* Fine Technical Engineering Graticule Grid */}
       <div

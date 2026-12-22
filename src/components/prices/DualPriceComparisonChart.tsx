@@ -409,7 +409,6 @@ export function DualPriceComparisonChart({
                   <div className="p-3 sm:p-3.5 rounded-xl liquid-glass-elevated border border-border-glass-bright text-xs font-mono shadow-glass-lg min-w-[215px] max-w-[290px] space-y-2 pointer-events-none z-50 backdrop-blur-xl">
                     <div className="flex items-center justify-between gap-4 pb-1.5 border-b border-border-subtle text-[10px]">
                       <span className="text-ink-primary font-semibold">{formatDate(dataPoint.date)}</span>
-                      <span className="text-signal-green uppercase tracking-wider">Verified Spot</span>
                     </div>
 
                     <div className="space-y-1">

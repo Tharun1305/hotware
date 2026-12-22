@@ -83,15 +83,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           className="flex items-center gap-1.5 text-ink-secondary hover:text-[#00ff88] transition-colors rounded-full px-3.5 py-2 min-h-[36px] liquid-glass-pill hover:border-white/20"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back To Silicon Explorer</span>
+          <span>Back To Explorer</span>
         </Link>
         <div className="flex flex-wrap items-center gap-2">
           <CopyButton text={`https://hotware.in/product/${product.slug}`} label="Share Link" />
-          <span className="px-3 py-1.5 min-h-[36px] flex items-center rounded-full liquid-glass-pill text-ink-secondary">INDEX-ID: {product.modelNumber}</span>
-          <span className="text-[#00ff88] flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#00ff88]/10 border border-[#00ff88]/30 shadow-[0_0_15px_rgba(0,255,136,0.18)]">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span>{product.isVerified ? 'VERIFIED TELEMETRY' : 'PENDING VALIDATION'}</span>
-          </span>
         </div>
       </div>
 
@@ -123,7 +118,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 )}
                 {isSmartphone && (
                   <span className="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10px] font-mono font-bold">
-                    SMARTPHONE SILICON ({product.smartphoneSpecs?.releaseYear})
+                    SMARTPHONE ({product.smartphoneSpecs?.releaseYear})
                   </span>
                 )}
                 {isDesktopCPU && (

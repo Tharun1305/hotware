@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { OPENAI_MODELS, GROK_MODELS, GEMINI_MODELS, SYSTEM_PROMPT, resolveTargetedTools, ToolTrace } from '@/lib/geminiAdvisor';
 import { HardwareRepository } from '@/lib/repository';
 import { formatCurrencyINR, formatProductPriceRangeINR } from '@/lib/formatters';
-import { extractConversationEntities } from '@/lib/advisorHistory';
+import { extractConversationEntities, detectSmallTalk, type SmallTalkIntent } from '@/lib/advisorHistory';
 import { apiManager } from '@/lib/geminiApiManager';
 
 export const runtime = 'nodejs';
@@ -58,6 +58,31 @@ export async function POST(req: NextRequest) {
     const geminiApiKey = process.env.GEMINI_API_KEY?.trim();
     const lastUserMsg = messages[messages.length - 1];
     const userQuery = lastUserMsg?.content || '';
+
+    // Immediately answer greetings/small talk naturally — never dump random hardware specs or burn API quota
+    const smallTalkIntent = detectSmallTalk(userQuery);
+    if (smallTalkIntent) {
+      const reply = getSmallTalkReply(smallTalkIntent);
+      apiManager.recordRequest({
+        model: 'hotware-smalltalk-router',
+        queryPreview: userQuery,
+        cacheHit: true,
+        promptTokens: 0,
+        completionTokens: Math.ceil(reply.length / 4),
+        latencyMs: Date.now() - startTime,
+        status: 'success'
+      });
+
+      if (stream) {
+        return createStreamResponse(reply, 'hotware-smalltalk-router', []);
+      }
+      return NextResponse.json({
+        role: 'assistant',
+        content: reply,
+        modelUsed: 'hotware-smalltalk-router',
+        toolTraces: []
+      });
+    }
 
     const openAiProviders: OpenAiCompatibleProvider[] = [
       ...(openaiApiKey && !isProviderOnCooldown('OpenAI') ? [{ name: 'OpenAI', endpointUrl: 'https://api.openai.com/v1/chat/completions', apiKey: openaiApiKey, models: OPENAI_MODELS }] : []),
@@ -956,25 +981,42 @@ function createStreamResponse(fullText: string, modelUsed: string, toolTraces: T
   });
 }
 
+function getSmallTalkReply(intent: SmallTalkIntent): string {
+  switch (intent) {
+    case 'greeting':
+      return `Hi! How can I help you today? Ask me about **CPUs, GPUs, laptops, smartphones**, estimated Indian prices, comparisons, or PC build compatibility.`;
+    case 'how_are_you':
+      return `Doing great, thanks for asking! What hardware are you researching today — a CPU, GPU, laptop, smartphone, or PC build?`;
+    case 'identity':
+      return `I'm the **Hotware AI Advisor**. I can help you compare **CPUs, GPUs, laptops, and smartphones**, check estimated Indian market price ranges, verify PC build compatibility, and find alternatives.`;
+    case 'thanks':
+      return `You're welcome! Let me know if you want to compare anything else or check prices.`;
+    case 'bye':
+      return `See you later! Come back anytime you need hardware specs, comparisons, or build advice.`;
+    case 'ack':
+      return `Got it! Feel free to ask whenever you'd like to check a spec, compare models, or plan a build.`;
+  }
+}
+
 /**
  * Deterministic grounded telemetry solver covering all hardware categories
  */
 function generateDeterministicReport(query: string, toolTraces: ToolTrace[] = []): string {
+  const smallTalk = detectSmallTalk(query);
+  if (smallTalk) return getSmallTalkReply(smallTalk);
+
   const q = query.toLowerCase();
   const laptops = HardwareRepository.getLaptops();
   const cpus = HardwareRepository.getCPUs();
   const gpus = HardwareRepository.getGPUs();
-  const storage = HardwareRepository.getStorage();
-  const motherboards = HardwareRepository.getMotherboards();
-  const psus = HardwareRepository.getPowerSupplies();
-  const coolers = HardwareRepository.getCoolers();
+  const smartphones = HardwareRepository.getSmartphones();
   const allProducts = HardwareRepository.getAllProducts();
 
-  // 1. Direct product match
+  // 1. Direct product match (require length >= 4 to prevent accidental short-word hits)
   const matchedProduct = allProducts.find(p =>
-    q.includes(p.slug) ||
-    q.includes(p.name.toLowerCase()) ||
-    (p.modelNumber && q.includes(p.modelNumber.toLowerCase()))
+    (p.slug.length >= 4 && q.includes(p.slug.toLowerCase())) ||
+    (p.name.length >= 4 && q.includes(p.name.toLowerCase())) ||
+    (p.modelNumber && p.modelNumber.length >= 4 && q.includes(p.modelNumber.toLowerCase()))
   );
 
   if (matchedProduct) {
@@ -985,6 +1027,11 @@ function generateDeterministicReport(query: string, toolTraces: ToolTrace[] = []
       specLine = `- **Specs:** ${matchedProduct.gpuSpecs.vramGB}GB ${matchedProduct.gpuSpecs.vramType} (${matchedProduct.gpuSpecs.memoryBusWidthBits}-bit), ${matchedProduct.gpuSpecs.tgpWatts.typical}W TGP`;
     } else if (matchedProduct.laptopSpecs) {
       specLine = `- **Specs:** ${matchedProduct.laptopSpecs.cpuModel}, ${matchedProduct.laptopSpecs.gpuModel} (${matchedProduct.laptopSpecs.gpuConfiguredTGPWatts}W TGP), ${matchedProduct.laptopSpecs.ramGB}GB RAM, ${matchedProduct.laptopSpecs.displaySizeInches}" ${matchedProduct.laptopSpecs.displayRefreshHz}Hz`;
+    } else if (matchedProduct.smartphoneSpecs) {
+      const s = matchedProduct.smartphoneSpecs;
+      specLine = `- **Specs:** ${s.chipset}, ${s.displaySizeInches ? `${s.displaySizeInches}" ` : ''}${s.displayType}${s.refreshRateHz ? ` (${s.refreshRateHz}Hz)` : ''}, ${s.ramOptions.join('/')} RAM, ${s.batteryNote}`;
+    } else if (matchedProduct.shortSummary) {
+      specLine = `- **Summary:** ${matchedProduct.shortSummary}`;
     }
 
     const scoreLine = matchedProduct.benchmarks.cpuMark
@@ -997,8 +1044,75 @@ function generateDeterministicReport(query: string, toolTraces: ToolTrace[] = []
 ${specLine}${scoreLine}`;
   }
 
-  // 2. CPU Comparison
-  if (q.includes('cpu') || q.includes('processor') || q.includes('ryzen') || q.includes('intel') || q.includes('core i')) {
+  // 2. Live online web search hits (preferred when local DB has no exact match, e.g. newly launched phones)
+  const webTrace = toolTraces.find(
+    t => (t.tool === 'onlineWebSearch' || t.name === 'onlineWebSearch') && t.result?.results?.length > 0
+  );
+  const searchTrace = toolTraces.find(
+    t => (t.tool === 'searchHardwareProducts' || t.name === 'searchHardwareProducts') && t.result?.products?.length > 0
+  );
+
+  // If user asked for a specific model/number (like "4a", "9070", "17") and local DB hits don't contain it, prefer live web results
+  const specificTokens = q.split(/\s+/).filter(t => /\d/.test(t) && t.length >= 2);
+  const localHitsMatchSpecific =
+    searchTrace &&
+    (specificTokens.length === 0 ||
+      (searchTrace.result.products as Array<any>).some(p => {
+        const hay = `${p.name} ${p.slug}`.toLowerCase();
+        return specificTokens.every(tok => hay.includes(tok));
+      }));
+
+  if (searchTrace && localHitsMatchSpecific) {
+    const items = (searchTrace.result.products as Array<any>).slice(0, 3);
+    const lines = items.map(
+      p => `- **[${p.name}](${p.url || `/product/${p.slug}`})** (${p.estimatedMarketPriceINR})${p.summary ? ` — ${p.summary}` : ''}`
+    );
+    return lines.join('\n');
+  }
+
+  if (webTrace) {
+    const hits = (webTrace.result.results as Array<{ source?: string; title: string; snippet?: string; url?: string }>).slice(0, 3);
+    const lines = hits.map(h => {
+      const title = h.url ? `[${h.title}](${h.url})` : `**${h.title}**`;
+      const snip = h.snippet ? ` — ${h.snippet.slice(0, 140).trim()}${h.snippet.length > 140 ? '…' : ''}` : '';
+      return `- ${title}${snip}`;
+    });
+    return `Here's the latest info found online for **${query.trim()}**:\n\n${lines.join('\n')}`;
+  }
+
+  // 3. Smartphone Comparison / Queries (match brand mentioned & sort newest-first — NEVER return iPhone 2007 for Android/Nothing!)
+  const phoneBrands = ['nothing', 'oneplus', 'samsung', 'galaxy', 'pixel', 'google', 'xiaomi', 'redmi', 'realme', 'vivo', 'oppo', 'iqoo', 'poco', 'motorola', 'iphone', 'apple'];
+  const matchedPhoneBrand = phoneBrands.find(b => q.includes(b));
+  if (/\b(smartphone|smartphones|phone|phones|mobile|mobiles)\b/.test(q) || matchedPhoneBrand) {
+    const brandPool = matchedPhoneBrand
+      ? smartphones.filter(p => {
+          const hay = `${p.brandId} ${p.name}`.toLowerCase();
+          if (matchedPhoneBrand === 'galaxy') return hay.includes('samsung');
+          if (matchedPhoneBrand === 'iphone') return hay.includes('apple');
+          return hay.includes(matchedPhoneBrand);
+        })
+      : smartphones;
+
+    const sortedPhones = [...brandPool].sort(
+      (a, b) => (b.smartphoneSpecs?.releaseYear || 0) - (a.smartphoneSpecs?.releaseYear || 0)
+    );
+
+    if (sortedPhones.length === 0) {
+      return `**${query.trim()}** isn't in Hotware's verified phone database yet. Try checking the exact model name or browse [Mobile Phone Comparator](/compare/smartphone).`;
+    }
+
+    const top = sortedPhones.slice(0, 2);
+    const lines = top.map(
+      p => `- **[${p.name}](/product/${p.slug})** (${formatProductPriceRangeINR(p)}): ${p.smartphoneSpecs?.chipset || 'Verified SoC'}${p.smartphoneSpecs?.batteryNote ? `, ${p.smartphoneSpecs.batteryNote}` : ''}`
+    );
+    const note = specificTokens.length > 0 && !localHitsMatchSpecific
+      ? `**${query.trim()}** isn't indexed yet — closest latest ${matchedPhoneBrand ? matchedPhoneBrand.charAt(0).toUpperCase() + matchedPhoneBrand.slice(1) + ' ' : ''}models:\n\n`
+      : '';
+    return `${note}${lines.join('\n')}\n\n[Compare Smartphones](/compare/smartphone${top.length >= 2 ? `?left=${top[0].slug}&right=${top[1].slug}` : ''})`;
+  }
+
+  // 4. CPU Comparison
+  if (/\b(cpu|cpus|processor|processors|ryzen|intel|core\s*i\d|core\s*ultra)\b/.test(q)) {
     const x3d = cpus.find(c => c.slug.includes('7800x3d')) || cpus[0];
     const intel14900k = cpus.find(c => c.slug.includes('14900k')) || cpus[1];
 
@@ -1008,8 +1122,8 @@ ${specLine}${scoreLine}`;
 [Side-by-Side CPU Compare](/compare/cpu?left=${x3d.slug}&right=${intel14900k.slug})`;
   }
 
-  // 4. GPU Comparison
-  if (q.includes('gpu') || q.includes('graphics') || q.includes('rtx') || q.includes('gtx') || q.includes('radeon')) {
+  // 5. GPU Comparison
+  if (/\b(gpu|gpus|graphics|rtx|gtx|radeon|rx\s*\d{4})\b/.test(q)) {
     const rtx4070 = gpus.find(g => g.slug.includes('4070-super') || g.slug.includes('4070')) || gpus[0];
     const rx7800 = gpus.find(g => g.slug.includes('7800-xt')) || gpus[1];
 
@@ -1019,8 +1133,8 @@ ${specLine}${scoreLine}`;
 [Side-by-Side GPU Compare](/compare/gpu?left=${rtx4070.slug}&right=${rx7800.slug})`;
   }
 
-  // 5. Watchlist Portfolio
-  if (q.includes('watchlist') || q.includes('tracked') || q.includes('portfolio')) {
+  // 6. Watchlist Portfolio
+  if (/\b(watchlist|tracked|portfolio)\b/.test(q)) {
     const x3d = cpus.find(c => c.slug.includes('7800x3d')) || cpus[0];
     const rtx4070 = gpus.find(g => g.slug.includes('4070-super')) || gpus[0];
     const legion = laptops.find(l => l.slug.includes('legion')) || laptops[0];
@@ -1031,8 +1145,8 @@ ${specLine}${scoreLine}`;
 Manage alerts in [Tracked Watchlist](/watchlist).`;
   }
 
-  // 6. PC Rig Compatibility
-  if (q.includes('compatib') || q.includes('builder') || q.includes('psu') || q.includes('motherboard')) {
+  // 7. PC Rig Compatibility
+  if (/\b(compatib\w*|builder|psu|motherboard|pc\s*build|rig)\b/.test(q)) {
     return `- **AM5 Platforms:** Require B650/X670E boards and **DDR5** RAM (DDR4 won't fit).
 - **PSU:** Use ATX 3.0 with native 12V-2x6 cable for modern RTX GPUs.
 - **Cooling:** Chips over 200W turbo (e.g. 14900K) need a 360mm AIO or flagship dual-tower air cooler.
@@ -1040,12 +1154,17 @@ Manage alerts in [Tracked Watchlist](/watchlist).`;
 Verify exact parts in the [PC Builder](/builder).`;
   }
 
-  // 7. Laptop Recommendation
-  const victus = laptops.find(l => l.slug.includes('victus')) || laptops[0];
-  const legion = laptops.find(l => l.slug.includes('legion')) || laptops[1];
+  // 8. Laptop Recommendation — ONLY when the query actually asks about laptops!
+  if (/\b(laptop|laptops|notebook|notebooks|gaming laptop|macbook|ultrabook)\b/.test(q)) {
+    const victus = laptops.find(l => l.slug.includes('victus')) || laptops[0];
+    const legion = laptops.find(l => l.slug.includes('legion')) || laptops[1];
 
-  return `- **[${victus.name}](/product/${victus.slug})** (Estimated Market Price: ${formatProductPriceRangeINR(victus)}): ${victus.laptopSpecs?.cpuModel}, ${victus.laptopSpecs?.gpuModel} (${victus.laptopSpecs?.gpuConfiguredTGPWatts}W TGP), ${victus.laptopSpecs?.ramGB}GB RAM — strong value pick.
+    return `- **[${victus.name}](/product/${victus.slug})** (Estimated Market Price: ${formatProductPriceRangeINR(victus)}): ${victus.laptopSpecs?.cpuModel}, ${victus.laptopSpecs?.gpuModel} (${victus.laptopSpecs?.gpuConfiguredTGPWatts}W TGP), ${victus.laptopSpecs?.ramGB}GB RAM — strong value pick.
 - **[${legion.name}](/product/${legion.slug})** (Estimated Market Price: ${formatProductPriceRangeINR(legion)}): Full **140W TGP** & **100% sRGB** display if budget allows.
 
 [Compare Laptops](/compare/laptop?left=${victus.slug}&right=${legion.slug})`;
+  }
+
+  // 9. Honest unmatched fallback — never emit unrelated laptop recommendations
+  return `I couldn't find an exact match for that in Hotware's verified hardware database right now. Try asking about a specific **CPU, GPU, laptop, smartphone, price in India, or PC build** (for example: *"Compare Ryzen 7 7800X3D vs Core i7-14700K"* or *"Best gaming laptop under ₹90k"*).`;
 }

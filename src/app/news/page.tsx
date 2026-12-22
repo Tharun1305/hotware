@@ -217,11 +217,8 @@ export default function NewsPage() {
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       {/* Editorial Header */}
       <PageHeader
-        kicker="HARDWARE INTELLIGENCE WIRE"
-        badge="LIVE DISPATCHES"
-        badgeVariant="green"
-        title="Hardware Intelligence & Architectural Wire"
-        description="Real-Time Intelligence On NVIDIA Blackwell, AMD Zen 5, Intel Arrow Lake, And Semiconductor Fabrication."
+        title="News"
+        description="Latest CPU, GPU, Laptop, And Hardware Updates."
       />
 
       {/* Compact Single-Row Filter Bar */}

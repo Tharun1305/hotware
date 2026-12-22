@@ -444,15 +444,11 @@ function PricesContent({
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-6">
       <PageHeader
-        kicker="AUTOMATED PRICE INTELLIGENCE"
-        badge="INDIAN RETAIL INDEX"
-        badgeVariant="green"
-        title="Hardware Price History & Market Movements"
-        description="Deterministic Retail Spot Discovery, MSRP Delta Benchmarks, And Multi-Asset Comparison Across Verified Indian Vendors."
+        title="Prices"
+        description="Track Indian Market Price Ranges And History."
         searchBar={
           <UniversalSearchBar
-            variant="header-compact"
-            placeholder="Search CPUs, GPUs, Laptops, Phones Or Parts To Inspect Or Compare..."
+            placeholder="Search CPUs, GPUs, Laptops, Phones Or Parts..."
             onSelectProduct={(p) => {
               setProductsById((prev) => ({ ...prev, [p.id]: p }));
               handleSelectPrimary(p.id);
@@ -498,15 +494,15 @@ function PricesContent({
                 <span className="text-[11px] font-mono text-ink-muted">SKU: {primaryProduct.modelNumber}</span>
 
                 {stats?.availabilityStatus === 'DISCONTINUED' ? (
-                  <Badge variant="amber" size="xs">DISCONTINUED / EOL</Badge>
+                  <Badge variant="amber" size="xs">Discontinued</Badge>
                 ) : stats?.availabilityStatus === 'OUT_OF_STOCK' ? (
-                  <Badge variant="red" size="xs">OUT OF STOCK</Badge>
+                  <Badge variant="red" size="xs">Out Of Stock</Badge>
                 ) : (
-                  <Badge variant="green" size="xs">IN STOCK &amp; TRADING</Badge>
+                  <Badge variant="green" size="xs">In Stock</Badge>
                 )}
 
                 {stats?.isAllTimeLow && (
-                  <Badge variant="green" size="xs" pulsingDot>ALL-TIME LOW</Badge>
+                  <Badge variant="green" size="xs" pulsingDot>Lowest Price</Badge>
                 )}
 
                 {compareProduct && (
@@ -617,10 +613,7 @@ function PricesContent({
       >
         <div className="flex items-center justify-between pb-2 border-b border-border-subtle">
           <span className="text-[11px] font-mono text-ink-primary font-bold uppercase tracking-wider flex items-center gap-2">
-            <span>Live Retail Outlets ({sortedRetailers.length})</span>
-            <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-[#00ff88]/15 text-[#00ff88] border border-[#00ff88]/30">
-              VERIFIED STACK
-            </span>
+            <span>Retailers ({sortedRetailers.length})</span>
           </span>
           <span className="text-[10px] font-mono text-ink-muted">Real-Time Indian Retail Pricing (INR ₹)</span>
         </div>

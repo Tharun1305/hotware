@@ -1,42 +1,21 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { BookOpen, Search, Tag, ArrowRight, Layers } from 'lucide-react';
 import { GLOSSARY_TERMS } from '@/data/glossaryData';
-import { PageHeader, GlassCard, Input, Badge } from '@/components/design-system';
+import { PageHeader, GlassCard, Badge } from '@/components/design-system';
 import { StaggerContainer, StaggerItem } from '@/components/animation';
 
 export default function GlossaryPage() {
-  const [search, setSearch] = useState('');
-  const allTerms = GLOSSARY_TERMS;
-
-  const filteredTerms = allTerms.filter(t => 
-    !search || 
-    t.term.toLowerCase().includes(search.toLowerCase()) || 
-    t.shortDef.toLowerCase().includes(search.toLowerCase()) ||
-    t.whyItMatters.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredTerms = GLOSSARY_TERMS;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       {/* Editorial Header */}
       <PageHeader
-        kicker="SIMPLE HARDWARE GUIDE"
-        badge={`${allTerms.length} TERMS`}
-        badgeVariant="green"
-        title="Hardware Spec Guide"
-        description="Plain-English Explanations Of CPU, GPU, Memory, And Laptop Specs — What Each Term Means And Why It Matters."
-        searchBar={
-          <div className="max-w-md mx-auto">
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onClear={() => setSearch('')}
-              placeholder="Search Hardware Specs & Terms..."
-            />
-          </div>
-        }
+        title="Guide"
+        description="Quick Explanations For Common Hardware Terms."
       />
 
       {/* Glossary Terms Stream with Liquid Glass & Stagger Reveal */}
@@ -48,11 +27,11 @@ export default function GlossaryPage() {
               hoverLift
               className="p-5 sm:p-6 rounded-2xl space-y-3.5 h-full"
             >
-            <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-              <h2 className="text-base font-mono font-bold text-[#00ff88]">
+            <div className="flex flex-col-reverse items-center text-center gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:text-left sm:gap-4 pb-3 border-b border-border-subtle">
+              <h2 className="text-base font-mono font-bold text-signal-green leading-snug">
                 {term.term}
               </h2>
-              <span className="text-[10px] font-mono text-ink-secondary uppercase px-3 py-1 rounded-full liquid-glass-pill">
+              <span className="inline-flex items-center justify-center whitespace-nowrap shrink-0 text-[10px] font-mono text-ink-secondary uppercase px-3 py-1 rounded-full liquid-glass-pill">
                 {term.category}
               </span>
             </div>
@@ -85,10 +64,10 @@ export default function GlossaryPage() {
             </div>
 
             {term.relatedTerms.length > 0 && (
-              <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-ink-muted">
+              <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-[10px] font-mono text-ink-muted">
                 <span>RELATED:</span>
                 {term.relatedTerms.map((rt, i) => (
-                  <span key={i} className="px-2 py-0.5 liquid-glass-pill text-ink-secondary">
+                  <span key={i} className="px-2.5 py-0.5 liquid-glass-pill text-ink-secondary whitespace-nowrap">
                     {rt}
                   </span>
                 ))}

@@ -147,11 +147,8 @@ function GpuCompareContent({
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
-        kicker="GPU COMPARATOR"
-        badge={`${totalIndexedCount.toLocaleString()} GPUS INDEXED`}
-        badgeVariant="green"
         title="GPU Comparator"
-        description="Side-By-Side VRAM, Compute Cores, Memory Bandwidth, TGP Limits, And Benchmarks."
+        description="Compare VRAM, TGP, And Scores."
       />
 
       <CompareToolbar

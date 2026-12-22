@@ -11,9 +11,8 @@ import {
 import { ProductComplete } from '@/types/hardware';
 import { formatProductPriceRangeINR } from '@/lib/formatters';
 import { resolveProductPriceBounds } from '@/lib/priceRange';
-import { UniversalSearchBar } from '@/components/search/UniversalSearchBar';
 import { useComparison } from '@/context/ComparisonContext';
-import { PageHeader, EmptyState, toast } from '@/components/design-system';
+import { PageHeader, EmptyState, Input, toast } from '@/components/design-system';
 import { ScrollReveal } from '@/components/animation';
 
 const DEFAULT_WATCHLIST_IDS = [
@@ -21,6 +20,35 @@ const DEFAULT_WATCHLIST_IDS = [
   'gpu-rtx-4070-super',
   'laptop-legion-pro-5-16irx9',
 ];
+
+function formatCategoryLabel(category: string): string {
+  const labels: Record<string, string> = {
+    'desktop-cpus': 'Desktop CPUs',
+    'laptop-cpus': 'Laptop CPUs',
+    'desktop-gpus': 'Desktop GPUs',
+    'laptop-gpus': 'Laptop GPUs',
+    laptops: 'Laptops',
+    smartphones: 'Smartphones',
+    ram: 'RAM',
+    ssd: 'SSD',
+    ssds: 'SSDs',
+    hdd: 'HDD',
+    hdds: 'HDDs',
+    motherboards: 'Motherboards',
+    psu: 'Power Supplies',
+    'power-supplies': 'Power Supplies',
+    cooling: 'Cooling',
+    monitors: 'Monitors',
+    cases: 'PC Cases',
+  };
+  return (
+    labels[category] ||
+    category
+      .split('-')
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(' ')
+  );
+}
 
 export function WatchlistClient({ initialProducts }: { initialProducts: ProductComplete[] }) {
   const [productsById, setProductsById] = useState<Record<string, ProductComplete>>(() => {
@@ -39,6 +67,7 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
     'laptop-legion-pro-5-16irx9': 135000,
   });
   const [alertSuccess, setAlertSuccess] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     const saved = localStorage.getItem('hotware_watchlist');
@@ -92,16 +121,43 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
     [watchlistIds, productsById]
   );
 
+  const filteredWatchedProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return watchedProducts;
+    return watchedProducts.filter(p => {
+      const categoryLabel = formatCategoryLabel(p.category).toLowerCase();
+      return (
+        p.name.toLowerCase().includes(q) ||
+        (p.modelNumber && p.modelNumber.toLowerCase().includes(q)) ||
+        p.brandId.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        categoryLabel.includes(q)
+      );
+    });
+  }, [watchedProducts, searchQuery]);
+
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
-        kicker="SAVED HARDWARE & PRICE ALERTS"
-        badge="PORTFOLIO TRACKER"
-        badgeVariant="green"
-        title="Tracked Hardware & Target Price Alerts"
-        description="Monitor Shortlisted Components And Track Price Movements Across Authorized Indian Retailers."
+        title="Watchlist"
+        description="Track Saved Parts And Target Prices."
         searchBar={
-          <UniversalSearchBar placeholder="Search Hardware To Track Or Compare..." />
+          <div>
+            <Input
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onClear={() => setSearchQuery('')}
+              placeholder="Search Your Saved Watchlist..."
+              aria-label="Search Your Saved Watchlist"
+            />
+            {watchedProducts.length > 0 && (
+              <div className="mt-2 text-center text-[11px] font-mono text-ink-muted">
+                {searchQuery.trim()
+                  ? `Showing ${filteredWatchedProducts.length} Of ${watchedProducts.length} Saved ${watchedProducts.length === 1 ? 'Item' : 'Items'}`
+                  : `${watchedProducts.length} Saved ${watchedProducts.length === 1 ? 'Item' : 'Items'} In Your Watchlist`}
+              </div>
+            )}
+          </div>
         }
       />
 
@@ -114,9 +170,9 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
         </ScrollReveal>
       )}
 
-      {watchedProducts.length > 0 && (
+      {filteredWatchedProducts.length > 0 && (
         <div className="md:hidden space-y-3 mb-6">
-          {watchedProducts.map(p => {
+          {filteredWatchedProducts.map(p => {
             const bounds = resolveProductPriceBounds(p);
             const target = targetPrices[p.id] || bounds.min;
             const isDealReached = bounds.min <= target;
@@ -127,7 +183,7 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-xs font-mono text-ink-muted mb-1">
-                      <span className="uppercase text-[#38bdf8]">{p.category}</span>
+                      <span className="text-[#38bdf8] whitespace-nowrap">{formatCategoryLabel(p.category)}</span>
                       <span>•</span>
                       <span className="truncate">{p.modelNumber}</span>
                     </div>
@@ -148,7 +204,7 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 items-center py-2 px-3 rounded-xl bg-white/[0.03] border border-border-subtle/50">
+                <div className="grid grid-cols-2 gap-3 items-center py-2.5 px-3 rounded-xl bg-subtle border border-border-subtle">
                   <div>
                     <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">Estimated Market Price</div>
                     <div className="text-sm font-mono font-bold text-ink-primary tabular-nums mt-0.5">
@@ -156,19 +212,19 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs font-sans text-ink-muted mb-1">Target Strike (₹)</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted mb-1">Target Strike (₹)</div>
                     <input
                       type="number"
                       defaultValue={target}
                       onBlur={(e) => handleSetTarget(p.id, Number(e.target.value))}
-                      className="w-full rounded-lg border border-border-glass px-2.5 py-1 text-xs font-mono text-ink-primary bg-surface/80 focus:outline-none focus:border-[#00ff88]/60"
+                      className="w-full rounded-full border border-border-glass px-3 py-1.5 min-h-[34px] text-xs font-mono font-semibold text-center tabular-nums text-ink-primary bg-surface focus:outline-none focus:border-[#00ff88]/60 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
                   {isDealReached ? (
-                    <span className="text-xs font-mono font-semibold text-[#00ff88] flex items-center gap-1">
+                    <span className="text-xs font-mono font-semibold text-signal-green flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Target Met
                     </span>
@@ -200,30 +256,30 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
         </div>
       )}
 
-      {watchedProducts.length > 0 ? (
+      {filteredWatchedProducts.length > 0 ? (
         <div className="hidden md:block rounded-2xl liquid-glass-elevated border border-border-glass shadow-glass-sm overflow-hidden mb-8">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs font-mono">
               <thead>
-                <tr className="border-b border-border-subtle bg-surface/50 text-ink-muted uppercase tracking-wider text-[11px]">
-                  <th className="p-4 sm:px-6">Hardware SKU / Component</th>
-                  <th className="p-4">Category</th>
-                  <th className="p-4">Estimated Market Price</th>
-                  <th className="p-4">Target Alert Strike Price</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4 text-right sm:pr-6">Actions</th>
+                <tr className="border-b border-border-subtle bg-subtle text-ink-muted uppercase tracking-wider text-[11px]">
+                  <th className="p-4 sm:px-6 whitespace-nowrap">Hardware SKU / Component</th>
+                  <th className="p-4 whitespace-nowrap text-center">Category</th>
+                  <th className="p-4 whitespace-nowrap">Estimated Market Price</th>
+                  <th className="p-4 whitespace-nowrap text-center">Target Price</th>
+                  <th className="p-4 whitespace-nowrap text-center">Status</th>
+                  <th className="p-4 text-right sm:pr-6 whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle">
-                {watchedProducts.map(p => {
+                {filteredWatchedProducts.map(p => {
                   const bounds = resolveProductPriceBounds(p);
                   const target = targetPrices[p.id] || bounds.min;
                   const isDealReached = bounds.min <= target;
                   const inDock = isInComparison(p.id);
 
                   return (
-                    <tr key={p.id} className="hover:bg-white/5 transition-colors">
-                      <td className="p-4 sm:px-6">
+                    <tr key={p.id} className="hover:bg-subtle transition-colors">
+                      <td className="p-4 sm:px-6 align-middle">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center text-[#00ff88] shrink-0">
                             <Bookmark className="w-4 h-4" />
@@ -242,43 +298,43 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
                         </div>
                       </td>
 
-                      <td className="p-4">
-                        <span className="px-2.5 py-0.5 rounded-full liquid-glass-pill text-[10px] uppercase text-ink-secondary">
-                          {p.category}
+                      <td className="p-4 align-middle text-center">
+                        <span className="inline-flex items-center justify-center whitespace-nowrap px-3 py-1 rounded-full liquid-glass-pill text-[10px] font-mono font-semibold text-ink-secondary">
+                          {formatCategoryLabel(p.category)}
                         </span>
                       </td>
 
-                      <td className="p-4 font-bold text-ink-primary text-sm tabular-nums whitespace-nowrap">
+                      <td className="p-4 align-middle font-bold text-ink-primary text-sm tabular-nums whitespace-nowrap">
                         {formatProductPriceRangeINR(p)}
                       </td>
 
-                      <td className="p-4">
-                        <div className="flex items-center gap-2">
-                          <span className="text-ink-secondary font-bold">₹</span>
+                      <td className="p-4 align-middle text-center">
+                        <div className="relative inline-flex items-center justify-center">
+                          <span className="absolute left-3 text-ink-secondary font-bold pointer-events-none select-none z-10">₹</span>
                           <input
                             type="number"
                             defaultValue={target}
                             onBlur={(e) => handleSetTarget(p.id, Number(e.target.value))}
-                            className="w-28 liquid-glass-pill px-3 py-1.5 min-h-[36px] text-xs font-mono text-ink-primary bg-surface/80 focus:outline-none focus:border-[#00ff88]/60"
+                            className="w-32 liquid-glass-pill px-6 py-1.5 min-h-[36px] text-xs font-mono font-semibold text-center tabular-nums text-ink-primary bg-surface focus:outline-none focus:border-[#00ff88]/60 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           />
                         </div>
                       </td>
 
-                      <td className="p-4">
+                      <td className="p-4 align-middle text-center">
                         {isDealReached ? (
-                          <span className="px-2.5 py-1 rounded-full bg-[#00ff88]/15 border border-[#00ff88]/30 text-[#00ff88] text-[10px] font-bold flex items-center gap-1 w-max">
+                          <span className="px-2.5 py-1 rounded-full bg-[#00ff88]/15 border border-[#00ff88]/30 text-signal-green text-[10px] font-bold inline-flex items-center gap-1 whitespace-nowrap">
                             <CheckCircle2 className="w-3 h-3" />
-                            Target Met (Buy Now)
+                            Target Met
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-full liquid-glass-pill text-ink-muted text-[10px] flex items-center gap-1 w-max">
+                          <span className="px-2.5 py-1 rounded-full liquid-glass-pill text-ink-muted text-[10px] inline-flex items-center gap-1 whitespace-nowrap">
                             <Bell className="w-3 h-3 text-[#38bdf8]" />
                             Watching For Drop
                           </span>
                         )}
                       </td>
 
-                      <td className="p-4 text-right sm:pr-6">
+                      <td className="p-4 align-middle text-right sm:pr-6">
                         <div className="flex items-center justify-end gap-2">
                           <button
                             type="button"
@@ -311,6 +367,23 @@ export function WatchlistClient({ initialProducts }: { initialProducts: ProductC
               </tbody>
             </table>
           </div>
+        </div>
+      ) : watchedProducts.length > 0 ? (
+        <div className="rounded-2xl liquid-glass-elevated border border-border-glass shadow-glass-sm overflow-hidden mb-8">
+          <EmptyState
+            icon={<Bookmark className="w-6 h-6 text-ink-muted" />}
+            title="No Saved Items Match"
+            description={`No Saved Watchlist Components Match "${searchQuery.trim()}".`}
+            action={
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="inline-block px-4 py-2 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/30 hover:border-[#00ff88]/50 hover:bg-[#00ff88]/20 text-signal-green text-xs font-sans font-semibold transition-all cursor-pointer"
+              >
+                Clear Search
+              </button>
+            }
+          />
         </div>
       ) : (
         <div className="rounded-2xl liquid-glass-elevated border border-border-glass shadow-glass-sm overflow-hidden mb-8">

@@ -7,7 +7,7 @@ import { ComparisonTray } from '@/components/compare/ComparisonTray';
 import { FloatingBackToTop } from '@/components/navigation/FloatingBackToTop';
 import { HotwareOpeningAnimation } from '@/components/ui/HotwareOpeningAnimation';
 import { ToastProvider } from '@/components/ui/loading/Toast';
-import { CinematicBackground, PageTransition, ScrollProgressBar } from '@/components/animation';
+import { CinematicBackground, PageTransition } from '@/components/animation';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -71,7 +71,6 @@ export default function RootLayout({
     <html lang="en" className="dark" data-theme="dark" suppressHydrationWarning>
       <body className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans text-base antialiased bg-page text-ink-primary min-h-screen flex flex-col selection:bg-signal-green-dim relative`}>
         <CinematicBackground />
-        <ScrollProgressBar />
         <ComparisonProvider>
           <ToastProvider>
             <HotwareOpeningAnimation />

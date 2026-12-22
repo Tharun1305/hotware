@@ -79,9 +79,8 @@ export default function HomePage() {
                   className="p-5 sm:p-6 flex flex-col justify-between h-full border-l-2 border-l-[#38bdf8]/60 hover:border-[#38bdf8]/40"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-ink-muted mb-3">
-                      <span>INDEX: CPU-01</span>
-                      <span className="text-[#38bdf8] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/20">Desktop Silicon</span>
+                    <div className="flex items-center justify-end text-xs font-mono text-ink-muted mb-3">
+                      <span className="text-[#38bdf8] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/20">CPU</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-display font-semibold text-ink-primary group-hover:text-[#00ff88] transition-colors">
                       Ryzen 7 7800X3D Vs Core i7-14700K
@@ -109,9 +108,8 @@ export default function HomePage() {
                   className="p-5 sm:p-6 flex flex-col justify-between h-full border-l-2 border-l-[#00ff88]/60 hover:border-[#00ff88]/40"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-ink-muted mb-3">
-                      <span>INDEX: GPU-02</span>
-                      <span className="text-[#00ff88] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20">Discrete Graphics</span>
+                    <div className="flex items-center justify-end text-xs font-mono text-ink-muted mb-3">
+                      <span className="text-[#00ff88] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20">GPU</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-display font-semibold text-ink-primary group-hover:text-[#00ff88] transition-colors">
                       RTX 4070 SUPER Vs Radeon RX 7800 XT
@@ -139,9 +137,8 @@ export default function HomePage() {
                   className="p-5 sm:p-6 flex flex-col justify-between h-full border-l-2 border-l-[#38bdf8]/60 hover:border-[#38bdf8]/40"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-ink-muted mb-3">
-                      <span>INDEX: LAP-03</span>
-                      <span className="text-[#38bdf8] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/20">Notebook SKUs</span>
+                    <div className="flex items-center justify-end text-xs font-mono text-ink-muted mb-3">
+                      <span className="text-[#38bdf8] font-sans font-medium px-2.5 py-0.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/20">Laptop</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-display font-semibold text-ink-primary group-hover:text-[#00ff88] transition-colors">
                       Legion Pro 5 Vs HP Victus 15

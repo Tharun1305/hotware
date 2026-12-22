@@ -116,11 +116,8 @@ function LaptopCompareContent({
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
-        kicker="LAPTOP COMPARATOR"
-        badge={`${totalIndexedCount.toLocaleString()} LAPTOPS INDEXED`}
-        badgeVariant="amber"
         title="Laptop Comparator"
-        description="Side-By-Side Processors, Configured GPU TGP, RAM Expandability, And Display Specs."
+        description="Compare CPU, GPU TGP, RAM, And Display."
       />
 
       <CompareToolbar

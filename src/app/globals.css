@@ -109,16 +109,21 @@ html[data-theme="light"] {
 html {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  scroll-behavior: smooth;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: clip;
   max-width: 100vw;
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @supports not (overflow-x: clip) {
@@ -154,7 +159,6 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 button,
@@ -166,8 +170,7 @@ input,
 }
 
 .hw-grid-card {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 240px;
+  contain: layout style;
 }
 
 ::selection {
@@ -242,10 +245,8 @@ input,
   }
 
   .liquid-glass-card:hover {
-    transform: translateY(-1.5px);
     border-color: var(--glass-border-bright);
     box-shadow: var(--glass-specular-top), var(--glass-specular-bottom), var(--glass-shadow-hover);
-    will-change: transform;
   }
 
   .liquid-glass-interactive {
@@ -260,10 +261,8 @@ input,
   }
 
   .liquid-glass-interactive:hover {
-    transform: translateY(-1.5px);
     border-color: var(--border-active);
     box-shadow: var(--glass-specular-top), 0 0 16px var(--signal-green-glow), var(--glass-shadow-sm);
-    will-change: transform;
   }
 
   .liquid-glass-interactive:active {
@@ -295,23 +294,59 @@ input,
   display: none;
 }
 
-/* Mobile and Tablet Device Performance & Interaction Adaptations */
+/* Mobile and Tablet Device Performance & iOS WebKit Anti-Flicker Adaptations */
 @media (max-width: 768px) {
   :root {
-    --glass-blur: 6px;
+    --glass-blur: 0px;
   }
 
   .liquid-glass,
   .liquid-glass-elevated,
   .liquid-glass-dock {
-    backdrop-filter: blur(8px) saturate(135%) !important;
-    -webkit-backdrop-filter: blur(8px) saturate(135%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--glass-bg-elevated);
   }
 
   .liquid-glass-card,
   .liquid-glass-pill {
-    backdrop-filter: blur(5px) !important;
-    -webkit-backdrop-filter: blur(5px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .liquid-glass-card {
+    background: var(--bg-surface);
+  }
+
+  .liquid-glass-pill {
+    background: var(--bg-surface);
+  }
+}
+
+/* iOS WebKit specific stabilization (all iOS browsers: Safari, Chrome, Edge, Firefox) */
+@supports (-webkit-touch-callout: none) {
+  .animate-gradient-text,
+  .animate-gradient-cyan {
+    animation: none !important;
+    background-position: 0% 50% !important;
+  }
+
+  .liquid-glass-card,
+  .liquid-glass-pill,
+  .liquid-glass-interactive {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .liquid-glass-card,
+  .liquid-glass-pill {
+    background: var(--bg-surface);
+  }
+
+  .liquid-glass-card:hover,
+  .liquid-glass-interactive:hover,
+  .liquid-glass-pill:hover {
+    transform: none !important;
   }
 }
 
@@ -320,11 +355,23 @@ input,
     display: none !important;
   }
 
+  .liquid-glass-card:hover,
+  .liquid-glass-interactive:hover,
+  .liquid-glass-pill:hover {
+    transform: none !important;
+    box-shadow: var(--glass-specular-top), var(--glass-specular-bottom), var(--glass-shadow-sm);
+  }
+
   .liquid-glass-pill:active,
   .liquid-glass-interactive:active,
   .liquid-glass-card:active {
-    transform: scale(0.985);
-    border-color: rgba(0, 255, 136, 0.45);
+    opacity: 0.92;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  [role="button"] {
     -webkit-tap-highlight-color: transparent;
   }
 }

@@ -58,17 +58,6 @@ const RAW_BRANDS: Brand[] = [
     ticker: 'AAPL'
   },
   {
-    id: 'qualcomm',
-    name: 'Qualcomm',
-    slug: 'qualcomm',
-    originCountry: 'United States',
-    foundedYear: 1985,
-    websiteUrl: 'https://www.qualcomm.com',
-    overview: 'Semiconductor pioneer leading the ARM revolution in PCs with Snapdragon X Elite and Snapdragon X Plus Oryon processors and 45 TOPS Hexagon NPU.',
-    categories: ['cpus', 'laptop-cpus'],
-    ticker: 'QCOM'
-  },
-  {
     id: 'asus',
     name: 'ASUS',
     slug: 'asus',
@@ -488,7 +477,7 @@ const RAW_BRANDS: Brand[] = [
   { id: 'nothing', name: 'Nothing', slug: 'nothing', originCountry: 'United Kingdom', foundedYear: 2020, websiteUrl: 'https://nothing.tech', overview: 'London consumer tech brand designing Phone flagship and a-series smartphones with Glyph hardware interfaces.', categories: ['smartphones'] },
   { id: 'iqoo', name: 'iQOO', slug: 'iqoo', originCountry: 'China', foundedYear: 2019, websiteUrl: 'https://www.iqoo.com/in', overview: 'Performance-tuned esports and flagship smartphones combining top-tier Snapdragon silicon with ultra-fast FlashCharge.', categories: ['smartphones'] },
   { id: 'redmi', name: 'Redmi', slug: 'redmi', originCountry: 'China', foundedYear: 2013, websiteUrl: 'https://www.mi.com/in', overview: 'Xiaomi sub-brand delivering high-value Note Pro+ and K-series performance smartphones across India.', categories: ['smartphones'] },
-  { id: 'poco', name: 'POCO', slug: 'poco', originCountry: 'India / China', foundedYear: 2018, websiteUrl: 'https://www.po.co', overview: 'Performance-focused Indian smartphone brand engineered for high-refresh gaming displays and Silicon-Carbon batteries.', categories: ['smartphones'] },
+  { id: 'poco', name: 'POCO', slug: 'poco', originCountry: 'India / China', foundedYear: 2018, websiteUrl: 'https://www.po.co', overview: 'Performance-focused Indian smartphone brand engineered for high-refresh gaming displays and high-capacity batteries.', categories: ['smartphones'] },
   { id: 'realme', name: 'realme', slug: 'realme', originCountry: 'China', foundedYear: 2018, websiteUrl: 'https://www.realme.com/in', overview: 'High-speed charging GT flagships and mainstream 5G smartphones across the Indian market.', categories: ['smartphones'] },
   { id: 'vivo', name: 'vivo', slug: 'vivo', originCountry: 'China', foundedYear: 2009, websiteUrl: 'https://www.vivo.com/in', overview: 'ZEISS-engineered optical telephoto flagships including the X-series photography lineup.', categories: ['smartphones'] },
   { id: 'motorola', name: 'Motorola', slug: 'motorola', originCountry: 'United States', foundedYear: 1928, websiteUrl: 'https://www.motorola.in', overview: 'Android pioneer producing clean near-stock flagships, Signature ultra-tier devices, and Moto Edge smartphones.', categories: ['smartphones'] },

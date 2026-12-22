@@ -28,40 +28,6 @@ const SearchModal = dynamic(
   { ssr: false }
 );
 
-// ─── Navigation progress bar ──────────────────────────────────────
-function NavigationProgress() {
-  const pathname = usePathname();
-  const [loading, setLoading] = React.useState(false);
-  const [width, setWidth] = React.useState(0);
-  const prevPath = React.useRef(pathname);
-  const timerRef = React.useRef<NodeJS.Timeout | null>(null);
-
-  React.useEffect(() => {
-    if (pathname !== prevPath.current) {
-      prevPath.current = pathname;
-      setLoading(true);
-      setWidth(0);
-      setWidth(70);
-      timerRef.current = setTimeout(() => {
-        setWidth(100);
-        setTimeout(() => { setLoading(false); setWidth(0); }, 300);
-      }, 200);
-    }
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [pathname]);
-
-  if (!loading) return null;
-
-  return (
-    <div className="fixed top-0 left-0 right-0 z-[100] h-[2px] bg-transparent pointer-events-none">
-      <div
-        className="h-full bg-signal-green shadow-[0_0_8px_rgba(0,255,136,0.6)] transition-all duration-300 ease-out"
-        style={{ width: `${width}%` }}
-      />
-    </div>
-  );
-}
-
 // ─── EXACT FIVE PRIMARY NAVIGATION CONFIGURATION ───────────────────
 // 1. Explore
 // 2. Compare
@@ -70,7 +36,7 @@ function NavigationProgress() {
 // 5. Modules (Dropdown)
 export const PRIMARY_NAV_LINKS = [
   { href: '/explorer', label: 'Explore', icon: Compass },
-  { href: '/compare', label: 'Compare', icon: Layers },
+  { href: '/compare', label: 'Comparator', icon: Layers },
   { href: '/prices', label: 'Prices', icon: TrendingUp },
   { href: '/news', label: 'News', icon: Newspaper },
 ];
@@ -116,7 +82,7 @@ export const MODULE_GROUPS = [
       },
       {
         href: '/glossary',
-        label: 'Spec Guide',
+        label: 'Guide',
         sublabel: 'Simple Explanations Of Hardware Specs & Terms',
         icon: BookOpen,
         accent: 'text-signal-cyan',
@@ -293,15 +259,16 @@ export function Header() {
 
   return (
     <>
-      {/* Route Change Progress Indicator */}
-      <NavigationProgress />
-
       <header
-        className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 pointer-events-none flex flex-col items-center"
+        className="fixed top-0 left-0 right-0 z-40 w-full pointer-events-none flex flex-col items-center"
         style={{
           paddingTop: 'max(0.625rem, env(safe-area-inset-top, 0px))',
           paddingLeft: 'max(0.75rem, env(safe-area-inset-left, 0px))',
           paddingRight: 'max(0.75rem, env(safe-area-inset-right, 0px))',
+          transform: 'translate3d(0, 0, 0)',
+          WebkitTransform: 'translate3d(0, 0, 0)',
+          backfaceVisibility: 'hidden',
+          WebkitBackfaceVisibility: 'hidden',
         }}
       >
         {/* Apple iOS Floating Liquid Glass Capsule Bar - Cleanly Sized for All Pages */}
@@ -309,7 +276,7 @@ export function Header() {
           ref={navRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className={`w-full max-w-[680px] lg:w-fit lg:min-w-[756px] lg:max-w-4xl mx-auto rounded-full transition-all duration-300 relative overflow-visible pointer-events-auto ${isScrolled
+          className={`w-full max-w-[680px] lg:w-fit lg:min-w-[756px] lg:max-w-4xl mx-auto rounded-full transition-colors duration-200 relative overflow-visible pointer-events-auto ${isScrolled
             ? 'liquid-glass-elevated py-1.5 px-3 sm:px-5 shadow-glass-lg border-border-glass-bright'
             : 'liquid-glass py-1.5 px-3 sm:px-5 border-border-glass shadow-glass-sm'
             }`}
@@ -359,21 +326,17 @@ export function Header() {
                       key={link.href}
                       href={link.href}
                       onMouseEnter={() => setHoveredNav(link.href)}
-                      className={`group relative px-3 py-1.5 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border border-transparent ${showGreen
-                        ? 'text-signal-green font-semibold'
-                        : isActive
-                          ? 'text-ink-primary font-semibold'
-                          : 'text-ink-secondary'
+                      className={`group relative px-3 py-1.5 rounded-full transition-colors duration-150 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border ${
+                        isHovered
+                          ? 'border-[#00ff88]/40 bg-[#00ff88]/10 text-signal-green font-semibold'
+                          : showGreen
+                            ? 'border-transparent text-signal-green font-semibold'
+                            : isActive
+                              ? 'border-transparent text-ink-primary font-semibold'
+                              : 'border-transparent text-ink-secondary'
                         }`}
                     >
-                      {isHovered && (
-                        <motion.div
-                          layoutId="hover-nav-pill"
-                          transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                          className="absolute inset-0 rounded-full border border-[#00ff88]/40 bg-[#00ff88]/10 backdrop-blur-md -z-10"
-                        />
-                      )}
-                      <Icon className={`w-3.5 h-3.5 transition-colors ${showGreen ? 'text-signal-green' : 'text-ink-muted'}`} />
+                      <Icon className={`w-3.5 h-3.5 transition-colors duration-150 ${showGreen ? 'text-signal-green' : 'text-ink-muted'}`} />
                       <span>{link.label}</span>
                     </Link>
                   );
@@ -403,22 +366,18 @@ export function Header() {
                   <button
                     type="button"
                     onClick={() => setIsModulesOpen(true)}
-                    className={`relative px-3 py-1.5 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border border-transparent ${isModulesHighlighted
-                      ? 'text-signal-green font-semibold'
-                      : isModulesActive
-                        ? 'text-ink-primary font-semibold'
-                        : 'text-ink-secondary'
+                    className={`relative px-3 py-1.5 rounded-full transition-colors duration-150 flex items-center gap-1.5 cursor-pointer whitespace-nowrap select-none border ${
+                      showModulesPill
+                        ? 'border-[#00ff88]/40 bg-[#00ff88]/10 text-signal-green font-semibold'
+                        : isModulesHighlighted
+                          ? 'border-transparent text-signal-green font-semibold'
+                          : isModulesActive
+                            ? 'border-transparent text-ink-primary font-semibold'
+                            : 'border-transparent text-ink-secondary'
                       }`}
                     aria-expanded={isModulesOpen}
                     aria-haspopup="true"
                   >
-                    {showModulesPill && (
-                      <motion.div
-                        layoutId="hover-nav-pill"
-                        transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                        className="absolute inset-0 rounded-full border border-[#00ff88]/40 bg-[#00ff88]/10 backdrop-blur-md -z-10"
-                      />
-                    )}
                     <span>Modules</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${isModulesOpen ? 'rotate-180 ' : ''}${isModulesHighlighted ? 'text-signal-green' : 'text-ink-muted'}`}
@@ -440,11 +399,11 @@ export function Header() {
                           setHoveredModule(null);
                           handleModulesPanelMouseLeave();
                         }}
-                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                        className="!absolute right-0 top-full mt-2 w-44 rounded-xl liquid-glass-elevated border border-border-glass-bright p-1.5 shadow-glass-lg z-50 overflow-hidden pointer-events-auto"
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 2 }}
+                        transition={{ duration: 0.12, ease: 'easeOut' }}
+                        className="!absolute right-0 top-full pt-2 z-50 pointer-events-auto"
                         style={{
                           position: 'absolute',
                           ['--modules-glare-x' as string]: '50%',
@@ -452,6 +411,7 @@ export function Header() {
                           ['--modules-glare-opacity' as string]: '0',
                         }}
                       >
+                        <div className="w-44 rounded-xl liquid-glass-elevated border border-border-glass-bright p-1.5 shadow-glass-lg overflow-hidden relative">
                         {/* Top Specular Rim */}
                         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
 
@@ -478,20 +438,16 @@ export function Header() {
                                       href={item.href}
                                       onMouseEnter={() => setHoveredModule(item.href)}
                                       onClick={() => setIsModulesOpen(false)}
-                                      className={`relative w-full h-7 px-2 rounded-lg text-xs font-sans font-medium flex items-center gap-2 transition-colors duration-150 cursor-pointer border border-transparent ${showItemGreen
-                                        ? 'text-[#00ff88] font-semibold'
-                                        : isItemActive
-                                          ? 'text-ink-primary font-semibold'
-                                          : 'text-ink-secondary'
+                                      className={`relative w-full h-7 px-2 rounded-lg text-xs font-sans font-medium flex items-center gap-2 transition-colors duration-150 cursor-pointer border ${
+                                        isModuleHovered
+                                          ? 'border-[#00ff88]/40 bg-[#00ff88]/10 text-signal-green font-semibold'
+                                          : showItemGreen
+                                            ? 'border-transparent text-signal-green font-semibold'
+                                            : isItemActive
+                                              ? 'border-transparent text-ink-primary font-semibold'
+                                              : 'border-transparent text-ink-secondary'
                                         }`}
                                     >
-                                      {isModuleHovered && (
-                                        <motion.div
-                                          layoutId="hover-module-pill"
-                                          transition={{ type: 'spring', stiffness: 500, damping: 34 }}
-                                          className="absolute inset-0 rounded-lg border border-[#00ff88]/40 bg-[#00ff88]/10 backdrop-blur-md -z-10"
-                                        />
-                                      )}
                                       <Icon className={`w-3.5 h-3.5 shrink-0 ${item.accent}`} />
                                       <span className="truncate">{item.label}</span>
                                     </Link>
@@ -500,6 +456,7 @@ export function Header() {
                               </div>
                             </div>
                           ))}
+                        </div>
                         </div>
                       </motion.div>
                     )}
@@ -569,9 +526,9 @@ export function Header() {
                         key={link.href}
                         href={link.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className={`flex items-center gap-2.5 px-3 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-sans font-medium transition-all cursor-pointer border border-transparent hover:border-[#00ff88]/50 hover:bg-[#00ff88]/12 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_0_12px_rgba(0,255,136,0.2)] ${isActive
-                          ? 'text-[#00ff88] font-semibold'
-                          : 'text-ink-secondary hover:text-[#00ff88]'
+                        className={`flex items-center gap-2.5 px-3 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-sans font-medium transition-colors cursor-pointer border border-transparent ${isActive
+                          ? 'text-signal-green font-semibold bg-[#00ff88]/10'
+                          : 'text-ink-secondary active:bg-subtle'
                           }`}
                       >
                         <Icon className="w-4 h-4 text-ink-muted shrink-0" />
@@ -604,9 +561,9 @@ export function Header() {
                             key={item.href}
                             href={item.href}
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className={`flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl text-xs font-sans font-medium transition-all cursor-pointer border border-transparent hover:border-[#00ff88]/50 hover:bg-[#00ff88]/12 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_0_12px_rgba(0,255,136,0.2)] ${isItemActive
-                              ? 'text-[#00ff88] font-semibold'
-                              : 'text-ink-secondary hover:text-[#00ff88]'
+                            className={`flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl text-xs font-sans font-medium transition-colors cursor-pointer border border-transparent ${isItemActive
+                              ? 'text-signal-green font-semibold bg-[#00ff88]/10'
+                              : 'text-ink-secondary active:bg-subtle'
                               }`}
                           >
                             <div className="flex items-center gap-2 truncate">

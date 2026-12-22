@@ -24,7 +24,7 @@ import {
   saveStoredSessions,
   saveActiveSessionId,
   createNewSession,
-  generateTitleFromQuery
+  generateTopicTitle
 } from '@/lib/advisorHistory';
 
 function formatSessionDate(timestamp: number): string {
@@ -207,7 +207,7 @@ function AdvisorTerminal() {
       return;
     }
     setSessions(prev => {
-      const updated = prev.map(s => s.id === id ? { ...s, title: editingTitleValue.trim() } : s);
+      const updated = prev.map(s => s.id === id ? { ...s, title: editingTitleValue.trim(), isTitleManual: true } : s);
       saveStoredSessions(updated);
       return updated;
     });
@@ -271,12 +271,6 @@ function AdvisorTerminal() {
     const query = textToSend || input;
     if (!query.trim() || (isLoading && !isRegenerate)) return;
 
-    const needsAutoTitle =
-      activeSession.title === 'New Chat' ||
-      activeSession.title === 'New Hardware Consultation' ||
-      activeSession.title.startsWith('New Hardware');
-    const resolvedTitle = needsAutoTitle ? generateTitleFromQuery(query) : activeSession.title;
-
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
       role: 'user',
@@ -305,6 +299,10 @@ function AdvisorTerminal() {
     } else {
       updatedMsgs = [...messages, userMsg, initialAssistantMsg];
     }
+
+    const resolvedTitle = activeSession.isTitleManual
+      ? activeSession.title
+      : generateTopicTitle(updatedMsgs);
 
     setSessions(prev => {
       const updated = prev.map(s => {
@@ -547,10 +545,10 @@ function AdvisorTerminal() {
           <>
             <div
               onClick={() => setIsSidebarOpen(false)}
-              className="absolute inset-0 bg-black/50 backdrop-blur-[2px] z-30"
+              className="absolute inset-0 bg-black/25 dark:bg-black/60 backdrop-blur-[2px] z-30 transition-opacity"
             />
-            <aside className="absolute inset-y-0 left-0 w-[230px] z-40 bg-page/95 border-r border-border-subtle p-3 flex flex-col">
-              <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-border-subtle">
+            <aside className="absolute inset-y-0 left-0 w-[256px] max-w-[82%] z-40 bg-elevated border-r border-border-glass shadow-glass-lg p-3.5 flex flex-col">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-subtle">
                 <span className="text-xs font-mono font-bold text-ink-primary">
                   Chat History ({sessions.filter(s => s.messages?.some(m => m.role === 'user') || s.id === activeSession.id).length})
                 </span>
@@ -559,14 +557,15 @@ function AdvisorTerminal() {
                     type="button"
                     onClick={() => setConfirmClearOpen(true)}
                     title="Clear All Chats"
-                    className="p-1 rounded-md text-ink-muted hover:text-rose-400 transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-lg hover:bg-subtle flex items-center justify-center text-ink-muted hover:text-rose-500 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsSidebarOpen(false)}
-                    className="p-1 rounded-md text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+                    title="Close History"
+                    className="w-7 h-7 rounded-lg hover:bg-subtle flex items-center justify-center text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -576,27 +575,27 @@ function AdvisorTerminal() {
               <button
                 type="button"
                 onClick={handleNewChat}
-                className="w-full mb-2 py-1.5 px-2.5 rounded-xl bg-[#00ff88]/15 hover:bg-[#00ff88]/25 border border-[#00ff88]/40 text-[#00ff88] text-xs font-mono font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full mb-3 py-2 px-3 rounded-xl bg-[#00ff88]/10 hover:bg-[#00ff88]/20 border border-[#00ff88]/35 text-signal-green text-xs font-mono font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Chat</span>
               </button>
 
               {confirmClearOpen && (
-                <div className="mb-2 p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[11px] font-mono space-y-1.5">
-                  <p className="text-rose-300 text-[10px]">Delete All Chats?</p>
-                  <div className="flex gap-1.5">
+                <div className="mb-3 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/35 text-[11px] font-mono space-y-2">
+                  <p className="text-rose-600 dark:text-rose-300 font-semibold text-[11px]">Delete All Chats?</p>
+                  <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={handleClearAllSessions}
-                      className="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] cursor-pointer"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[10px] cursor-pointer transition-colors"
                     >
                       Clear
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmClearOpen(false)}
-                      className="px-2 py-0.5 rounded bg-surface text-ink-secondary text-[10px] cursor-pointer"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-subtle hover:bg-surface border border-border-glass text-ink-primary font-semibold text-[10px] cursor-pointer transition-colors"
                     >
                       Cancel
                     </button>
@@ -604,7 +603,7 @@ function AdvisorTerminal() {
                 </div>
               )}
 
-              <div className="flex-1 overflow-y-auto space-y-1 scrollbar-thin">
+              <div className="flex-1 overflow-y-auto space-y-1.5 scrollbar-thin">
                 {sessions
                   .filter(s => s.messages?.some(m => m.role === 'user') || s.id === activeSession.id)
                   .map(s => {
@@ -614,9 +613,9 @@ function AdvisorTerminal() {
                     <div
                       key={s.id}
                       onClick={() => handleSelectSession(s.id)}
-                      className={`group p-2 rounded-xl text-left cursor-pointer transition-all border ${isActive
-                        ? 'bg-surface/90 border-[#00ff88]/45'
-                        : 'border-transparent hover:bg-surface-subtle/60'
+                      className={`group p-2.5 rounded-xl text-left cursor-pointer transition-all border ${isActive
+                        ? 'bg-subtle border-[#00ff88]/40'
+                        : 'border-transparent hover:bg-subtle'
                         }`}
                     >
                       {isEditing ? (
@@ -716,7 +715,7 @@ function AdvisorTerminal() {
               <div
                 className={`rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] font-sans leading-relaxed transition-all ${msg.role === 'user'
                   ? 'max-w-[82%] bg-[#00ff88]/15 border border-[#00ff88]/30 text-ink-primary rounded-br-sm'
-                  : 'max-w-[92%] bg-surface/65 border border-border-subtle text-ink-primary rounded-bl-sm'
+                  : 'max-w-[92%] bg-subtle border border-border-subtle text-ink-primary rounded-bl-sm'
                   }`}
               >
                 {msg.role === 'assistant' ? (
@@ -761,7 +760,7 @@ function AdvisorTerminal() {
 
                     {/* Subtle Copy / Regenerate on non-welcome assistant replies */}
                     {!msg.isStreaming && msg.content && msg.id !== 'welcome' && (
-                      <div className="mt-2 pt-1.5 border-t border-border-subtle/40 flex items-center justify-end gap-1.5 text-[10px] font-mono">
+                      <div className="mt-2 pt-1.5 border-t border-border-subtle flex items-center justify-end gap-1.5 text-[10px] font-mono">
                         <button
                           type="button"
                           onClick={() => handleCopyMessage(msg.id, msg.content)}
@@ -798,7 +797,7 @@ function AdvisorTerminal() {
             e.preventDefault();
             handleSubmit();
           }}
-          className="p-3 border-t border-border-subtle bg-subtle/20 shrink-0"
+          className="p-3 border-t border-border-subtle bg-surface shrink-0"
         >
           <div className="relative flex items-center">
             <input

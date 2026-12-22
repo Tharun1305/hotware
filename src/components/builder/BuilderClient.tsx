@@ -176,11 +176,8 @@ export function BuilderClient({
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
-        kicker="RIG COMPATIBILITY & POWER ENVELOPE"
-        badge="REAL-TIME TELEMETRY"
-        badgeVariant="green"
-        title="Custom PC Builder & Power Auditor"
-        description="Verify Component Compatibility, Electrical Headroom Against GPU Transient Spikes, And Total Build Cost."
+        title="PC Builder"
+        description="Pick Parts, Check Compatibility, And Estimate Wattage."
         searchBar={<UniversalSearchBar placeholder="Search Parts For Your Custom Configuration..." />}
       />
 

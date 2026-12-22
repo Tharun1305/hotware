@@ -501,11 +501,8 @@ function ExplorerContent({
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
-        kicker="HARDWARE CATALOGUE REPOSITORY"
-        badge="NODE_04"
-        badgeVariant="green"
-        title="Silicon & Component Explorer"
-        description="Filter And Cross-Reference Verified Processors, Graphics Silicon, Memory, Motherboards, And NVMe Drives With Indian Market Pricing."
+        title="Explore"
+        description="Browse And Filter CPUs, GPUs, Laptops, Phones, And PC Parts."
         searchBar={<UniversalSearchBar placeholder="Search Across All Hardware Categories..." />}
       />
 
@@ -516,7 +513,7 @@ function ExplorerContent({
           className="p-3.5 rounded-2xl liquid-glass flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs font-mono px-4 sm:px-5"
         >
           <div className="text-ink-secondary flex items-center gap-2">
-            <span className={`w-2 h-2 rounded-full shrink-0 ${isFetching ? 'bg-amber-400 animate-ping' : 'bg-[#00ff88] animate-pulse'}`} />
+            <span className={`w-2 h-2 rounded-full shrink-0 ${isFetching ? 'bg-amber-400' : 'bg-[#00ff88]'}`} />
             <span>
               {isFetching ? 'Updating Catalogue...' : (
                 <>
@@ -676,11 +673,7 @@ function ExplorerContent({
           </div>
         )}
 
-        <div
-          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 transition-opacity duration-150 ${
-            isFetching ? 'opacity-70' : 'opacity-100'
-          }`}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {visibleProducts.map((prod) => (
             <ProductExplorerCard
               key={prod.id}

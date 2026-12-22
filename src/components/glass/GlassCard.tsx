@@ -112,7 +112,7 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
         onTouchEnd={handleTouchEnd}
         whileHover={hoverLift ? { y: -1.5 } : undefined}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative overflow-hidden hover:will-change-transform contain-paint ${elevated ? 'liquid-glass-elevated rounded-2xl' : 'liquid-glass-card rounded-2xl'
+        className={`relative overflow-hidden ${elevated ? 'liquid-glass-elevated rounded-2xl' : 'liquid-glass-card rounded-2xl'
           } ${className}`}
         style={{
           ...style,

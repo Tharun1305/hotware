@@ -4,6 +4,7 @@ import { resolveProductPriceBounds } from './priceRange';
 import { ProductComplete } from '@/types/hardware';
 import { centralizedData } from './integrations/CentralizedDataService';
 import { priceIntelligenceStore } from './prices/priceIntelligenceStore';
+import { detectSmallTalk } from './advisorHistory';
 
 export const OPENAI_MODELS = [
   'gpt-4o-mini',
@@ -898,6 +899,13 @@ export async function resolveTargetedTools(userQuery: string, sessionContext?: {
   toolTraces: ToolTrace[];
   targetedContext: string;
 }> {
+  if (detectSmallTalk(userQuery) !== null) {
+    return {
+      toolTraces: [],
+      targetedContext: 'Conversational greeting or small talk — no hardware database lookup needed. Respond naturally and briefly invite a hardware question.'
+    };
+  }
+
   const q = userQuery.toLowerCase();
   const toolTraces: ToolTrace[] = [];
   const contextParts: string[] = [];
@@ -979,9 +987,11 @@ export async function resolveTargetedTools(userQuery: string, sessionContext?: {
 
   // 10. General search if tool count is low
   let searchMatchedCount = detectedProducts.length;
+  let hasExactNumericMatch = true;
   if (toolTraces.length === 0) {
     let category: string | undefined;
     if (q.includes('laptop')) category = 'laptops';
+    else if (/\b(smartphone|smartphones|phone|phones|mobile|mobiles|iphone|galaxy|pixel|oneplus|xiaomi|redmi|realme|vivo|oppo|iqoo|poco|nothing)\b/.test(q)) category = 'smartphones';
     else if (q.includes('cpu') || q.includes('processor')) category = 'cpus';
     else if (q.includes('gpu') || q.includes('graphics')) category = 'gpus';
     else if (q.includes('ssd') || q.includes('storage') || q.includes('hdd')) category = 'ssds';
@@ -1008,6 +1018,13 @@ export async function resolveTargetedTools(userQuery: string, sessionContext?: {
       maxPriceINR
     }, sessionContext);
     searchMatchedCount = searchRes?.matchedCount || 0;
+    const specificTokens = q.split(/\s+/).filter(t => /\d/.test(t) && t.length >= 2);
+    if (specificTokens.length > 0 && Array.isArray(searchRes?.products)) {
+      hasExactNumericMatch = searchRes.products.some((p: any) => {
+        const hay = `${p.name} ${p.slug}`.toLowerCase();
+        return specificTokens.every(tok => hay.includes(tok));
+      });
+    }
     toolTraces.push({ tool: 'searchHardwareProducts', name: 'searchHardwareProducts', args: { query: q.slice(0, 60), category, maxPriceINR }, result: searchRes });
     contextParts.push(`\n[BACKEND TOOL EXECUTION: searchHardwareProducts()]\n${JSON.stringify(searchRes, null, 2)}`);
   }
@@ -1015,6 +1032,7 @@ export async function resolveTargetedTools(userQuery: string, sessionContext?: {
   // 11. Automatic Live External API & Online Search Engine Fallback when DB yields no exact hit (or user asks for web/google lookup)
   const wantsWebFallback =
     searchMatchedCount === 0 ||
+    !hasExactNumericMatch ||
     q.includes('google') ||
     q.includes('online') ||
     q.includes('web') ||
@@ -1035,7 +1053,7 @@ export async function resolveTargetedTools(userQuery: string, sessionContext?: {
 
   // Compact platform route reference
   contextParts.push(
-    `Hotware routes: /compare/cpu, /compare/gpu, /compare/laptop, /prices, /builder, /explorer, /watchlist.`
+    `Hotware routes: /compare/cpu, /compare/gpu, /compare/laptop, /compare/smartphone, /prices, /builder, /explorer, /watchlist.`
   );
 
   return {
@@ -1047,13 +1065,15 @@ export async function resolveTargetedTools(userQuery: string, sessionContext?: {
 export const SYSTEM_PROMPT = `
 You are the HOTWARE Hardware Advisor — fast, direct, and easy to understand.
 
-### STRICT BREVITY & CLARITY RULES:
-1. Keep every reply **short, crisp, and effortless to scan**: target **60–110 words** (maximum **4–6 tight bullets**).
-2. NO long essays, NO filler intros/outros, NO numbered multi-section walls of text, and NO asking multiple clarifying questions at the end.
-3. Use this simple structure:
-   - **Summary / Verdict (1 short sentence)** with **Estimated Market Price** range in **₹** (₹min – ₹max) if known.
-   - **3–5 crisp bullets** covering the essentials only (CPU/GPU + TGP/VRAM or cores/cache, key strength, main catch/bottleneck).
-   - Optionally **1 short comparison or Hotware link** ([Name](/product/slug) or [Compare](/compare/laptop)) when relevant.
+### STRICT BREVITY & ACCURACY RULES:
+1. Keep every reply **very short, crisp, and accurate**: target **35–75 words** (**2–4 tight bullets max**).
+2. If the user sends a greeting, thanks, goodbye, or asks who you are / what you can do, reply naturally in **1–2 friendly sentences** without dumping product recommendations or specs.
+3. NO long essays, NO filler intros/outros, NO walls of text, and NO asking follow-up questions unless strictly required.
+4. Never substitute an unrelated model (e.g., never mention iPhone 2007 when asked about an Android or Nothing phone). If a model isn't in Hotware's DB, answer directly from \`onlineWebSearch\` results — or state clearly that specs aren't confirmed yet.
+5. For hardware questions, use this tight structure:
+   - **1-line verdict / key fact** with **Estimated Market Price** range in **₹** (₹min – ₹max) if known.
+   - **2–4 short bullets** covering only the key specs (chipset/CPU/GPU, display, battery/VRAM/TGP, main pro/con).
+   - Optional **1 short link** ([Name](/product/slug) or [Compare](/compare/smartphone)).
 
 ### AUTOMATIC DB -> API -> WEB SEARCH GROUNDING:
 1. Use verified Hotware database telemetry first when provided.

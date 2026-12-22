@@ -310,11 +310,8 @@ function SmartphoneCompareContent({
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
-        kicker="SMARTPHONE SPEC COMPARATOR"
-        badge={`${totalIndexedCount.toLocaleString()} SMARTPHONES INDEXED`}
-        badgeVariant="cyan"
         title="Mobile Phone Comparator"
-        description="Side-By-Side Comparison Across Apple iPhones (2007–2026) And India Android Devices — Chipset, Display, Cameras, Battery, And Charging."
+        description="Compare Chipset, Display, Cameras, And Battery."
       />
 
       <CompareToolbar

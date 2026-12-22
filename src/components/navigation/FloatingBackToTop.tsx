@@ -54,6 +54,10 @@ export function FloatingBackToTop() {
           style={{
             position: 'fixed',
             bottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+            transform: 'translate3d(0, 0, 0)',
+            WebkitTransform: 'translate3d(0, 0, 0)',
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
             ['--fab-glare-x' as string]: '50%',
             ['--fab-glare-y' as string]: '50%',
             ['--fab-glare-opacity' as string]: '0',

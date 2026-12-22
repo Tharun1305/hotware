@@ -153,11 +153,8 @@ function CpuCompareContent({
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <PageHeader
         align="center"
-        kicker="CPU COMPARATOR"
-        badge={`${totalIndexedCount.toLocaleString()} CPUS INDEXED`}
-        badgeVariant="cyan"
         title="CPU Comparator"
-        description="Side-By-Side Cores, Clocks, Cache Hierarchies, TDP Limits, And Benchmarks."
+        description="Compare Cores, Clocks, Cache, And Scores."
       />
 
       <CompareToolbar

@@ -286,16 +286,16 @@ export function UniversalSearchBar({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full ${variant === 'hero-large' ? 'max-w-[460px] mx-auto' : ''} ${className}`}
+      className={`relative w-full ${variant === 'hero-large' ? 'max-w-[520px] mx-auto' : ''} ${className}`}
     >
-      {/* Liquid Glass Compact Search Field Container */}
+      {/* Liquid Glass Unified Search Field Container */}
       <div
-        className={`flex items-center gap-2.5 transition-all duration-200 ${isCompact
-          ? 'px-3 py-1 rounded-xl liquid-glass hover:border-white/20 focus-within:border-[#00ff88]/60 focus-within:shadow-glass-glow-green text-xs'
-          : 'px-4 py-2.5 sm:py-3 rounded-2xl liquid-glass-elevated hover:border-white/25 focus-within:border-[#00ff88]/70 focus-within:shadow-glass-glow-green shadow-glass-md text-sm'
+        className={`flex items-center gap-2.5 transition-all duration-200 rounded-full ${isCompact
+          ? 'px-3.5 py-1.5 min-h-[38px] liquid-glass border border-border-glass hover:border-border-active focus-within:border-[#00ff88]/60 focus-within:shadow-glass-glow-green text-xs'
+          : 'px-4 py-1.5 min-h-[46px] liquid-glass-elevated border border-border-glass shadow-glass-sm hover:border-border-active focus-within:border-[#00ff88]/60 focus-within:shadow-glass-glow-green text-sm'
           }`}
       >
-        <Search className={`shrink-0 text-[#00ff88] transition-transform duration-200 group-focus-within:scale-110 ${isCompact ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} />
+        <Search className={`shrink-0 text-signal-green transition-transform duration-200 ${isCompact ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} />
 
         <input
           ref={inputRef}
@@ -310,7 +310,7 @@ export function UniversalSearchBar({
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className={`flex-1 min-w-0 bg-transparent text-ink-primary placeholder:text-ink-muted focus:outline-none font-sans tracking-normal ${isCompact ? 'min-h-[26px] py-0.5 text-xs' : 'min-h-[30px] py-0.5 text-sm sm:text-base'}`}
+          className={`flex-1 min-w-0 bg-transparent text-ink-primary placeholder:text-ink-muted focus:outline-none font-sans tracking-normal ${isCompact ? 'min-h-[26px] py-0.5 text-xs' : 'min-h-[34px] py-1 text-sm'}`}
         />
 
         {isLoading ? (
@@ -349,8 +349,8 @@ export function UniversalSearchBar({
         <div
           className={
             isFullModal
-              ? 'relative mt-3 flex flex-col min-h-0 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden'
-              : 'absolute top-full left-0 right-0 mt-2 z-50 rounded-3xl liquid-glass-elevated border border-border-glass-bright shadow-glass-lg overflow-hidden animate-in fade-in-0 zoom-in-95 duration-150'
+              ? 'relative mt-3 flex flex-col min-h-0 rounded-2xl border border-border-glass bg-surface overflow-hidden'
+              : 'absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl liquid-glass-elevated border border-border-glass-bright shadow-glass-lg overflow-hidden animate-in fade-in-0 zoom-in-95 duration-150'
           }
         >
           {/* Top Specular Rim */}
@@ -360,7 +360,7 @@ export function UniversalSearchBar({
 
           {/* Category Filter Pills Bar */}
           <div
-            className={`px-3.5 py-2.5 bg-white/[0.03] border-b border-border-subtle flex items-center gap-1.5 shrink-0 ${
+            className={`px-3.5 py-2.5 bg-subtle border-b border-border-subtle flex items-center gap-1.5 shrink-0 ${
               isFullModal
                 ? 'overflow-x-auto flex-nowrap sm:flex-wrap [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
                 : 'overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
@@ -374,9 +374,9 @@ export function UniversalSearchBar({
                   key={idx}
                   type="button"
                   onClick={() => setSelectedCategory(tab.slug)}
-                  className={`px-3 py-1.5 min-h-[34px] rounded-full text-xs font-sans font-medium whitespace-nowrap transition-all cursor-pointer border shrink-0 ${active
+                  className={`px-3 py-1 min-h-[30px] rounded-full text-xs font-sans font-medium whitespace-nowrap transition-all cursor-pointer border shrink-0 ${active
                     ? 'bg-[#00ff88] border-[#00ff88] text-black font-bold shadow-glass-sm'
-                    : 'bg-white/[0.04] border-white/10 text-ink-secondary hover:text-ink-primary hover:border-white/25'
+                    : 'bg-surface border-border-glass text-ink-secondary hover:text-ink-primary hover:border-border-active'
                     }`}
                 >
                   {tab.label}
@@ -438,12 +438,12 @@ export function UniversalSearchBar({
                 <div
                   key={p.id}
                   onClick={() => handleProductClick(p)}
-                  className={`p-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 cursor-pointer transition-all ${isSelected ? 'bg-white/10' : 'hover:bg-white/5'
+                  className={`p-3.5 sm:px-4 sm:py-3.5 flex flex-col ${isFullModal ? 'sm:flex-row sm:items-center' : ''} justify-between gap-2.5 cursor-pointer transition-colors ${isSelected ? 'bg-subtle' : 'hover:bg-subtle'
                     }`}
                 >
                   {/* Left product details */}
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-full liquid-glass-pill border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <div className="w-8 h-8 rounded-full liquid-glass-pill border border-border-glass flex items-center justify-center shrink-0 mt-0.5">
                       {p.category.includes('cpu') ? (
                         <Cpu className={`w-4 h-4 ${isLaptopCpu ? 'text-[#38bdf8]' : 'text-[#818cf8]'}`} />
                       ) : p.category.includes('gpu') ? (
@@ -451,40 +451,42 @@ export function UniversalSearchBar({
                       ) : p.category.includes('laptop') ? (
                         <Laptop className="w-4 h-4 text-[#f59e0b]" />
                       ) : (
-                        <Layers className="w-4 h-4 text-[#9a9aa2]" />
+                        <Layers className="w-4 h-4 text-ink-muted" />
                       )}
                     </div>
 
-                    <div className="flex flex-col">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-sans font-semibold text-sm text-ink-primary hover:text-[#00ff88] transition-colors">
+                    <div className="flex flex-col min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <span className="font-sans font-semibold text-sm text-ink-primary hover:text-signal-green transition-colors truncate max-w-full">
                           {p.name}
                         </span>
 
                         {/* Distinct Variant Flags */}
                         {isLaptopGpu && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#38bdf8] text-xs font-mono font-bold">
-                            LAPTOP GPU
+                          <span className="px-2 py-0.5 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#38bdf8] text-[10px] font-mono font-bold whitespace-nowrap">
+                            Laptop GPU
                           </span>
                         )}
                         {isDesktopGpu && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#00ff88]/15 border border-[#00ff88]/30 text-[#00ff88] text-xs font-mono font-bold">
-                            DESKTOP GPU
+                          <span className="px-2 py-0.5 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/30 text-signal-green text-[10px] font-mono font-bold whitespace-nowrap">
+                            Desktop GPU
                           </span>
                         )}
                         {isLaptopCpu && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#38bdf8] text-xs font-mono font-bold">
-                            LAPTOP CPU
+                          <span className="px-2 py-0.5 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#38bdf8] text-[10px] font-mono font-bold whitespace-nowrap">
+                            Laptop CPU
                           </span>
                         )}
                         {isDesktopCpu && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#00ff88]/15 border border-[#00ff88]/30 text-[#00ff88] text-xs font-mono font-bold">
-                            DESKTOP CPU
+                          <span className="px-2 py-0.5 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/30 text-signal-green text-[10px] font-mono font-bold whitespace-nowrap">
+                            Desktop CPU
                           </span>
                         )}
-                        <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/5 text-ink-muted text-xs font-mono uppercase">
-                          {p.category}
-                        </span>
+                        {!isLaptopGpu && !isDesktopGpu && !isLaptopCpu && !isDesktopCpu && (
+                          <span className="px-2 py-0.5 rounded-full bg-surface border border-border-glass text-ink-muted text-[10px] font-mono whitespace-nowrap capitalize">
+                            {p.category.replace(/-/g, ' ')}
+                          </span>
+                        )}
                       </div>
 
                       {/* Spec summary line */}
@@ -494,22 +496,22 @@ export function UniversalSearchBar({
                     </div>
                   </div>
 
-                  {/* Right Price & 4 Quick Actions */}
-                  <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/5">
-                    <div className="text-left sm:text-right">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                  {/* Price & Quick Actions */}
+                  <div className={`flex items-center justify-between gap-2 shrink-0 ${isFullModal ? 'w-full sm:w-auto sm:justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-border-subtle' : 'w-full pt-2 pl-11 border-t border-border-subtle'}`}>
+                    <div className={`text-left ${isFullModal ? 'sm:text-right' : ''} min-w-0`}>
+                      <div className="text-[9px] font-mono uppercase tracking-wider text-ink-muted">
                         Estimated Market Price
                       </div>
-                      <div className="text-sm font-mono font-bold text-[#00ff88] tabular-nums">
+                      <div className="text-sm font-mono font-bold text-signal-green tabular-nums whitespace-nowrap">
                         {formatProductPriceRangeINR(p)}
                       </div>
-                      <div className="text-[11px] font-mono text-ink-muted">
+                      <div className="text-[10px] font-mono text-ink-muted whitespace-nowrap">
                         Ref MSRP: {formatCurrencyINR(p.msrpINR)}
                       </div>
                     </div>
 
                     {/* Quick action pill buttons */}
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       {/* Compare action */}
                       <button
                         type="button"
@@ -581,7 +583,7 @@ export function UniversalSearchBar({
                 {alternatives.length > 0 && (
                   <div className="text-left mt-4 border-t border-white/5 pt-4">
                     <div className="text-xs font-mono text-[#00ff88] uppercase tracking-wider mb-2">
-                      Verified Telemetry Alternatives:
+                      Suggested Alternatives:
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {alternatives.map(alt => (

@@ -94,7 +94,7 @@ export function AdvisorMarkdown({ content, className }: AdvisorMarkdownProps) {
             const isBlock = codeClass?.includes('language-');
             if (isBlock) {
               return (
-                <code className="block bg-surface/90 border border-border-subtle rounded-xl p-3.5 text-[11px] font-mono text-ink-primary overflow-x-auto whitespace-pre my-2.5 shadow-sm">
+                <code className="block bg-subtle border border-border-subtle rounded-xl p-3.5 text-[11px] font-mono text-ink-primary overflow-x-auto whitespace-pre my-2.5 shadow-sm">
                   {children}
                 </code>
               );
@@ -128,16 +128,16 @@ export function AdvisorMarkdown({ content, className }: AdvisorMarkdownProps) {
 
           // Horizontal rule
           hr: () => (
-            <hr className="my-4 border-t border-border-subtle/80" />
+            <hr className="my-4 border-t border-border-subtle" />
           ),
 
           // Tables
           table: ({ children }) => (
-            <div className="my-4 rounded-xl border border-border-glass bg-surface/70 backdrop-blur-sm shadow-glass-sm overflow-hidden">
-              <div className="px-3 py-1.5 bg-surface-subtle/80 border-b border-border-subtle flex items-center justify-between text-[10px] font-mono text-ink-muted">
+            <div className="my-4 rounded-xl border border-border-glass bg-surface shadow-glass-sm overflow-hidden">
+              <div className="px-3 py-1.5 bg-subtle border-b border-border-subtle flex items-center justify-between text-[10px] font-mono text-ink-muted">
                 <span className="flex items-center gap-1.5 text-[#00ff88]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88]" />
-                  <span>SPECIFICATION MATRIX</span>
+                  <span>SPECS</span>
                 </span>
                 <span className="text-[9px] opacity-70">Scroll Horizontally On Mobile ⇄</span>
               </div>
@@ -147,16 +147,16 @@ export function AdvisorMarkdown({ content, className }: AdvisorMarkdownProps) {
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-surface-subtle/90 border-b border-border-subtle text-ink-secondary">{children}</thead>
+            <thead className="bg-subtle border-b border-border-subtle text-ink-secondary">{children}</thead>
           ),
           tbody: ({ children }) => (
-            <tbody className="divide-y divide-border-subtle/50">{children}</tbody>
+            <tbody className="divide-y divide-border-subtle">{children}</tbody>
           ),
           tr: ({ children }) => (
             <tr className="hover:bg-[#00ff88]/5 transition-colors">{children}</tr>
           ),
           th: ({ children }) => (
-            <th className="px-3.5 py-2.5 font-bold text-ink-primary uppercase tracking-wider text-[10px] whitespace-nowrap bg-surface-subtle/40">
+            <th className="px-3.5 py-2.5 font-bold text-ink-primary uppercase tracking-wider text-[10px] whitespace-nowrap bg-subtle">
               {children}
             </th>
           ),
